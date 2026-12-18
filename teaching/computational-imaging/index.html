@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Computational Imaging · POSTECH Computational Imaging Group</title>
+
+<link rel="stylesheet" href="../../assets/css/computational-imaging.css">
+<meta name="robots" content="noindex, nofollow, noarchive">
+</head>
+<body>
+<main class="page-wrap">
+<div class="group-header" data-nosnippet><div class="group-identity" role="group" aria-label="Research group identity">
+  <div class="group-identity-logos">
+    <a class="group-logo group-logo-university" href="https://www.postech.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="POSTECH website">
+      <img src="../../assets/images/001-postech.png" alt="POSTECH" width="733" height="62">
+    </a>
+    <a class="group-logo group-logo-lab" href="https://cg.postech.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="POSTECH Computer Graphics Lab website">
+      <img src="../../assets/images/002-cg-lab.png" alt="POSTECH Computer Graphics Lab" width="888" height="200">
+    </a>
+    <a class="group-logo group-identity-link" href="../../" aria-label="POSTECH Computational Imaging Group home">
+      <img class="group-identity-name" src="../../assets/images/003-computational-imaging-group.png" alt="POSTECH Computational Imaging Group" width="917" height="205">
+    </a>
+  </div>
+  <p class="group-identity-affiliation"><strong>POSTECH Computational Imaging Group</strong><span>A research group within the <a href="https://cg.postech.ac.kr/" target="_blank" rel="noopener noreferrer">Computer Graphics Lab</a></span></p>
+</div>
+
+<nav class="group-navigation" aria-label="Main navigation"><a href="../../">Home</a><a href="../../team/">Team</a><a href="../../join-us/">Join Us</a><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../seminars/">Seminars</a><a href="../" aria-current="location">Teaching</a></nav>
+<nav class="group-course-navigation" aria-label="Course navigation"><a href="./" aria-current="page">Computational Imaging</a><a href="../data-structure/">Data Structure</a></nav></div>
+<script src="../../assets/js/navigation.js"></script>
+<div class=course-content>
+<section aria-labelledby="course-title" class="hero">
+<div><p class="eyebrow">CSED520 / AIGS529 · Fall 2026</p>
+<h1 id="course-title">Computational<span>Imaging</span></h1><p class="hero-copy">See beyond the photograph.<br/>Explore how light, hardware, and computation come together to create new ways of seeing.</p><div class="hero-actions"><a class="button primary" href="#schedule" target="_self">Explore the schedule <span aria-hidden="true">↓</span></a><a class="button" href="https://plms.postech.ac.kr/course/view.php?id=16248" rel="noopener noreferrer" target="_blank">Open PLMS <span aria-hidden="true">↗</span></a></div></div>
+<figure aria-label="Conceptual illustration: light passes through optics and a sensor, then computation reconstructs an image." class="optics">
+<div class="figure-top"><span>From photons to information</span><b>01 / Image formation</b></div>
+<svg aria-labelledby="optics-title" role="img" viewbox="0 0 430 280"><title id="optics-title">Optical encoding and computational decoding</title>
+<defs><lineargradient id="glass" x1="0" x2="1"><stop stop-color="#d5b8d1" stop-opacity=".03"></stop><stop offset=".5" stop-color="#d5b8d1" stop-opacity=".22"></stop><stop offset="1" stop-color="#d5b8d1" stop-opacity=".03"></stop></lineargradient><lineargradient id="spectrum"><stop stop-color="#ef75a5"></stop><stop offset=".5" stop-color="#c80150"></stop><stop offset="1" stop-color="#9f5baa"></stop></lineargradient><pattern height="23" id="grid" patternunits="userSpaceOnUse" width="23"><path d="M 23 0 L 0 0 0 23" fill="none" stroke="#d5c4d0" stroke-opacity=".07" stroke-width="1"></path></pattern><pattern height="10" id="sensor-grid" patternunits="userSpaceOnUse" width="10"><rect fill="#d5b8cd" fill-opacity=".35" height="8" width="8"></rect></pattern></defs>
+<rect fill="url(#grid)" height="280" width="430"></rect><path d="M20 146H411" stroke="#c7b5c1" stroke-dasharray="3 5" stroke-opacity=".3"></path>
+<g fill="none" stroke-width="1.2"><path d="M35 146 146 63 247 146" opacity=".85" stroke="#ef75a5"></path><path d="M35 146 146 100 247 146" opacity=".65" stroke="#d34b88"></path><path d="M35 146 146 192 247 146" opacity=".65" stroke="#b47eb9"></path><path d="M35 146 146 229 247 146" opacity=".85" stroke="#9f5baa"></path><path d="M35 146H247" opacity=".6" stroke="#dec9d8"></path></g>
+<ellipse cx="146" cy="146" fill="url(#glass)" rx="22" ry="96" stroke="#d0b7c8" stroke-opacity=".7"></ellipse><ellipse cx="146" cy="146" fill="none" rx="6" ry="96" stroke="#d0b7c8" stroke-opacity=".2"></ellipse>
+<rect fill="#30242d" height="102" rx="3" stroke="#c4afbd" width="20" x="237" y="95"></rect><rect fill="url(#sensor-grid)" height="94" width="14" x="240" y="99"></rect>
+<path class="ray" d="M269 146H318" fill="none" stroke="url(#spectrum)" stroke-width="1.5"></path><path d="m313 141 6 5-6 5" fill="none" stroke="#cdb6c5"></path>
+<rect fill="#2a2227" height="76" rx="4" stroke="#bfaaba" stroke-opacity=".6" width="74" x="330" y="108"></rect>
+<g fill="none" stroke="url(#spectrum)" stroke-width="1.3"><path d="m340 164 15-38 16 28 10-19 14 29z"></path><path d="m340 171 15-31 16 22 10-16 14 25" opacity=".5"></path></g><circle cx="386" cy="122" fill="#ef75a5" r="4"></circle>
+<circle cx="35" cy="146" fill="#ee76a6" r="5"></circle><circle cx="35" cy="146" fill="none" r="13" stroke="#ee76a6" stroke-opacity=".2"></circle>
+<g fill="#cdbec8" font-family="Roboto,Arial,sans-serif" font-size="9" letter-spacing="1" text-anchor="middle"><text x="35" y="263">LIGHT</text><text x="146" y="263">OPTICS</text><text x="247" y="263">SENSOR</text><text x="367" y="263">COMPUTE</text></g>
+</svg>
+<figcaption class="figure-bottom"><span>Optical encoding <strong>→ Computational decoding</strong></span><span>y = A(x) + η</span></figcaption>
+</figure>
+</section>
+<div aria-label="Course at a glance" class="facts"><div><span class="fact-label">When</span><strong>Tue &amp; Thu · 09:30–10:45</strong></div><div><span class="fact-label">Where</span><strong>Engineering Building #2 · Room 106</strong></div><div><span class="fact-label">Stay connected</span><strong>Q&amp;A, assignment submissions &amp; announcements on PLMS</strong></div></div>
+<nav aria-label="Course sections" class="section-nav"><div class="nav-links"><a href="#overview" target="_self">Overview</a><a href="#assessment" target="_self">Assignments</a><a href="#midterm-demo" target="_self">Demo photos</a><a href="#schedule" target="_self">Schedule</a><a href="#resources" target="_self">Resources</a></div><span class="nav-code">CSED520 / AIGS529 · 2026</span></nav>
+<section aria-labelledby="overview-title" class="section" id="overview">
+<div class="section-heading">
+<h2 id="overview-title"><span class="index">01</span>A new way of seeing.</h2><span class="section-note">Optics × algorithms × intelligence</span></div>
+<div class="overview-layout"><div><p class="intro-lead">Design the camera.<br/>Design the computation.<br/>Rethink what an image can capture.</p><p class="body-copy">Computational imaging jointly designs hardware and software to capture and reconstruct visual information. This course connects digital photography, optics, human perception, and inverse problems with modern learning methods and emerging imaging systems.</p><div class="subject-tags"><span>Digital photography</span><span>Inverse problems</span><span>Neural reconstruction</span><span>Beyond RGB</span><span>Imaging &amp; display</span></div></div><aside class="prereq"><h3 class="mini-heading">Before you begin</h3><p>Bring a working knowledge of <strong>Python programming</strong> and <strong>linear algebra</strong>.</p><p>Experience with computer graphics, computer vision, machine learning, optics, or signal processing is helpful, but not required.</p><p>Put ideas into practice through <strong>four hardware + software assignments</strong>.</p></aside></div>
+<div class="people"><div class="person"><span aria-hidden="true" class="initials">SB</span><div><p class="role">Instructor</p><h3><a href="../../">Seung-Hwan Baek</a></h3><a class="email" href="mailto:shwbaek@postech.ac.kr" rel="noopener noreferrer" target="_blank">shwbaek@postech.ac.kr</a></div></div><div class="person"><span aria-hidden="true" class="initials">SY</span><div><p class="role">Teaching assistant</p><h3>Seungwoo Yoon <span lang="ko">윤승우</span></h3><a class="email" href="mailto:ysw1110@postech.ac.kr" rel="noopener noreferrer" target="_blank">ysw1110@postech.ac.kr</a></div></div></div>
+<p class="office-note">Questions are welcome before, during, and after class. Office hours by email appointment with the instructor or TA.<br/>Instructor’s office: Room 313, POSTECH Institute of Artificial Intelligence (PIAI).</p>
+</section>
+<section aria-labelledby="assessment-title" class="section" id="assessment">
+<div class="section-heading">
+<h2 id="assessment-title"><span class="index">02</span>Learn by building.</h2><span class="section-note">Four assignments · Hardware + software</span></div>
+<div class="assessment-layout"><div class="grade-panel"><div class="grade-total"><strong>100%</strong>Assignments</div><div aria-hidden="true" class="grade-bar"><span></span><span></span></div><div class="grade-split"><div><strong>50%</strong><span>Submission</span></div><div><strong>50%</strong><span>Demo &amp; presentation</span></div></div></div><div><div class="assignment"><span class="assignment-id">A1</span><div><h3>Assignment 1</h3><p>Released Sep 10 <span aria-hidden="true">→</span> Due <strong>Oct 01</strong></p></div></div><div class="assignment"><span class="assignment-id">A2</span><div><h3>Assignment 2</h3><p>Released Oct 01 <span aria-hidden="true">→</span> Due <strong>Oct 27</strong></p></div></div><div class="assignment"><span class="assignment-id">A3</span><div><h3>Assignment 3</h3><p>Released Nov 03 <span aria-hidden="true">→</span> Due <strong>Nov 24</strong></p></div></div><div class="assignment"><span class="assignment-id">A4</span><div><h3>Assignment 4</h3><p>Released Nov 24 <span aria-hidden="true">→</span> Due <strong>Dec 22</strong></p></div></div></div></div>
+<div class="assessment-foot"><span>All assignment deadlines: <strong>23:59 KST</strong>. Submit via PLMS.</span><span>Demo &amp; presentation: <strong>Oct 27 · Dec 24</strong></span></div>
+<aside aria-labelledby="ai-policy-title" class="ai-policy"><h3 id="ai-policy-title">AI assistance policy</h3><p>AI assistants (e.g., ChatGPT, Claude, Copilot) are allowed for assignments. You are responsible for understanding the work you submit.</p><p>During the <strong>demo/presentation and Q&amp;A</strong>, you must demonstrate your own understanding of the methods, implementation, and results.</p></aside>
+</section>
+<section aria-labelledby="midterm-demo-title" class="section" id="midterm-demo">
+<div class="section-heading">
+<h2 id="midterm-demo-title">Midterm demo session.</h2><span class="section-note">October 27, 2026</span></div>
+<p class="demo-intro">Students shared their hardware and software projects during the midterm assignment demo.</p>
+<div class="demo-gallery">
+<figure><a href="https://drive.google.com/file/d/1u_dDeDUdxpNcSawKJXa1cY97M3skNlgP/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" title="Open the full-size photo"><img src="../../assets/images/144-students-holding-their-imaging-projects-for-a-group.jpg" alt="Students holding their imaging projects for a group photo in the classroom" width="1280" height="960" loading="lazy"></a><figcaption>Students and their projects</figcaption></figure>
+<figure><a href="https://drive.google.com/file/d/1QNowHRQvk4WyIzNjP1u9Ho6ktZVZHfAy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" title="Open the full-size photo"><img src="../../assets/images/145-students-sharing-and-discussing-their-projects-durin.jpg" alt="Students sharing and discussing their projects during the midterm demo session" width="1280" height="960" loading="lazy"></a><figcaption>Sharing projects at the demo session</figcaption></figure>
+<figure><div class="demo-clip"><video src="../../assets/video/146-short-clip-from-the-midterm-demo-session.mp4" autoplay muted loop playsinline preload="metadata" title="Short clip from the midterm demo session"></video></div><figcaption>Demo in action · <a href="https://drive.google.com/file/d/1qOWhB8FcqTR0OauuMtM1vJemq_xPvVpb/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">full clip</a></figcaption></figure>
+</div>
+</section>
+<section aria-labelledby="schedule-title" class="section" id="schedule">
+<div class="section-heading">
+<h2 id="schedule-title"><span class="index">03</span>The semester ahead.</h2><span class="section-note">September–December 2026 · Tentative</span></div>
+<p class="schedule-intro">From image formation to unconventional imaging. The schedule is subject to change; use PLMS for Q&amp;A, assignment submissions, and announcements. Lecture slide and recording links will be added as they become available.</p>
+<div class="schedule-tools" id="schedule-tools"><div aria-label="Filter schedule by month" class="month-filters" role="group"><button aria-pressed="true" class="filter" data-month="all" type="button">All</button><button aria-pressed="false" class="filter" data-month="9" type="button">Sep</button><button aria-pressed="false" class="filter" data-month="10" type="button">Oct</button><button aria-pressed="false" class="filter" data-month="11" type="button">Nov</button><button aria-pressed="false" class="filter" data-month="12" type="button">Dec</button></div><div class="search-wrap"><label class="sr-only" for="schedule-search">Search topics, speakers, and assignments</label><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 20 20" width="15"><circle cx="8" cy="8" r="5.5"></circle><path d="m12 12 5 5"></path></svg><input autocomplete="off" id="schedule-search" placeholder="Search the schedule…" type="search"/></div></div>
+<table class="schedule-table"><caption class="sr-only">CSED520 / AIGS529 Fall 2026 schedule. Dates and assignment milestones in Korea Standard Time.</caption><thead><tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Lecture / topic</th><th scope="col">Assignments &amp; milestones</th></tr></thead><tbody><tr class="session lecture" data-date="2026-09-08" data-kind="lecture" data-month="9" data-search="2026-09-08 september 08 1 introduction to computational imaging lecture 1 introduction to computational imaging ">
+<td class="week"><span class="mobile-label">Week </span>01</td>
+<td class="date"><time datetime="2026-09-08">Sep 08</time><span>Tue</span></td>
+<td class="topic"><strong>Introduction to computational imaging</strong><small>Lecture 1</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/open?id=1NNdzlyPE-z4JsuvMKsEWI4KCrF5swPMO&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/open?id=1EA8hRza6tIX67OVBzNItgxC_FpQUmApF&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-09-10" data-kind="lecture" data-month="9" data-search="2026-09-10 september 10 1 lens lecture 2 assignment 1 out">
+<td class="week"><span class="mobile-label">Week </span>01</td>
+<td class="date"><time datetime="2026-09-10">Sep 10</time><span>Thu</span></td>
+<td class="topic"><strong>Lens</strong><small>Lecture 2</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/open?id=1tsKiG6gyXq5_Rx44TwS4R_m0HZsM7FZo&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/open?id=1Ewa8pML3jeB--aP1AIRGSxAt7gG6ruIM&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"><span class="milestone release">Assignment 1 out</span></td></tr>
+<tr class="session lecture" data-date="2026-09-15" data-kind="lecture" data-month="9" data-search="2026-09-15 september 15 2 image sensor lecture 3 ">
+<td class="week"><span class="mobile-label">Week </span>02</td>
+<td class="date"><time datetime="2026-09-15">Sep 15</time><span>Tue</span></td>
+<td class="topic"><strong>Image Sensor</strong><small>Lecture 3</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/open?id=16UBDa2EIzNicTEn87sj1R3S-HqayUrPE&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">&#8599;</span></a><a class="material-link" href="https://drive.google.com/open?id=1SLeERmRF6oetVnGDZqG4PlkYH6STgRfc&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">&#8599;</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-09-17" data-kind="lecture" data-month="9" data-search="2026-09-17 september 17 2 image signal processing isp lecture 4 ">
+<td class="week"><span class="mobile-label">Week </span>02</td>
+<td class="date"><time datetime="2026-09-17">Sep 17</time><span>Thu</span></td>
+<td class="topic"><strong>Image Signal Processing</strong><small>Lecture 4</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/open?id=1j0L8d_PPEtL-Bd4hbbi7XNpFvLn5pqni&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/open?id=1ukzM2SqZw_beH1Br9AySlbJcI6YoIwcm&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-09-22" data-kind="lecture" data-month="9" data-search="2026-09-22 september 22 3 image signal processing / human visual perception lecture 5">
+<td class="week"><span class="mobile-label">Week </span>03</td>
+<td class="date"><time datetime="2026-09-22">Sep 22</time><span>Tue</span></td>
+<td class="topic"><strong>Image Signal Processing / Human visual perception</strong><small>Lecture 5</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/open?id=1j0L8d_PPEtL-Bd4hbbi7XNpFvLn5pqni&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">ISP slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/open?id=1zB9VBGPom9C3PWN8KaRr03j5Tlek3CrI&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Perception slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/open?id=1yZUuKGqQZ8Y1aQWEf8zlv9jB7AaLVx9O&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session break" data-date="2026-09-24" data-kind="break" data-month="9" data-search="2026-09-24 september 24 3 chuseok holiday chuseok holiday no class ">
+<td class="week"><span class="mobile-label">Week </span>03</td>
+<td class="date"><time datetime="2026-09-24">Sep 24</time><span>Thu</span></td>
+<td class="topic"><strong>Chuseok Holiday</strong><small>No class</small></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-09-29" data-kind="lecture" data-month="9" data-search="2026-09-29 september 29 4 human visual perception (continued) lecture 6">
+<td class="week"><span class="mobile-label">Week </span>04</td>
+<td class="date"><time datetime="2026-09-29">Sep 29</time><span>Tue</span></td>
+<td class="topic"><strong>Human visual perception (continued)</strong><small>Lecture 6</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/open?id=1zB9VBGPom9C3PWN8KaRr03j5Tlek3CrI&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1i-f_jAddOCmgO4DSHu0jnmukDp9mCIB_/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-10-01" data-kind="lecture" data-month="10" data-search="2026-10-01 october 01 4 human visual perception / calibration lecture 7 assignment 1 due 23:59 · assignment 2 out">
+<td class="week"><span class="mobile-label">Week </span>04</td>
+<td class="date"><time datetime="2026-10-01">Oct 01</time><span>Thu</span></td>
+<td class="topic"><strong>Human visual perception / Calibration</strong><small>Lecture 7</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/open?id=1zB9VBGPom9C3PWN8KaRr03j5Tlek3CrI&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Perception slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/open?id=1dkEuo8NvKjRfqp4OwW8ltLHW2-xdqc-6&amp;usp=drive_fs" target="_blank" rel="noopener noreferrer">Calibration slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1TNOWN_4yg7Lt3VpwbICJWh3m8gYCk8m-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"><span class="milestone due">Assignment 1 due 23:59</span><span class="milestone release">Assignment 2 out</span></td></tr>
+<tr class="session lecture" data-date="2026-10-06" data-kind="lecture" data-month="10" data-search="2026-10-06 october 06 5 high dynamic range imaging lecture 8">
+<td class="week"><span class="mobile-label">Week </span>05</td>
+<td class="date"><time datetime="2026-10-06">Oct 06</time><span>Tue</span></td>
+<td class="topic"><strong>High dynamic range imaging</strong><small>Lecture 8</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1UuTjFyZKxK1fArgguuyWO45M90v68fcv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1463hD_iqAaYO0V08jYpH_aOUtjm2M5ME/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-10-08" data-kind="lecture" data-month="10" data-search="2026-10-08 october 08 5 inverse problem lecture 9">
+<td class="week"><span class="mobile-label">Week </span>05</td>
+<td class="date"><time datetime="2026-10-08">Oct 08</time><span>Thu</span></td>
+<td class="topic"><strong>Inverse problem</strong><small>Lecture 9</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1oE56VcpbgUKoKuzj5dR7PKkcq9iNM7b3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1b9O-rI95vE7sB1fVZUAvw7Vm516t0kpN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-10-13" data-kind="lecture" data-month="10" data-search="2026-10-13 october 13 6 natural image prior lecture 10">
+<td class="week"><span class="mobile-label">Week </span>06</td>
+<td class="date"><time datetime="2026-10-13">Oct 13</time><span>Tue</span></td>
+<td class="topic"><strong>Natural Image Prior</strong><small>Lecture 10</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/10km_GmUUEupxMM8-vYLvzObR--HMPKTi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1e924ZjTbf17vZU2Tns5KwSslxJxWu2ZL/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session guest guest-talk" data-date="2026-10-15" data-kind="guest" data-month="10" data-search="2026-10-15 october 15 6 diffusion models for inverse problems lecture 11 guest lecture prof. hyungjin chung 정형진 korea university talk abstract speaker bio">
+<td class="week"><span class="mobile-label">Week </span>06</td>
+<td class="date"><time datetime="2026-10-15">Oct 15</time><span>Thu</span></td>
+<td class="topic"><strong>Diffusion Models for Inverse Problems</strong><small><span class="guest-label">Guest lecture</span> Lecture 11 · Prof. Hyungjin Chung · Department of Computer Science and Engineering, Korea University</small><div class="lecture-materials"><a class="material-link" href="https://plms.postech.ac.kr/mod/folder/view.php?id=245682" target="_blank" rel="noopener noreferrer">Slides &amp; recording (PLMS) <span aria-hidden="true">↗</span></a></div>
+<div class="guest-talk-details">
+<details><summary>Talk abstract</summary><div class="guest-talk-description"><p>Inverse problems, recovering a signal from incomplete and noisy measurements, admit infinitely many solutions. This talk presents diffusion models as powerful generative priors for Bayesian inference, starting from Diffusion Posterior Sampling, which pairs a pre-trained diffusion model with any measurement model without retraining.</p><p>We then map out harder settings by what makes them hard. The forward model may be unknown or non-differentiable (blind deconvolution, derivative-free guidance). The signal may be too high-dimensional to model directly (3D reconstruction from 2D priors). Or, the holy grail, clean data cannot be collected at all, as in black-hole or cryo-EM imaging, where the prior must be adapted or learned from measurements alone.</p><p>We close with a recipe for new applications: cast the problem into one of these classes, then solve what remains.</p></div></details>
+<details><summary>Speaker bio</summary><div class="guest-talk-description"><p>Hyungjin Chung is an Assistant Professor in the Department of Computer Science and Engineering at Korea University and a Director of Research at EverEx. He received his Ph.D./M.S. in Bio and Brain Engineering from KAIST in 2025 and his B.S. in Biomedical Engineering from Korea University in 2019. During his Ph.D., he worked as a Research Intern at Google Research, NVIDIA Research, and Los Alamos National Lab.</p></div></details>
+</div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-10-20" data-kind="lecture" data-month="10" data-search="2026-10-20 october 20 7 geometry, reflectance, and rendering lecture 12 scene geometry materials illumination camera image prediction">
+<td class="week"><span class="mobile-label">Week </span>07</td>
+<td class="date"><time datetime="2026-10-20">Oct 20</time><span>Tue</span></td>
+<td class="topic"><strong>Geometry, Reflectance, and Rendering</strong><small>Lecture 12</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1F7DyBiqlyAVx_fuLJKSFM3hgtMxzhfhV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1pe1UPQ_09OcwAzv0BnHz4LHbAzjzZq1Z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-10-22" data-kind="lecture" data-month="10" data-search="2026-10-22 october 22 7 3d imaging depth and normal estimation lecture 13 parallax focus blur learned prior shading stereo structured light photometric stereo">
+<td class="week"><span class="mobile-label">Week </span>07</td>
+<td class="date"><time datetime="2026-10-22">Oct 22</time><span>Thu</span></td>
+<td class="topic"><strong>3D Imaging</strong><small>Lecture 13</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1eoZakS2SvSTzucbStMUELmhjKy6lrQ1-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/16owbQB_337FcVWSLCANwLKAEQRWKgNWZ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session presentation" data-date="2026-10-27" data-kind="presentation" data-month="10" data-search="2026-10-27 october 27 8 assignment demo and presentation midterm exam week assignments 1-2 demo and presentation assignment 2 due 23:59">
+<td class="week"><span class="mobile-label">Week </span>08</td>
+<td class="date"><time datetime="2026-10-27">Oct 27</time><span>Tue</span></td>
+<td class="topic"><strong>Assignment demo and presentation</strong><small>Midterm Exam Week</small></td>
+<td class="notes"><span class="milestone demo">Assignments 1-2 demo and presentation</span><span class="milestone due">Assignment 2 due 23:59</span></td></tr>
+<tr class="session break" data-date="2026-10-29" data-kind="break" data-month="10" data-search="2026-10-29 october 29 8 midterm exam week no class">
+<td class="week"><span class="mobile-label">Week </span>08</td>
+<td class="date"><time datetime="2026-10-29">Oct 29</time><span>Thu</span></td>
+<td class="topic"><strong>Midterm Exam Week</strong><small>No class</small></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-11-03" data-kind="lecture" data-month="11" data-search="2026-11-03 november 03 9 light-matter interaction &amp; appearance lecture 14 fresnel polarization brdf microfacet appearance capture light stage assignment 3 out">
+<td class="week"><span class="mobile-label">Week </span>09</td>
+<td class="date"><time datetime="2026-11-03">Nov 03</time><span>Tue</span></td>
+<td class="topic"><strong>Light-matter Interaction &amp; Appearance</strong><small>Lecture 14</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/11qQIVcBWSv_lbLWnRvSFdfjNcRDeyn0g/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1NtYgsl7omODvFdJv8cqlPM-o6R4-848S/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"><span class="milestone release">Assignment 3 out</span></td></tr>
+<tr class="session break" data-date="2026-11-05" data-kind="break" data-month="11" data-search="2026-11-05 november 05 9 no class">
+<td class="week"><span class="mobile-label">Week </span>09</td>
+<td class="date"><time datetime="2026-11-05">Nov 05</time><span>Thu</span></td>
+<td class="topic"><strong>No class</strong></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-11-10" data-kind="lecture" data-month="11" data-search="2026-11-10 november spectral imaging lecture 15 spectral imaging hyperspectral">
+<td class="week"><span class="mobile-label">Week </span>10</td>
+<td class="date"><time datetime="2026-11-10">Nov 10</time><span>Tue</span></td>
+<td class="topic"><strong>Spectral Imaging</strong><small>Lecture 15</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1jb_w7P68oDeVZFz8v7k0EZQxPLphSI7B/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://postech-ac-kr.zoom.us/rec/share/2kmyukl5sRgG3WUQ6V3DB_Iv-nrnpK70Fgpgsur4gpOLkR8lPFuHxGilem9APf-q.rLlCCM1AeOYjC7sk?pwd=DG3WOG3y7PvoBGiEVQAAIAAAACm3FiQgZOzmwd7GIhUOgDoaFvGIynSRV2in1tk6CrtehKAR8GHgDdUCgYelUYBqJDAwMDAwNA" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-11-12" data-kind="lecture" data-month="11" data-search="2026-11-12 november spectral imaging continued lecture 16 hyperspectral">
+<td class="week"><span class="mobile-label">Week </span>10</td>
+<td class="date"><time datetime="2026-11-12">Nov 12</time><span>Thu</span></td>
+<td class="topic"><strong>Spectral Imaging (continued)</strong><small>Lecture 16</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1jb_w7P68oDeVZFz8v7k0EZQxPLphSI7B/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1rTSvaTFycv6uv4WX9heynK-y1AAIGhhM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-11-17" data-kind="lecture" data-month="11" data-search="2026-11-17 november time-of-flight imaging lecture 17">
+<td class="week"><span class="mobile-label">Week </span>11</td>
+<td class="date"><time datetime="2026-11-17">Nov 17</time><span>Tue</span></td>
+<td class="topic"><strong>Time-of-flight imaging</strong><small>Lecture 17</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1yjKPRjLyncd6nH-QTpeixldGQ7jhaMST/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1B3foPU5tZE6w7lUc3b_tPcVHm9UZnYXY/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-11-19" data-kind="lecture" data-month="11" data-search="2026-11-19 november polarization imaging lecture 18">
+<td class="week"><span class="mobile-label">Week </span>11</td>
+<td class="date"><time datetime="2026-11-19">Nov 19</time><span>Thu</span></td>
+<td class="topic"><strong>Polarization imaging</strong><small>Lecture 18</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1gwoBqYqdmjnn1vPyf6yecuwhQKcgxjgJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1bRsaw4IjMLw_rWNq7WgHBsvq_y1Z5tod/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-11-24" data-kind="lecture" data-month="11" data-search="2026-11-24 november wave optics: introduction and imaging lecture 19">
+<td class="week"><span class="mobile-label">Week </span>12</td>
+<td class="date"><time datetime="2026-11-24">Nov 24</time><span>Tue</span></td>
+<td class="topic"><strong>Wave optics: introduction and imaging</strong><small>Lecture 19</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1NgTtA7-oOlGduc2xFIAqLr1xZkyIqpsk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a><a class="material-link" href="https://drive.google.com/file/d/1ZH8lNtGmoDGxLAMjz1hV45kQVWn8hzFF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"><span class="milestone due">Assignment 3 due 23:59</span><span class="milestone release">Assignment 4 out</span></td></tr>
+<tr class="session guest guest-talk" data-date="2026-11-26" data-kind="guest" data-month="11" data-search="2026-11-26 november 26 12 adaptive optics lecture 20 online guest lecture by prof. iksung kang on adaptive optics physics-informed adaptive optics for in vivo fluorescence microscopy school of electrical engineering, kaist 강익성 talk abstract speaker bio">
+<td class="week"><span class="mobile-label">Week </span>12</td>
+<td class="date"><time datetime="2026-11-26">Nov 26</time><span>Thu</span></td>
+<td class="topic"><strong>Physics-Informed Adaptive Optics for In Vivo Fluorescence Microscopy</strong><small><span class="guest-label">Online guest lecture</span> Lecture 20 · Prof. Iksung Kang · School of Electrical Engineering, KAIST · 09:30–10:45 KST</small><div class="lecture-materials"><a class="material-link" href="https://plms.postech.ac.kr/mod/folder/view.php?id=245683" target="_blank" rel="noopener noreferrer">Slides &amp; recording (PLMS) <span aria-hidden="true">↗</span></a></div>
+<div class="guest-talk-details">
+<details><summary>Talk abstract</summary><div class="guest-talk-description"><p>In this lecture, I will introduce physics-informed, learning-based approaches to adaptive optics for in vivo widefield and two-photon fluorescence microscopy. I will show how this approach addresses important challenges in live brain imaging, including tissue-induced aberrations and low signal-to-noise ratios, and enables high-resolution imaging of subcellular structures in the live mouse brain using commercial microscopes with minimal additional hardware. I will then switch gears and briefly discuss my group's broader work in computational imaging through the examples from coherent imaging, e.g., photon-limited phase retrieval and computational X-ray tomography.</p></div></details>
+<details><summary>Speaker bio</summary><div class="guest-talk-description"><p>Iksung Kang is an Assistant Professor in the School of Electrical Engineering at the Korea Advanced Institute of Science and Technology (KAIST), where he leads the Intelligence, Imaging, and Integration (I3) Group. He received his B.S. from Seoul National University in 2017 and his S.M. and Ph.D. from MIT in 2020 and 2022, respectively. Before joining KAIST in 2026, he was a postdoctoral fellow at UC Berkeley Physics and Neuroscience. His research focuses on developing intelligent imaging systems that integrate optical designs, physical principles, computational methods, with applications in computational microscopy and three-dimensional metrology and inspection.</p></div></details>
+</div></td>
+<td class="notes"></td></tr>
+<tr class="session guest guest-talk" data-date="2026-12-01" data-kind="guest" data-month="12" data-search="2026-12-01 december 01 13 nanophotonics lecture 21 online guest lecture by prof. gun-yeal lee on nano photonics nanophotonics and ai for next generation display, imaging, and computing systems. school of electrical engineering, kaist 이건열 talk abstract speaker bio">
+<td class="week"><span class="mobile-label">Week </span>13</td>
+<td class="date"><time datetime="2026-12-01">Dec 01</time><span>Tue</span></td>
+<td class="topic"><strong>Nanophotonics and AI for next generation display, imaging, and computing systems.</strong><small><span class="guest-label">Online guest lecture</span> Lecture 21 · Prof. Gun-Yeal Lee · School of Electrical Engineering, KAIST · 09:30–10:45 KST</small>
+<div class="lecture-materials"><a class="material-link" href="https://plms.postech.ac.kr/mod/folder/view.php?id=245684" target="_blank" rel="noopener noreferrer">Recording (PLMS) <span aria-hidden="true">↗</span></a></div>
+<div class="guest-talk-details">
+<details><summary>Talk abstract</summary><div class="guest-talk-description"><p>Advances in optics and photonics are driving innovations in imaging and display technologies, but conventional optical elements remain limited by their bulky form factors and restricted flexibility in controlling light. Metasurfaces, ultra-thin arrays of subwavelength nanostructures, provide unprecedented control over the phase, amplitude, polarization, and spectrum of light, making them compelling building blocks for miniaturized optics. Yet a better optical element alone does not guarantee a better system; in practice, system performance depends on interactions among optical elements and is often constrained by fabrication imperfections and discrepancies between simulated and real-world behavior. In conventional design pipelines, devices, systems, and algorithms are often designed separately and in sequence, making these interdependencies difficult to address and resulting in insufficient system performance.</p><p>In this talk, I will present a research approach that combines nanophotonics, optical systems engineering, and physics-informed machine learning to enable the co-design of devices, systems, and algorithms for diverse applications including imaging, displays, and computing. A central theme is how the physical response of nanophotonic devices and the capabilities of computational algorithms can inform one another to achieve system-level performance goals. I will discuss the principles, design, and fabrication of metasurface optical elements, along with their integration into optical systems for both miniaturization and enhanced functionality.</p><p>A recent project on 3D holographic augmented reality (AR) displays will illustrate this approach, showing how inverse-designed metasurface waveguides, coupled with AI-driven hologram algorithms, enable full-color, 3D optical see-through AR displays in a compact form factor. Similarly, our recent work on neural phase microscopy integrates nanophotonic devices with physics-informed machine learning to enable high-resolution, high-speed quantitative phase imaging using a single chip. These efforts advance a broader vision in which optical hardware and computational algorithms are developed together, translating nanoscale control of light into new capabilities for next-generation optical technologies.</p></div></details>
+<details><summary>Speaker bio</summary><div class="guest-talk-description"><p>Gun-Yeal Lee is an assistant professor in the School of Electrical Engineering at KAIST, starting September 2026. Before joining KAIST, he was a postdoctoral researcher with Professor Gordon Wetzstein at Stanford University. He received his Ph.D. and B.S. degrees from Seoul National University. His research lies at the intersection of optics, nanophotonics, computational imaging, and physics-informed machine learning. He develops next-generation photonic systems for diverse applications including spatial computing and quantum computing, with the broader goal of using light to create new interfaces between humans, computers, and physical systems. His honors include the OSA Incubic/Milton Chang Award, the SPIE Optics and Photonics Education Scholarship, and the NRF Postdoctoral Fellowship.</p></div></details>
+</div></td>
+<td class="notes"></td></tr>
+<tr class="session guest guest-talk" data-date="2026-12-03" data-kind="guest" data-month="12" data-search="2026-12-03 december 03 13 holographic ai glasses lecture 22 online guest lecture by prof. suyeon choi on holographic display postech foundation day 최수연 suyeon choi department of computer science and engineering, seoul national university talk abstract speaker bio snu reality lab gaussian splats holograms spatial computing">
+<td class="week"><span class="mobile-label">Week </span>13</td>
+<td class="date"><time datetime="2026-12-03">Dec 03</time><span>Thu</span></td>
+<td class="topic"><strong>Holographic AI Glasses</strong><small><span class="guest-label">Online guest lecture</span> Lecture 22 · Prof. Suyeon Choi · Department of Computer Science and Engineering, Seoul National University · POSTECH Foundation Day</small>
+<div class="lecture-materials"><a class="material-link" href="https://plms.postech.ac.kr/mod/folder/view.php?id=245685" target="_blank" rel="noopener noreferrer">Recording (PLMS) <span aria-hidden="true">↗</span></a></div>
+<div class="guest-talk-details">
+<details><summary>Talk abstract</summary><div class="guest-talk-description"><p>Holography is a fundamental principle that enables the recording and reconstruction of 3D information within a 2D wavefront. While this principle holds great promise for spatial computing and direct-view display systems, encoding and decoding perceptually realistic 3D scenes within a compact, thin-form-factor display remains a significant challenge. This seminar discusses how the integration of optics, graphics, and artificial intelligence can help overcome these challenges. It first covers the design of holographic display systems based on artificial intelligence, where physical models of the display are combined with learned components to achieve high-quality holographic images. It then introduces an efficient holographic rendering algorithm that directly converts Gaussian splats into holograms, along with display system architectures for ultra-thin holographic glasses and for reproducing high-quality 3D images with a large étendue.</p></div></details>
+<details><summary>Speaker bio</summary><div class="guest-talk-description"><p>Suyeon Choi is an Assistant Professor of Computer Science and Engineering at Seoul National University, where he leads the SNU Reality Lab. His research focuses on developing novel algorithms and physical systems at the intersection of graphics, optics, artificial intelligence, and vision science. During his PhD, he developed holographic display systems incorporating machine learning towards next-generation VR/AR displays, and his thesis received the ACM SIGGRAPH Outstanding Dissertation Award Honorable Mention in 2025. His research has been supported by a Meta Research PhD Fellowship, a SPIE Optics and Photonics Education Scholarship, a Kwanjeong Scholarship, and a Korean Government Scholarship. He received his PhD from Stanford University and his undergraduate degree from Seoul National University.</p><p><a href="https://choisuyeon.github.io/bio.html" target="_blank" rel="noopener noreferrer">Speaker profile</a></p></div></details>
+</div></td>
+<td class="notes"></td></tr>
+<tr class="session break" data-date="2026-12-08" data-kind="break" data-month="12" data-search="2026-12-08 december 08 14 no class">
+<td class="week"><span class="mobile-label">Week </span>14</td>
+<td class="date"><time datetime="2026-12-08">Dec 08</time><span>Tue</span></td>
+<td class="topic"><strong>No class</strong></td>
+<td class="notes"></td></tr>
+<tr class="session guest guest-talk" data-date="2026-12-10" data-kind="guest" data-month="12" data-search="2026-12-10 december 10 14 optical neural network lecture 23 guest lecture by prof. minho choi on optical neural network 최민호 minho choi department of electrical engineering and graduate school of artificial intelligence, unist speaker bio">
+<td class="week"><span class="mobile-label">Week </span>14</td>
+<td class="date"><time datetime="2026-12-10">Dec 10</time><span>Thu</span></td>
+<td class="topic"><strong>Optical neural network</strong><small><span class="guest-label">Guest lecture</span> Lecture 23 · Prof. Minho Choi · Department of Electrical Engineering and Graduate School of Artificial Intelligence, UNIST</small>
+<div class="guest-talk-details">
+<details><summary>Speaker bio</summary><div class="guest-talk-description"><p>Minho Choi is an assistant professor of electrical engineering and artificial intelligence at UNIST, where he leads the Photonic Intelligence Lab. His group designs optical hardware and algorithms together for computer vision, with research spanning nanophotonics and optical neural networks. He earned his Ph.D. in physics at KAIST and conducted postdoctoral research in electrical and computer engineering at the University of Washington before joining UNIST in 2025.</p><p><a href="https://aigs.unist.ac.kr/eng/minho-choi/" target="_blank" rel="noopener noreferrer">UNIST faculty profile</a></p></div></details>
+</div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-12-15" data-kind="lecture" data-month="12" data-search="2026-12-15 december 15 15 structured light and light transport lecture 24 slides realsense d415 doe diffractive optical element metasurface">
+<td class="week"><span class="mobile-label">Week </span>15</td>
+<td class="date"><time datetime="2026-12-15">Dec 15</time><span>Tue</span></td>
+<td class="topic"><strong>Structured Light and Light Transport</strong><small>Lecture 24</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1FJfBZkSroeAFHyCUZVc5xbPx0t1A9a--/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session lecture" data-date="2026-12-17" data-kind="lecture" data-month="12" data-search="2026-12-17 december 17 15 computational imaging course review lecture 25 slides assignments guest lectures final demo">
+<td class="week"><span class="mobile-label">Week </span>15</td>
+<td class="date"><time datetime="2026-12-17">Dec 17</time><span>Thu</span></td>
+<td class="topic"><strong>Course Review</strong><small>Lecture 25</small><div class="lecture-materials"><a class="material-link" href="https://drive.google.com/file/d/1ki7NIAW18lCi5vg9P-Sikiez-MveOJin/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a></div></td>
+<td class="notes"></td></tr>
+<tr class="session break" data-date="2026-12-22" data-kind="break" data-month="12" data-search="2026-12-22 december 22 16 final exam week final exam week no class assignment 4 due 23:59">
+<td class="week"><span class="mobile-label">Week </span>16</td>
+<td class="date"><time datetime="2026-12-22">Dec 22</time><span>Tue</span></td>
+<td class="topic"><strong>Final Exam Week</strong><small>No class</small></td>
+<td class="notes"><span class="milestone due">Assignment 4 due 23:59</span></td></tr>
+<tr class="session presentation" data-date="2026-12-24" data-kind="presentation" data-month="12" data-search="2026-12-24 december 24 16 assignment demo and presentation final exam week assignment demo and presentation assignments 1-2 demo and presentation">
+<td class="week"><span class="mobile-label">Week </span>16</td>
+<td class="date"><time datetime="2026-12-24">Dec 24</time><span>Thu</span></td>
+<td class="topic"><strong>Assignment demo and presentation</strong><small>Final Exam Week</small></td>
+<td class="notes"><span class="milestone demo">Assignments 1-2 demo and presentation</span></td></tr></tbody></table>
+<p class="no-results" hidden="" id="no-results">No matching sessions. Try another search or select “All”.</p>
+<div class="schedule-bottom"><div class="legend"><span><i aria-hidden="true" class="legend-guest"></i>Guest lecture</span><span><i aria-hidden="true" class="legend-demo"></i>Demo &amp; presentation</span><span><i aria-hidden="true" class="legend-break"></i>No class</span></div><span aria-live="polite" id="result-count" role="status">32 scheduled dates · 16 weeks</span></div>
+</section>
+<section aria-labelledby="resources-title" class="section" id="resources">
+<div class="section-heading">
+<h2 id="resources-title"><span class="index">04</span>Keep exploring.</h2><span class="section-note">Companion courses &amp; references</span></div>
+<div class="resources-grid"><a class="resource" href="https://web.stanford.edu/class/ee367/" rel="noopener noreferrer" target="_blank"><span><b>Computational Imaging</b><small>Stanford · EE367</small></span><span aria-hidden="true">↗</span></a><a class="resource" href="https://imaging.cs.cmu.edu/15-463/" rel="noopener noreferrer" target="_blank"><span><b>Computational Photography</b><small>Carnegie Mellon · 15-463</small></span><span aria-hidden="true">↗</span></a><a class="resource" href="https://www.cs.toronto.edu/~lindell/teaching/2529/" rel="noopener noreferrer" target="_blank"><span><b>Computational Imaging</b><small>University of Toronto · CSC2529</small></span><span aria-hidden="true">↗</span></a><a class="resource" href="https://fpcv.cs.columbia.edu/" rel="noopener noreferrer" target="_blank"><span><b>First Principles of Computer Vision</b><small>Columbia University</small></span><span aria-hidden="true">↗</span></a><a class="resource" href="https://g5m.cs.washington.edu/" rel="noopener noreferrer" target="_blank"><span><b>5 Minutes Graphics</b><small>Short video lessons</small></span><span aria-hidden="true">↗</span></a><a class="resource" href="https://plms.postech.ac.kr/course/view.php?id=16248" rel="noopener noreferrer" target="_blank"><span><b>Course communication</b><small>POSTECH PLMS · Q&amp;A, assignment submissions &amp; announcements</small></span><span aria-hidden="true">↗</span></a></div>
+<div class="policies"><details open=""><summary>Assignment &amp; collaboration policy</summary><div class="policy-body"><p>Four assignments combine hardware and software. Late submissions receive a 1% penalty per hour. Discussion with classmates is encouraged. Each student must submit their own solution and be able to explain it. AI assistants are permitted under the <a href="#ai-policy-title" target="_self">AI assistance policy</a>. Submit through PLMS.</p></div></details><details open=""><summary>Attendance &amp; excused absences</summary><div class="policy-body"><p>You must attend at least three quarters of all class hours to receive a grade. Excused absences count as attendance when approved in advance, or within seven days after the absence at the latest.</p><p>Apply through the e-attendance system with supporting documents, then contact the instructor and confirm the approval result. Excused absences may not exceed one quarter of total class days.</p><p><a href="https://board.postech.ac.kr/home/mainHome.do?boardNo=79" rel="noopener noreferrer" target="_blank">POSTECH rules &amp; request form (Article 8; POSTECH login required) ↗</a></p></div></details><details><summary>Related POSTECH courses</summary><div class="policy-body"><ul>
+<li>CSED551 · Computational Photography</li>
+<li>CSED451 · Computer Graphics</li>
+<li>CSED539 · Computer Vision</li>
+<li>CSED538 · Deep Learning</li>
+<li>CSED429F · Signal Processing</li>
+<li>3D Reconstruction</li></ul></div></details></div>
+</section>
+</div>
+
+<footer class="group-footer">
+  <div class="group-footer-main" data-nosnippet>
+    <div class="group-footer-brand"><span>POSTECH</span><br>Computational Imaging Group<p class="group-footer-affiliation">A research group within the<br><a href="http://cg.postech.ac.kr" target="_blank" rel="noopener noreferrer">Computer Graphics Lab</a></p></div>
+    <address>POSTECH Institute of Artificial Intelligence (PIAI)<br>77 Cheongam-Ro, Nam-gu, Pohang, Korea 37673<div class="group-footer-contact"><a href="mailto:shwbaek@postech.ac.kr">shwbaek@postech.ac.kr</a><a href="tel:+82542792908">+82-54-279-2908</a></div></address>
+  </div>
+  <div class="group-footer-bottom" data-nosnippet><span>© 2026 POSTECH Computational Imaging Group</span><a href="https://www.postech.ac.kr/eng/usage-guide/privacy_policy.do" target="_blank" rel="noopener noreferrer">Privacy policy</a></div>
+</footer>
+
+</main>
+<script src="../../assets/js/computational-imaging.js"></script>
+</body>
+</html>
