@@ -1,7 +1,5 @@
 (function(){
   'use strict';
-  // Google Sites injects a <base href="..." target="_blank"> into embeds.
-  // Navigate within this document without resolving its fragment against that URL.
   const rows=Array.from(document.querySelectorAll('.session'));
   const buttons=Array.from(document.querySelectorAll('.filter'));
   const search=document.getElementById('schedule-search');
