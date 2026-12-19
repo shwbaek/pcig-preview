@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=4">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=5">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -28,81 +28,40 @@
 <nav class="group-navigation" aria-label="Main navigation"><a href="../">Home</a><a href="../team/">Team</a><a href="../join-us/">Join Us</a><a href="./" aria-current="page">Research</a><a href="../publications/">Publications</a><a href="../seminars/">Seminars</a><a href="../teaching/">Teaching</a></nav></div>
 <script src="../assets/js/navigation.js"></script>
 <section id="overview" class="page-hero research-hero" aria-labelledby="page-title">
-<p class="eyebrow">Research</p>
-<h1 id="page-title">We use the <span>properties of light</span> to recover shape, materials and motion.</h1>
-<p class="field-intro">From simulation to reconstruction, we consider wavelength, transient response, polarization, phase and amplitude together.</p>
-<div class="pulse-lab" hidden>
-  <figure class="pulse-figure">
-    <figcaption><strong>Electric field of a light pulse</strong><span>Relative peak intensity <output id="peak" for="field-amplitude">64%</output></span></figcaption>
-    <canvas width="1200" height="232" role="img" aria-label="Linear polarization and the electric field of a Gaussian pulse over time"></canvas>
-  </figure>
-  <fieldset class="pulse-controls">
-    <legend class="sr-only">Adjust the light pulse</legend>
-    <div class="field-row">
-      <label for="field-wavelength">Wavelength</label>
-      <input type="range" id="field-wavelength" name="wavelength" aria-describedby="wavelength-hint" min="400" max="700" step="5" value="500" data-unit=" nm">
-      <output for="field-wavelength">500 nm</output>
-      <span class="sr-only" id="wavelength-hint">Longer wavelengths spread the peaks farther apart in time.</span>
-    </div>
-    <div class="field-row">
-      <label for="field-delay">Transient delay</label>
-      <input type="range" id="field-delay" name="delay" aria-describedby="delay-hint" min="10" max="26" step="1" value="18" data-unit=" fs">
-      <output for="field-delay">18 fs</output>
-      <span class="sr-only" id="delay-hint">The delay shifts the entire pulse along the time axis.</span>
-    </div>
-    <div class="field-row">
-      <label for="field-polarization">Polarization</label>
-      <input type="range" id="field-polarization" name="polarization" aria-describedby="polarization-hint" min="0" max="180" step="5" value="40" data-unit="°">
-      <output for="field-polarization">40°</output>
-      <span class="sr-only" id="polarization-hint">The angle sets the direction of the electric field’s oscillation.</span>
-    </div>
-    <div class="field-row">
-      <label for="field-phase">Phase</label>
-      <input type="range" id="field-phase" name="phase" aria-describedby="phase-hint" min="0" max="360" step="5" value="0" data-unit="°">
-      <output for="field-phase">0°</output>
-      <span class="sr-only" id="phase-hint">Phase shifts the oscillations within the pulse envelope.</span>
-    </div>
-    <div class="field-row">
-      <label for="field-amplitude">Amplitude</label>
-      <input type="range" id="field-amplitude" name="amplitude" aria-describedby="amplitude-hint" min="0" max="100" step="1" value="80" data-unit="%">
-      <output for="field-amplitude">80%</output>
-      <span class="sr-only" id="amplitude-hint">Halving the field amplitude reduces peak intensity to one quarter.</span>
-    </div>
-  </fieldset>
-</div>
 <div class="map-toolbar">
-<p>Adjust the light pulse or select a research area below.</p>
-<button type="button" class="reset-pulse" hidden>Reset pulse</button>
-<button type="button" class="preview-toggle" hidden>Pause animation</button>
+  <p class="eyebrow">Research</p>
+  <button type="button" class="preview-toggle" hidden>Pause animation</button>
 </div>
+<h1 id="page-title">We use the <span>properties of light</span> to recover shape, materials and motion.</h1>
+<p class="field-intro">We study wavelength, phase, polarization, transient response and amplitude across all five research areas.</p>
 </section>
 <nav aria-label="Research overview" class="research-overview">
 <p class="feedback calibrate"><span>Calibrate the simulation with real measurements</span><span aria-hidden="true">Calibrate simulation</span></p>
 <div class="map-flow">
   <a class="map-node" href="#simulation" aria-label="01 Simulation — Trace each wavelength" aria-describedby="simulation-example">
-    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/simulation.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">01</span> Simulation</strong><small>Trace each wavelength</small></span>
-    <span class="sr-only" id="simulation-example">In a glass prism, violet light bends more than red light.</span>
+    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/simulation.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">01</span> Simulation</strong><small>Trace each <em>wavelength</em></small></span>
+    <span class="sr-only" id="simulation-example">A prism separates wavelengths. Red light has a longer wavelength than violet light.</span>
   </a>
-  <a class="map-node" href="#design-tools" aria-label="02 Design tools — Control focus with phase" aria-describedby="design-tools-example">
-    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/design-tools.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">02</span> Design tools</strong><small>Control focus with phase</small></span>
-    <span class="sr-only" id="design-tools-example">Changing the phase profile shifts the point where the waves meet.</span>
+  <a class="map-node" href="#design-tools" aria-label="02 Design tools — Adjust phase to shift the focus" aria-describedby="design-tools-example">
+    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/design-tools.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">02</span> Design tools</strong><small>Adjust <em>phase</em> to shift the focus</small></span>
+    <span class="sr-only" id="design-tools-example">The phase difference between the center and edge of a lens sets where light comes to a focus.</span>
   </a>
-  <a class="map-node" href="#optics" aria-label="03 Optics — Steer light with metasurfaces" aria-describedby="optics-example">
-    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/optics.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">03</span> Optics</strong><small>Steer light with metasurfaces</small></span>
-    <span class="sr-only" id="optics-example">A patterned metasurface sends two orthogonal polarizations in different directions.</span>
+  <a class="map-node" href="#optics" aria-label="03 Optics — Split polarizations with a metasurface" aria-describedby="optics-example">
+    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/optics.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">03</span> Optics</strong><small>Split <em>polarizations</em> with a metasurface</small></span>
+    <span class="sr-only" id="optics-example">The nanoscale pattern on a metasurface steers two orthogonal polarizations in different directions.</span>
   </a>
-  <a class="map-node" href="#systems" aria-label="04 Systems — Measure time of flight" aria-describedby="systems-example">
-    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/systems.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">04</span> Systems</strong><small>Measure time of flight</small></span>
-    <span class="sr-only" id="systems-example">As the target moves away, the light pulse takes longer to return.</span>
+  <a class="map-node" href="#systems" aria-label="04 Systems — Measure the transient response" aria-describedby="systems-example">
+    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/systems.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">04</span> Systems</strong><small>Measure the <em>transient response</em></small></span>
+    <span class="sr-only" id="systems-example">Moving the target changes the time between the outgoing pulse and its return.</span>
   </a>
-  <a class="map-node" href="#solvers" aria-label="05 Solvers — Infer shape from intensity" aria-describedby="solvers-example">
-    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/solvers.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">05</span> Solvers</strong><small>Infer shape from intensity</small></span>
-    <span class="sr-only" id="solvers-example">Shading under three different lights reveals the shape of the ring.</span>
+  <a class="map-node" href="#solvers" aria-label="05 Solvers — Recover shape from amplitude cues" aria-describedby="solvers-example">
+    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/solvers.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">05</span> Solvers</strong><small>Recover shape from <em>amplitude</em> cues</small></span>
+    <span class="sr-only" id="solvers-example">Measured intensity scales with field amplitude squared. Comparing shading across images reveals surface shape.</span>
   </a>
 </div>
 <p class="feedback refine"><span>Use reconstruction error to refine the design</span><span aria-hidden="true">Refine design</span></p>
@@ -215,6 +174,6 @@
 
 </main>
 <script src="../assets/js/research.js?v=3"></script>
-<script src="../assets/js/light.js?v=2"></script>
+<script src="../assets/js/light.js?v=3"></script>
 </body>
 </html>
