@@ -1,182 +1,252 @@
-(function drawLight() {
+(function researchStory() {
   const map = document.querySelector('.research-overview');
   const toggle = document.querySelector('.preview-toggle');
   const viewer = document.querySelector('.video-viewer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const { PI, sin, cos, exp, hypot } = Math;
+  const { PI, cos, sin, sqrt, min, max, abs, hypot, exp } = Math;
   const tau = 2 * PI;
-  const ink = '#284457', blue = '#107c98', coral = '#db4c35', amber = '#e79c2e';
-  const glass = ['#f2ffff', '#a1d9e7', '#f6ffff', '#76b1c6'];
-  const alloy = ['#6f899c', '#39596f', '#193446'];
-  const range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
-  const mix = (a, b, t) => a + (b - a) * t;
-  const at = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
-  const pulse = (x, w) => exp(-((x / w) ** 2));
-  // Shared coordinates for five small optical sketches. Distances are illustrative.
+  const ink = '#253f52', blue = '#117991', teal = '#008c93', amber = '#ef9c2b', red = '#b6094b';
+  const glass = ['#edfafd', '#81c5d9', '#f7ffff', '#619db4'];
+  const colors = ['#7745b9', '#385bc4', '#008fa5', '#64a534', '#f2ac17', '#d94542'];
+  const range = (n, fn) => Array.from({length:n}, (_, i) => fn(i));
+  const at = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+  const clamp = v => max(0, min(1, v));
   let ctx;
-  function gradient(x1, y1, x2, y2, colors) {
-    const fill = ctx.createLinearGradient(x1, y1, x2, y2);
-    colors.forEach((color, i) => fill.addColorStop(i / (colors.length - 1), color));
-    return fill;
-  }
-  function shape(fill, stroke, width) {
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.lineWidth = width; ctx.strokeStyle = stroke; ctx.stroke(); }
-  }
-  function path(points, stroke, width = 1.5, fill = null) {
+  function path(points, color, width = 1.6, fill) {
     ctx.beginPath();
-    for (const [x, y] of points) ctx.lineTo(x, y);
-    if (fill) ctx.closePath();
-    shape(fill, stroke, width);
+    for (const [x,y] of points) ctx.lineTo(x,y);
+    if (fill) { ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+    if (color) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke(); }
   }
-  function oval(x, y, rx, ry, fill, stroke, width = 1) {
+  function oval(x,y,rx,ry,fill,color,width=1) {
     ctx.beginPath();
-    ctx.ellipse(x, y, rx, ry, 0, 0, tau);
-    shape(fill, stroke, width);
+    ctx.ellipse(x,y,rx,ry,0,0,tau);
+    if (fill) { ctx.fillStyle=fill; ctx.fill(); }
+    if (color) { ctx.strokeStyle=color; ctx.lineWidth=width; ctx.stroke(); }
   }
-  function glow(x, y, r, color) {
-    const fill = ctx.createRadialGradient(x, y, 0, x, y, r);
-    fill.addColorStop(0, color);
-    fill.addColorStop(1, color + '00');
-    oval(x, y, r, r, fill);
+  function gradient(x1,y1,x2,y2,stops) {
+    const g = ctx.createLinearGradient(x1,y1,x2,y2);
+    stops.forEach((c,i) => g.addColorStop(i/(stops.length-1), c));
+    return g;
   }
-  function spark(x, y, color, r = 3) {
-    glow(x, y, r * 3.3, color);
-    oval(x, y, r, r, '#fff', color, 1.5);
+  function glow(x,y,r,c) {
+    const g = ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,c);
+    g.addColorStop(1,c+'00');
+    oval(x,y,r,r,g);
   }
-  function shadow(x, y, width) {
+  function shadow(x,y,w,h=0.14) {
     ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(1, 0.11);
-    glow(0, 0, width, '#b7c3c7');
+    ctx.translate(x,y); ctx.scale(1,h);
+    glow(0,0,w,'#71838c');
     ctx.restore();
   }
-
-  // White light disperses into rays with different refraction angles.
-  function wavelength(t) {
-    // Show representative long and short waves along the prism's output rays.
-    const colors = ['#df3844', '#f66821', '#ffb719', '#78b523', '#0cb596', '#0397d1', '#385fce', '#793eae'];
-    const start = [3, 103], face = [48, 80], tip = [81, 5], base = [20, 143], end = [142, 143];
-    shadow(91, 146, 82);
-    path([tip, [102, -3], [163, 133], end], ink, 1.2, gradient(104, 16, 168, 120, glass));
-    path([base, [42, 133], [163, 133], end], '#4d8397', 1, '#81baca6b');
-    path([base, tip, end], ink, 1.7, gradient(32, 67, 124, 120, ['#a6dce9', '#effcfe', '#c5e4ee', '#8cbbcd']));
-    path([[26, 139], [81, 13], [136, 139]], '#ffffffdb', 2.2);
-    path([start, face], '#557684', 7);
-    path([start, face], '#fff', 4.5);
-    const progress = (t / 3 + 0.37) % 1;
-    if (progress < 0.2) spark(...at(start, face, progress * 5), blue);
-    const rays = colors.map((color, i) => {
-      const y = 66 + 2.6 * i;
-      return [[81 + (y - 5) * 61 / 138, y], [234, 74 + 11.7 * i]];
-    });
-    rays.forEach(([exit, out], i) => {
-      if (!i) return;
-      const [prev, last] = rays[i - 1];
-      path([face, prev, last, out, exit], null, 0, gradient(0, last[1], 0, out[1], [colors[i - 1] + '7a', colors[i] + '61']));
-    });
-    rays.forEach(([exit, out], i) => {
-      path([face, exit, out], colors[i], 1.45);
-      if (progress >= 0.2) {
-        const p = progress < 0.46 ? at(face, exit, (progress - 0.2) / 0.26) : at(exit, out, (progress - 0.46) / 0.54);
-        oval(...p, 2.7, 2.7, '#fff', colors[i], 1.1);
+  function spark(p,c,r=3) {
+    glow(...p,3.5*r,c);
+    oval(...p,r,r,'#fff',c,1.35);
+  }
+  function arrow(p,q,c,width=1.6,size=5) {
+    path([p,q],c,width);
+    const a=Math.atan2(q[1]-p[1],q[0]-p[0]);
+    const wing=b=>[q[0]-size*cos(a+b),q[1]-size*sin(a+b)];
+    path([wing(-0.6),q,wing(0.6)],c,width);
+  }
+  function canvas(w,h) {
+    const el = document.createElement('canvas');
+    el.width=w; el.height=h;
+    return el;
+  }
+  // One scene for the renderer, the design preview, the sensor stack and
+  // the reconstruction. Cache the geometric terms and update lighting only.
+  function createScene() {
+    const w=440, h=320;
+    const layers = range(3, () => canvas(w,h));
+    const buffers = layers.map(el=>el.getContext('2d').createImageData(w,h));
+    const [shaded, normalMap, reflectance] = buffers.map(b=>b.data);
+    const pixels=[];
+    const materials = [[22,143,151],[203,104,51],[224,223,209]];
+    // Orthographic view. The ring is inclined relative to the image plane.
+    const axis = [-0.53,-0.33,sqrt(1-0.53**2-0.33**2)];
+    function ring(x,y) {
+      if (x*x+y*y>66*66) return;
+      let z=69;
+      for (let k=0;k<40 && z>-66;k++) {
+        const d=x*axis[0]+y*axis[1]+z*axis[2];
+        const radial=sqrt(max(0,x*x+y*y+z*z-d*d));
+        const delta=sqrt((radial-46)**2+d*d)-19;
+        if (delta<0.04) {
+          return [x,y,z].map((v,i)=>(v-46*(v-d*axis[i])/radial)/19);
+        }
+        z-=delta;
       }
-      if (i === 0 || i === 7) {
-        const length = hypot(out[0] - exit[0], out[1] - exit[1]);
-        const period = i ? 20 : 34;
-        const wave = range(130, j => {
-          const u = 0.16 + j * 0.83 / 129;
-          const y = Math.min(1, (u - 0.16) * 4) * 8 * sin(tau * (length * u - t * 23) / period);
-          const point = at(exit, out, u);
-          return [point[0] - y * (out[1] - exit[1]) / length, point[1] + y * (out[0] - exit[0]) / length];
-        });
-        path(wave, '#fffc', 4);
-        path(wave, colors[i], 2.25);
+    }
+    function sphere(x,y,r) {
+      const q=1-(x*x+y*y)/(r*r);
+      if (q>=0) return [x/r,y/r,sqrt(q)];
+    }
+    for (let j=0;j<h;j++) for (let i=0;i<w;i++) {
+      const x=i/2, y=j/2, off=(j*w+i)*4;
+      let m=1, n=sphere(x-156,y-104,45);
+      if (!n) { m=2; n=sphere(x-46,y-126,24); }
+      if (!n) { m=0; n=ring(x-82,y-76); }
+      if (!n) continue;
+      const [nx,ny,nz]=n, [r,g,b]=materials[m];
+      const rx=2*nx*nz, ry=2*ny*nz, rz=2*nz*nz-1;
+      const rim=(1-nz)**3;
+      const softbox=clamp((0.22-abs(rx+0.55))*17)*clamp((0.37-abs(ry+0.43))*16)*clamp(rz*5);
+      const strip=clamp((0.09-abs(rx-0.78))*22)*clamp((0.48-abs(ry))*15)*clamp(rz*5);
+      const studio=(m===1?0.34:0.12)*(1-ry)+0.16*rim;
+      const ambient=0.29+studio+0.14*ny;
+      const occlusion=1-0.54*clamp((y-125)/26);
+      const glint=(softbox*99+strip*113+rim*72)*(m===1?1:m===0?0.62:0.1);
+      pixels.push({off, nx,ny,nz, r,g,b, ambient,glint,occlusion, matte:m===2, metal:m===1});
+      shaded[off+3]=255;
+      normalMap.set([125+126*nx,125-126*ny,133+122*nz,255],off);
+      reflectance.set([r,g,b,255],off);
+    }
+    layers.slice(1).forEach((el,i)=>el.getContext('2d').putImageData(buffers[i+1],0,0));
+    function render(s, ly=-0.83, lz=0.59) {
+      const lx=-0.55+0.44*s;
+      const il=1/sqrt(lx*lx+ly*ly+lz*lz);
+      const ih=1/sqrt(lx*lx+ly*ly+(lz+1/il)**2);
+      for (const p of pixels) {
+        const dot=p.nx*lx+p.ny*ly+p.nz*lz;
+        const half=clamp((dot+p.nz/il)*ih);
+        const h4=half*half*half*half, h16=h4*h4*h4*h4, h64=h16*h16*h16*h16;
+        const diffuse=max(0,dot*il);
+        const level=p.occlusion*(p.ambient+(p.metal?0.51:0.78)*diffuse);
+        const spec=p.glint+(p.matte?10*h16:p.metal?176*h64*h64:125*h64);
+        const k=p.off;
+        shaded[k]=p.r*level+spec;
+        shaded[k+1]=p.g*level+spec*(p.metal?0.83:1);
+        shaded[k+2]=p.b*level+spec*(p.metal?0.6:1);
       }
-    });
-    path([[102, -3], [163, 133]], '#47728288', 1);
-    path([tip, end], '#ffffffa8', 1.4);
+      layers[0].getContext('2d').putImageData(buffers[0],0,0);
+    }
+    // Render two further exposures with distinct source directions and
+    // a relit view. Only radiance images go to the camera illustration.
+    for (const light of [[3, -0.15, 0.32], [-1.3, 0.45, 0.24], [2.7, -0.7, 0.5]]) {
+      render(...light);
+      const image=canvas(w,h);
+      image.getContext('2d').drawImage(layers[0],0,0);
+      layers.push(image);
+    }
+    return {layers,render};
   }
 
-  // A tunable phase profile converts planar fronts into converging arcs.
-  function phase(t) {
-    const focus = 184 + 31 * sin(t * tau / 6);
-    const f = focus - 84;
-    const spacing = 19;
-    const advance = (t * 27) % spacing;
-    shadow(86, 143, 43);
-    path([[4, 80], [235, 80]], '#9dabb3', 1);
-    path([[6, 26], [84, 26], [84, 134], [6, 134]], null, 0, gradient(6, 80, 84, 80, ['#99dcee11','#7dcce44d']));
-    for (let x = 5 + advance; x < 80; x += spacing) {
-      path([[x, 26], [x, 134]], '#267c9d', 2.4);
-    }
-    path([[84, 26], [focus, 80], [84, 134]], null, 0, gradient(84, 80, focus, 80, ['#5cbfd624', '#088da944', '#ffb3298c']));
-    for (let i = -2; i <= 2; i++) path([[84, 80 + i * 27], [focus, 80]], '#167e985c', 1.2);
-    const angle = Math.atan(54 / f);
-    for (let r = f - advance; r > 2; r -= spacing) {
-      path(range(25, k => {
-        const phi = angle * (k / 12 - 1);
-        return [focus - r * cos(phi), 80 + r * sin(phi)];
-      }), '#046d90', 2.2);
-    }
-    path([[79, 21], [85, 18], [85, 138], [79, 142]], ink, 1.3, '#6f9db2');
-    for (let k = -9; k <= 9; k++) {
-      const y = k * 6.2;
-      const h = 4 + 13 * (1 - (hypot(y, f) - f) / 22);
-      ctx.fillStyle = gradient(84, 0, 84 + h, 0, ['#115a7c', '#73d6dc']);
-      ctx.fillRect(84, 77.5 + y, h, 5);
-    }
-    path([[focus, 61], [focus, 99]], '#d57c34', 1.4);
-    spark(focus, 80, amber, 5.5);
-    // Reference and shifted waves show the center-to-edge phase delay.
-    const shift = (hypot(54, f) - f) * tau / spacing;
-    const trace = offset => range(101, j => [112 + j * 1.16, 137 - 12 * sin(j * tau / 41 + offset)]);
-    path([[111, 137], [231, 137]], '#b7c5c7', 1);
-    ctx.setLineDash([3, 3]);
-    path(trace(0), '#6c7784', 1.65);
+  const scene=createScene();
+  const camera=map.querySelector('[href="#systems"] img');
+  function ground() {
+    shadow(105,142,103,0.16);
+    shadow(155,149,54);
+    shadow(47,150,33);
+    shadow(67,133,43);
+  }
+  function simulation(t) {
+    const s=sin(t*tau/8);
+    ctx.save();
+    ctx.translate(12,29); ctx.scale(1.13,1.13);
+    ground();
+    ctx.drawImage(scene.layers[0],0,0,220,160);
+    ctx.restore();
+
+    // Light arrives at the copper surface. Its reflectance lobe follows
+    // the mirror direction as the source moves.
+    const source=[86+72*s,16], p=[188,96];
+    const angle=Math.atan2(p[0]-source[0],p[1]-source[1]);
+    const endpoint=(a,r)=>[p[0]+r*sin(a),p[1]-r*cos(a)];
+    const out=endpoint(angle,84);
+    const lobe=range(81,i=>{
+      const a=(i/80-0.5)*PI;
+      return endpoint(a,14*cos(a)+55*max(0,cos(a-angle))**22);
+    });
+    path([p,...lobe], '#bb591f',1.15,gradient(...p,...out,['#f5a94790','#f7b04024']));
+    ctx.setLineDash([3,4]);
+    path([p,endpoint(0,75)],ink,1.05);
     ctx.setLineDash([]);
-    path(trace(shift), blue, 2.45);
+    arrow(source,p,'#c67217',1.8,6);
+    arrow(p,out,'#cf7423',1.8,6);
+    for (let i=-1;i<=1;i+=2) {
+      const c=i===-1?blue:'#bc4156';
+      path([[source[0]+i*5,source[1]],p,endpoint(angle+i*0.08,82)],c+'af',1.3);
+    }
+    const v=(t/2.8)%1;
+    spark(v<0.52 ? at(source,p,v/0.52) : at(p,out,(v-0.52)/0.48),amber,3.4);
+    glow(...source,17,'#ffc541');
+    oval(...source,6.5,6.5,'#fff5a5','#db8414',1.4);
+    for (let i=0;i<8;i++) {
+      const a=i*tau/8;
+      path([[source[0]+9*cos(a),source[1]+9*sin(a)],[source[0]+13*cos(a),source[1]+13*sin(a)]],'#cd7b18',1.35);
+    }
   }
-
-  function metasurface(t) {
-    // Front face of a patterned film in an oblique projection.
-    const project = (u, v, h = 0) => [86 + u * 59 - h, 39 - u * 32 + v * 109 - h * 0.21];
-    const A = project(0, 0), B = project(1, 0), C = project(1, 1), D = project(0, 1);
-    const edge = p => [p[0] + 7, p[1] + 3.5];
-    shadow(119, 150, 56);
-
-    // Colors distinguish orthogonal polarizations, not wavelengths.
-    function beam(p, q, color, delay, scale) {
-      const dx = q[0] - p[0], dy = q[1] - p[1];
-      const length = hypot(dx, dy);
-      const count = 66;
-      const curve = range(count + 1, i => {
-        const fraction = i / count;
-        const amount = 12 * sin(tau * ((length * fraction + delay) / 41 - t * 0.59));
-        const [x, y] = at(p, q, fraction);
-        return [x - scale * dy / length * amount, y + scale * dx / length * amount];
-      });
-      path([p, q], color + '88', 1.4);
-      for (let j = 1; j < count; j += 2) path([at(p, q, j / count), curve[j]], color + '70', 1.4);
-      path(curve, color, 2.4);
-      spark(...at(p, q, (t * 0.42 + 0.1) % 1), color, 2.8);
+  // The same wavelength-dependent paths run through both optical sketches.
+  function lens(x,y,rx,ry) {
+    const outline = range(65,i=>{
+      const a=tau*i/64;
+      return [x+rx*cos(a),y+ry*sin(a)];
+    });
+    path(outline,'#34657c',1.5,gradient(x-rx,y,x+rx,y,glass));
+    path(range(25,i=>[x+rx*0.66*cos(1.5+i/8),y+0.90*ry*sin(1.5+i/8)]),'#ffffffda',2.4);
+  }
+  function design(t) {
+    // A design iteration changes the lens, the rendered preview and
+    // the error fed back to the next iteration.
+    const u=(t/7.5+0.09)%1;
+    const progress=clamp(u*1.28);
+    const loss=(0.07+0.93*exp(-progress*4.5))*(1-0.18*sin(progress*19));
+    const f=132+42*loss;
+    const width=10+7*(1-loss);
+    shadow(64,134,51);
+    lens(40,78,width,49);
+    lens(82,78,7+4*loss,42);
+    for (let i=0;i<5;i++) {
+      const y=(i-2)*17;
+      const dest=[132,78+y*(f-132)/(f-82)];
+      const color=colors[5-i];
+      path([[5,78+y],[40,78+y],[82,78+y*0.8],dest],color,1.6);
+      const v=(t*0.33+i*0.04)%1;
+      if (v>0.62) oval(...at([82,78+y*0.8],dest,(v-0.62)/0.38),2,2,color);
     }
-    beam([120, 80], [212, 21], blue, 73, 1);
-    beam([120, 80], [212, 139], coral, 73, -1);
-    // End-on electric-field axes identify the two orthogonal output states.
-    for (const [y, vertical, color] of [[14, true, blue], [146, false, coral]]) {
-      ctx.save();
-      ctx.translate(220, y);
-      if (vertical) ctx.rotate(PI / 2);
-      oval(0, 0, 17.5, 17.5, '#fff', color, 1.3);
-      path([[-12, 0], [12, 0]], color, 2);
-      for (const sign of [1, -1]) path([[8 * sign, -3], [12 * sign, 0], [8 * sign, 3]], color, 1.7);
-      oval(8 * sin(tau * 0.59 * t), 0, 3, 3, color);
-      ctx.restore();
+    path([[131,44],[131,112]],ink,2.5);
+    glow(132,78,6+13*loss,amber);
+    path([[145,36],[267,36],[267,125],[145,125]],ink,1.6,'#edf3f6');
+    ctx.save();
+    ctx.filter='blur('+(9*loss).toFixed(1)+'px)';
+    ctx.drawImage(scene.layers[0],151,38,112,82);
+    ctx.restore();
+    path([[145,125],[267,125],[267,137],[145,137]],ink,1.1,'#3a5366');
+    oval(259,131,2,2,'#64dcc3');
+    // Return path and loss curve.
+    path([[212,138],[212,187],[69,187]],teal,1.8);
+    arrow([69,187],[69,147],teal,1.8,6);
+    const curve=range(101,i=>[86+i*1.02,178-29*exp(-4.5*i/100)*(1-0.18*sin(0.19*i))]);
+    path(curve,'#a3bbc5',1.5);
+    path(curve.slice(0,2+Math.floor(progress*99)),red,2.5);
+    spark(curve[Math.floor(progress*100)],red,3);
+  }
+  function optics(t) {
+    ctx.save();ctx.translate(6,14);ctx.scale(1.1,1.1);
+    const project=(u,v,h=0)=>[90+u*59-h,45-u*32+v*117-h*0.21];
+    const A=project(0,0),B=project(1,0),C=project(1,1),D=project(0,1);
+    const edge=p=>[p[0]+7,p[1]+3.5];
+    shadow(117,165,75);
+    // A patterned metasurface redirects incident light into a dot array.
+    const lattice=(i,j)=>[174+i*14+j*2,52+j*18-i*6];
+    path([lattice(-0.5,-0.5),lattice(4.5,-0.5),lattice(4.5,5.5),lattice(-0.5,5.5)],'#94b8c5',1.1,'#d2e6ea44');
+    for (let j=0;j<6;j++) for (let i=0;i<5;i++) {
+      const p=lattice(i,j);
+      const c=colors[(i+j)%colors.length];
+      const u=(t*0.42+0.1*j)%1;
+      if (i===4 || (i===0 && j%2===1)) {
+        path([[108,90],p],c+'8c',1.1);
+        oval(...at([108,90],p,u),2,2,c);
+      }
+      const r=2.3+1.1*sin(u*tau);
+      oval(...p,r,r,'#fff',c,1.5);
     }
-    path([B, edge(B), edge(C), C], ink, 1.5, '#779cae');
-    path([C, edge(C), edge(D), D], ink, 1.5, '#54798e');
-    path([A, B, C, D], ink, 1.6, gradient(84, 70, 146, 88, ['#d7edf1', '#e4f8fc', '#70abbd']));
+    path([B,edge(B),edge(C),C],ink,1.5,'#779cae');
+    path([C,edge(C),edge(D),D],ink,1.5,'#54798e');
+    path([A,B,C,D],ink,1.6,gradient(84,70,146,88,['#d7edf1','#e4f8fc','#70abbd']));
     // Each anisotropic nanofin is oriented in the plane of the surface.
     for (let row = 0; row < 8; row++) {
       for (let col = 4; col >= 0; col--) {
@@ -196,205 +266,161 @@
         path(top, ink, 0.85, 'hsl(' + hue + ' 65% 72%)');
       }
     }
-    beam([5, 80], [83, 80], blue, 0, 1);
-    path(range(48, i => {
-      const v = 10 * sin(tau * (i * 78 / 47 / 41 - t * 0.59));
-      return [5 + i * 78 / 47 + 0.58 * v, 80 - 0.66 * v];
-    }), coral, 2);
-  }
-
-  // The horizontal spacing of the peaks tracks the round-trip travel time.
-  function flight(t) {
-    const x = 178 + 27 * cos(t * tau / 8);
-    const progress = (t / 2.6 + 0.2) % 1;
-    const peak = 38 + (x - 53) * 1.06;
-    const delay = (peak - 38) / 190;
-    shadow(34, 94, 33);
-    shadow(x + 8, 98, 32);
-    path([[8, 22], [25, 13], [60, 18], [42, 28]], ink, 1.4, '#83aaba');
-    path([[8, 22], [42, 28], [42, 89], [8, 80]], ink, 1.5, gradient(8, 20, 40, 86, alloy));
-    path([[42, 28], [60, 18], [60, 79], [42, 89]], ink, 1.6, '#496778');
-    for (const y of [39, 67]) {
-      oval(52, y, 7, 11, '#142736', '#9ebeca');
-      oval(53, y, 4, 7, y === 39 ? '#ffbd5a' : '#4ec4c7');
+    lens(29,91,11,46);
+    for (let i=-2;i<=2;i++) {
+      const y=91+i*15;
+      const end=[83,91+i*8];
+      const c=colors[i+3];
+      path([[0,y],[29,y],end],c,1.65);
+      const u=(t*0.48+0.02*i)%1;
+      oval(...at([29,y],end,u),2.3,2.3,c);
     }
-    for (let i = 0; i < 4; i++) path([[13 + i * 5, 33 + i], [13 + i * 5, 48 + i]], ink, 2.3);
-    path([[x, 18], [x + 20, 6], [x + 20, 81], [x, 94]], ink, 1.5, gradient(x, 0, x + 20, 0, glass));
-    path([[x + 20, 6], [x + 26, 11], [x + 26, 85], [x + 20, 81]], ink, 1, '#7795a6');
-    path([[x, 94], [x + 20, 81], [x + 26, 85], [x + 6, 99]], ink, 1, '#88a7bc');
-    const out = [57, 39], hit = [x, 52], back = [57, 67];
-    path([out, hit], '#e79c2ea0', 2.4);
-    path([hit, back], '#107c98a0', 2.4);
-    const pos = progress / delay;
-    if (pos < 1) {
-      const going = pos < 0.5;
-      const [a, b, u] = going ? [out, hit, pos * 2] : [hit, back, pos * 2 - 1];
-      const c = going ? amber : blue;
-      path([at(a, b, Math.max(0, u - 0.2)), at(a, b, u)], c, 5);
-      spark(...at(a, b, u), c, 4.4);
-    }
-    glow(x, 52, 4 + 14 * pulse(pos - 0.5, 0.07), '#f49721');
-    path([[11, 146], [231, 146], [225, 142]], '#839ba4', 1.3);
-    for (let i = 16; i < 220; i += 16) path([[i, 146], [i, 150]], ink, 1);
-    const height = u => 142 - 36 * pulse(u - 38, 6) - 26 * pulse(u - peak, 9);
-    for (const [center, color, width] of [[38, amber, 22], [peak, blue, 32]]) {
-      path(range(2 * width + 1, i => [center - width + i, height(center - width + i)]), color, 2.3, color + '28');
-    }
-    const mid = (48 + peak - 11) / 2;
-    path([[48, 113], [mid - 13, 113]], ink, 1.2);
-    path([[mid + 13, 113], [peak - 11, 113]], ink, 1.2);
-    ctx.fillStyle = ink;
-    ctx.font = '600 15px Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Δt', mid, 118);
-    for (const [u, s] of [[48, 1], [peak - 11, -1]]) path([[u + s * 5, 110], [u, 113], [u + s * 5, 116]], ink, 1.2);
-    const tick = 38 + 190 * progress;
-    oval(tick, height(tick), 3, 3, ink);
-  }
-
-  // Multiple illumination directions reveal the same surface. Render a
-  // parametric torus with Lambertian shading and depth-sort its mesh faces.
-  function torus(tilt, azimuth, light, mesh) {
-    const n = mesh ? 42 : 28, m = mesh ? 18 : 12;
-    const ct = cos(tilt), st = sin(tilt), ca = cos(azimuth), sa = sin(azimuth);
-    const faces = [];
-    const grid = range(n, i => {
-      const u = i * tau / n;
-      return range(m, j => {
-        const v = j * tau / m, radius = 0.68 + 0.32 * cos(v);
-        const x = radius * cos(u), y = radius * sin(u) * ct - 0.32 * sin(v) * st;
-        const z = radius * sin(u) * st + 0.32 * sin(v) * ct;
-        const nx = cos(v) * cos(u), ny = cos(v) * sin(u) * ct - sin(v) * st;
-        const nz = cos(v) * sin(u) * st + sin(v) * ct;
-        const shade = Math.max(0, (nx * ca - ny * sa) * light[0] + (nx * sa + ny * ca) * light[1] + nz * light[2]);
-        return { x: x * ca - y * sa, y: x * sa + y * ca, z, shade };
-      });
-    });
-    for (let i = 0; i < n; i++) {
-      const a = grid[i], b = grid[(i + 1) % n];
-      for (let j = 0; j < m; j++) {
-        const k = (j + 1) % m;
-        const quad = [a[j], b[j], b[k], a[k]];
-        const z = quad.reduce((sum, v) => sum + v.z, 0);
-        const shade = quad.reduce((sum, v) => sum + v.shade, 0) / 4;
-        faces.push({ quad, z, shade });
-      }
-    }
-    faces.sort((a, b) => a.z - b.z);
-    for (const { quad, z, shade } of faces) {
-      const value = 19 + 55 * shade + 1.8 * z;
-      const fill = mesh ? `hsl(${193 - 18 * z},58%,${value}%)` : `hsl(205,14%,${value}%)`;
-      path(quad.map(p => [p.x, p.y]), mesh ? '#c5fcfbad' : fill, mesh ? 0.01 : 0.05, fill);
-    }
-  }
-
-  function renderTorus(tilt, azimuth, light, mesh, x, y, size) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(size, size);
-    torus(tilt, azimuth, light, mesh);
     ctx.restore();
   }
-
-  const lights = [[-0.84, -0.33, 0.43], [0.77, -0.51, 0.38], [0, 0.87, 0.49]];
-  let measurements;
-  function amplitude(t) {
-    // Three illuminated views feed the reconstruction. The wave height
-    // represents field amplitude and the lightness of the spot follows A².
-    if (!measurements) {
-      measurements = document.createElement('canvas');
-      measurements.width = 132;
-      measurements.height = 480;
-      const target = ctx;
-      ctx = measurements.getContext('2d');
-      ctx.scale(3, 3);
-      lights.forEach((light, i) => renderTorus(0.68, -0.55, light, false, 22, 25 + 55 * i, 20));
-      ctx = target;
+  function systems(t) {
+    shadow(91,172,76);
+    if (camera.naturalWidth) ctx.drawImage(camera,0,23,165,143);
+    const sweep=(t*0.26)%1;
+    for (let j=0;j<3;j++) {
+      const x=164+6*j, y=7+66*j;
+      const c=[blue,'#725297','#ba4a58'][j];
+      path([[138,101],[x-10,y+29],[x,y+29]],c+'bb',1.6);
+      spark(at([138,101],[x,y+29],(sweep*2)%1),c,2.4);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.transform(1,-0.07,0,1,0,0);
+      path([[0,0],[88,0],[88,61],[0,61]],ink,1.2,'#122637');
+      ctx.drawImage(scene.layers[[0,3,4][j]],5,2,78,56);
+      const row=(sweep+j*0.1)%1;
+      ctx.fillStyle='#101c3770';
+      ctx.fillRect(1,60*row,86,60*(1-row));
+      path([[1,60*row],[87,60*row]],'#a5f6ff',1.8);
+      ctx.restore();
     }
-    ctx.drawImage(measurements, 0, 0, 44, 160);
-    for (let i = 0; i < 3; i++) {
-      const y = 25 + 55 * i;
-      const progress = (t / 4.5 + 1 - i / 3) % 1;
-      const a = [0.58, 1, 0.35][i];
-      const color = progress < 1 / 3 ? '#c47916' : blue;
-      path([[44, y], [95, y], [115, 80]], '#9fb4bc', 1.2);
-      path(range(57, j => [46 + j * 0.79, y + 16 * a * sin(tau * (j / 28 - t * 0.68))]), color, 2);
-      oval(95, y, 4.2, 4.2, 'rgba(236, 147, 15, ' + a * a + ')', '#be7b2b', 1);
-      if (progress < 1 / 3) {
-        oval(22, y, 21, 21, null, '#d99230', 1.6);
-        spark(...at([95, y], [115, 80], progress * 3), amber, 2.8);
-      }
+  }
+  function solvers(t) {
+    // The sweep exposes recovered shape, surface color and relit appearance.
+    const p=(t/9+0.08)%1;
+    const views=[1,2,5];
+    const step=Math.floor(p*3), layer=views[step], next=views[(step+1)%3];
+    const sweep=clamp((p*3-step-0.26)/0.69);
+    ctx.save();
+    ctx.translate(21,-8);ctx.scale(1.04,1.04);
+    ground();
+    ctx.drawImage(scene.layers[layer],0,0,220,160);
+    const edge=220*(0.5-0.5*cos(PI*sweep));
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,0,edge,160);ctx.clip();
+    ctx.drawImage(scene.layers[next],0,0,220,160);
+    ctx.restore();
+    if(edge>15 && edge<205) {
+      path([[edge,12],[edge,151]],'#ffffffdd',4);
+      path([[edge,12],[edge,151]],blue,1.5);
+      oval(edge,12,3,3,blue);
     }
-    shadow(175, 142, 61);
-    renderTorus(0.68 + 0.32 * sin(t * tau / 7), -0.55 + 0.45 * sin(t * tau / 9), [-0.45, -0.68, 0.57], true, 175, 80, 62);
-    ctx.fillStyle = ink;
-    ctx.font = 'italic 18px Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('I ∝ A²', 175, 165);
-  }
-
-  const renderers = [wavelength, phase, metasurface, flight, amplitude];
-  const nodes = [...map.querySelectorAll('.map-node')];
-  const canvases = nodes.map(node => node.querySelector('canvas'));
-  const caption = document.querySelector('.field-intro');
-  const intro = caption.textContent;
-  const wide = matchMedia('(min-width: 761px)');
-  function describe() {
-    const current = nodes.find(node => node.matches(':hover')) ||
-      nodes.find(node => node.matches(':focus-visible'));
-    caption.textContent = wide.matches && current ? current.querySelector('.sr-only').textContent : intro;
-  }
-  for (const node of nodes) {
-    node.addEventListener('pointerenter', describe);
-    node.addEventListener('pointerleave', describe);
-    node.addEventListener('focus', describe);
-    node.addEventListener('blur', describe);
-  }
-  wide.addEventListener('change', describe);
-  const contexts = canvases.map(c => c.getContext('2d'));
-  if (contexts.some(c => !c)) return;
-  function draw(t) {
-    contexts.forEach((context, i) => {
-      ctx = context;
-      ctx.setTransform(2.5, 0, 0, 2.5, 0, 40);
-      ctx.lineJoin = ctx.lineCap = 'round';
-      ctx.clearRect(0, -16, 240, 192);
-      renderers[i](t);
+    ctx.restore();
+    views.forEach((index,i)=>{
+      const x=23+i*87;
+      ctx.drawImage(scene.layers[index],x,149,52,38);
+      const active=(sweep>0.5?next:layer)===index;
+      ctx.fillStyle=active?red:ink;
+      ctx.font='600 13px Manrope, sans-serif';
+      ctx.textAlign='center';
+      ctx.fillText(['Normals','Reflectance','Relit'][i],x+26,201);
     });
   }
-
-  let enabled = !reduced.matches;
-  let visible = false;
-  let elapsed = 0.85;
-  let previous = 0;
-  let frame;
-  function loop(now) {
-    if (now - previous >= 1000 / 25) {
-      elapsed += Math.min(now - previous, 80) / 1000;
-      draw(elapsed);
-      previous = now;
+  // A transverse field and two delayed pulses describe the shared light
+  // model above the whole diagram, independently of the five stages.
+  function wave(t) {
+    const a=t*tau*0.29;
+    const angle=PI*0.27+0.4*sin(a*0.41);
+    const dir=v=>[32+v*cos(angle),38-v*sin(angle)];
+    oval(32,38,28,28,'#d3e5e938','#92aeb8',1.15);
+    path([[4,38],[299,38]],'#a1b4bb',1.15);
+    path([[32,10],[32,66]],'#bad0d7',1);
+    path([dir(-24),dir(24)],blue,2.55);
+    oval(...dir(22*sin(a)),3.8,3.8,'#fff',blue,1.9);
+    for(let j=0;j<6;j++) {
+      const pts=range(151,i=>{
+        const u=i/150;
+        const gain=sin(PI*u)**1.2;
+        const phase=tau*(u-0.5)*(3.35+0.22*j)-a+j*0.58;
+        return [63+237*u+gain*6*cos(phase),38+gain*30*sin(phase)];
+      });
+      for(let i=3;i<150;i+=4) path([[63+1.58*i,38],pts[i]],colors[j]+'38',1.3);
+      path(pts,colors[j]+'e0',1.85);
     }
-    frame = requestAnimationFrame(loop);
+  }
+  function transient(t) {
+    const time=202+24*sin(t*0.65);
+    path([[0,45],[298,45]],'#90a3a7',1.2);
+    for (const [pos,amp,spread,c] of [[50,26,20,'#de8213'],[time,18,30,blue]]) {
+      const env=x=>amp*exp(-(((x-pos)/spread)**2));
+      const curve=range(301,i=>[i,45-env(i)]);
+      ctx.setLineDash([3,3]);
+      path(curve,c+'c0',1.2);
+      ctx.setLineDash([]);
+      path(range(591,i=>[i/2,45-env(i/2)*cos((i/2-pos)*0.43-t*2.15)]),c,2);
+    }
+    const center=(50+time)/2;
+    arrow([center-15,14],[50,14],ink,1.3,4);
+    arrow([center+15,14],[time,14],ink,1.3,4);
+    ctx.fillStyle=ink; ctx.font='600 14px Arial, sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Δt',center,18);
+  }
+
+  const sketches=[simulation,design,optics,systems,solvers];
+  const diagrams=[...map.querySelectorAll('.sketch canvas')].map(el=>el.getContext('2d'));
+  const signals=[...map.querySelectorAll('.signal canvas')].map(el=>el.getContext('2d'));
+  if ([...diagrams,...signals].some(c=>!c)) return;
+  function draw(t) {
+    scene.render(sin(t*tau/8));
+    for(const [index,c] of diagrams.entries()) {
+      ctx=c;
+      ctx.setTransform(2,0,0,2,0,0);
+      ctx.lineJoin=ctx.lineCap='round';
+      ctx.clearRect(0,0,272,210);
+      sketches[index](t);
+    }
+    signals.forEach((c,i)=>{
+      ctx=c;
+      ctx.setTransform(2,0,0,2,0,0);
+      ctx.clearRect(0,0,300,76);
+      if(i===0) wave(t);
+      else transient(t);
+    });
+  }
+  let enabled=!reduced.matches;
+  let visible=false;
+  let elapsed=1.3,previous=0,frame;
+  function loop(now) {
+    if (now-previous>=1000/24) {
+      elapsed+=min(now-previous,90)/1000;
+      draw(elapsed);
+      previous=now;
+    }
+    frame=requestAnimationFrame(loop);
   }
   function update() {
     cancelAnimationFrame(frame);
-    toggle.textContent = enabled ? 'Pause animation' : 'Play animation';
-    toggle.classList.toggle('paused', !enabled);
-    if (enabled && visible && !document.hidden && !viewer.open) {
-      previous = performance.now();
-      frame = requestAnimationFrame(loop);
+    toggle.textContent=enabled?'Pause animation':'Play animation';
+    toggle.classList.toggle('paused',!enabled);
+    if(enabled && visible && !document.hidden && !viewer.open) {
+      previous=performance.now();
+      frame=requestAnimationFrame(loop);
     }
   }
   draw(elapsed);
+  if(!camera.complete) camera.addEventListener('load',()=>draw(elapsed),{once:true});
   map.classList.add('illustrated');
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => { enabled = !enabled; update(); });
-  reduced.addEventListener('change', () => { enabled = !reduced.matches; update(); });
-  document.addEventListener('visibilitychange', update);
-  viewer.addEventListener('toggle', update);
-  new IntersectionObserver(entries => {
-    visible = entries[entries.length - 1].isIntersecting;
-    document.body.classList.toggle('viewing-diagram', visible);
+  toggle.hidden=false;
+  toggle.addEventListener('click',()=>{ enabled=!enabled; update(); });
+  reduced.addEventListener('change',()=>{ enabled=!reduced.matches; update(); });
+  document.addEventListener('visibilitychange',update);
+  viewer.addEventListener('toggle',update);
+  new IntersectionObserver(entries=>{
+    visible=entries[entries.length-1].isIntersecting;
+    document.body.classList.toggle('viewing-diagram',visible);
     update();
   }).observe(map);
 })();

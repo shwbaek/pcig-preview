@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=5">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=6">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -32,46 +32,75 @@
   <p class="eyebrow">Research</p>
   <button type="button" class="preview-toggle" hidden>Pause animation</button>
 </div>
-<h1 id="page-title">We use the <span>properties of light</span> to recover shape, materials and motion.</h1>
-<p class="field-intro">We study wavelength, phase, polarization, transient response and amplitude across all five research areas.</p>
+<h1 id="page-title">We design <span>optics and algorithms</span> together.</h1>
+<p class="field-intro">As light moves across an object, the changing highlights reveal clues about its shape, reflectance and surroundings. We measure how real materials scatter light, simulate its path from source to sensor and build imaging systems that recover 3D shape, materials and motion.</p>
 </section>
-<nav aria-label="Research overview" class="research-overview">
-<p class="feedback calibrate"><span>Calibrate the simulation with real measurements</span><span aria-hidden="true">Calibrate simulation</span></p>
-<div class="map-flow">
-  <a class="map-node" href="#simulation" aria-label="01 Simulation — Trace each wavelength" aria-describedby="simulation-example">
-    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/simulation.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">01</span> Simulation</strong><small>Trace each <em>wavelength</em></small></span>
-    <span class="sr-only" id="simulation-example">A prism separates wavelengths. Red light has a longer wavelength than violet light.</span>
-  </a>
-  <a class="map-node" href="#design-tools" aria-label="02 Design tools — Adjust phase to shift the focus" aria-describedby="design-tools-example">
-    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/design-tools.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">02</span> Design tools</strong><small>Adjust <em>phase</em> to shift the focus</small></span>
-    <span class="sr-only" id="design-tools-example">The phase difference between the center and edge of a lens sets where light comes to a focus.</span>
-  </a>
-  <a class="map-node" href="#optics" aria-label="03 Optics — Split polarizations with a metasurface" aria-describedby="optics-example">
-    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/optics.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">03</span> Optics</strong><small>Split <em>polarizations</em> with a metasurface</small></span>
-    <span class="sr-only" id="optics-example">The nanoscale pattern on a metasurface steers two orthogonal polarizations in different directions.</span>
-  </a>
-  <a class="map-node" href="#systems" aria-label="04 Systems — Measure the transient response" aria-describedby="systems-example">
-    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/systems.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">04</span> Systems</strong><small>Measure the <em>transient response</em></small></span>
-    <span class="sr-only" id="systems-example">Moving the target changes the time between the outgoing pulse and its return.</span>
-  </a>
-  <a class="map-node" href="#solvers" aria-label="05 Solvers — Recover shape from amplitude cues" aria-describedby="solvers-example">
-    <span class="sketch"><canvas width="600" height="480" aria-hidden="true"></canvas><img src="../assets/research/solvers.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">05</span> Solvers</strong><small>Recover shape from <em>amplitude</em> cues</small></span>
-    <span class="sr-only" id="solvers-example">Measured intensity scales with field amplitude squared. Comparing shading across images reveals surface shape.</span>
-  </a>
-</div>
-<p class="feedback refine"><span>Use reconstruction error to refine the design</span><span aria-hidden="true">Refine design</span></p>
+<nav aria-label="Research overview" class="research-overview" aria-describedby="shared-light">
+  <div class="signal" id="shared-light" role="group" aria-labelledby="light-heading">
+    <canvas width="600" height="152" aria-hidden="true"></canvas>
+    <div>
+      <p id="light-heading">Light properties we consider at every stage</p>
+      <ul><li>Wavelength</li><li>Polarization</li><li>Phase</li><li>Amplitude</li><li>Transient response</li></ul>
+    </div>
+    <canvas width="600" height="152" aria-hidden="true"></canvas>
+  </div>
+  <p class="feedback calibrate"><span>Real measurements calibrate the simulation</span><span aria-hidden="true">Calibrate the simulation</span></p>
+  <div class="map-flow">
+    <a class="map-node" href="#simulation" aria-label="01 Simulation — Physically based rendering" aria-describedby="simulation-example simulation-brief">
+      <span class="sketch"><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/simulation.png" alt=""></span>
+      <span class="map-label">
+        <strong><span class="area-number">01</span> Simulation</strong>
+        <span class="area-action">Physically based rendering</span>
+        <small id="simulation-brief">Predict camera images from geometry, lighting and measured reflectance.</small>
+      </span>
+      <span class="sr-only" id="simulation-example">A moving light illuminates a metal sphere, a matte sphere and a ring. The reflected light changes with the material and angle.</span>
+    </a>
+    <a class="map-node" href="#design-tools" aria-label="02 Design tools — Joint optimization" aria-describedby="design-tools-example design-tools-brief">
+      <span class="sketch"><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/design-tools.png" alt=""></span>
+      <span class="map-label">
+        <strong><span class="area-number">02</span> Design tools</strong>
+        <span class="area-action">Joint optimization</span>
+        <small id="design-tools-brief">Use differentiable models to optimize illumination, optics and reconstruction together.</small>
+      </span>
+      <span class="sr-only" id="design-tools-example">An optical model predicts a sensor image. Reconstruction error guides the next design iteration.</span>
+    </a>
+    <a class="map-node" href="#optics" aria-label="03 Optics — Lenses and metasurfaces" aria-describedby="optics-example optics-brief">
+      <span class="sketch"><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/optics.png" alt=""></span>
+      <span class="map-label">
+        <strong><span class="area-number">03</span> Optics</strong>
+        <span class="area-action">Lenses and metasurfaces</span>
+        <small id="optics-brief">Shape light to encode depth, color and material information in an image.</small>
+      </span>
+      <span class="sr-only" id="optics-example">A lens and an array of nanoscale structures shape incoming light into a projected pattern.</span>
+    </a>
+    <a class="map-node" href="#systems" aria-label="04 Systems — Physical prototypes" aria-describedby="systems-example systems-brief">
+      <span class="sketch"><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/systems.png" alt=""></span>
+      <span class="map-label">
+        <strong><span class="area-number">04</span> Systems</strong>
+        <span class="area-action">Physical prototypes</span>
+        <small id="systems-brief">Build and calibrate cameras, displays and robotic vision systems.</small>
+      </span>
+      <span class="sr-only" id="systems-example">A camera captures the scene under different lighting directions. The measured images help calibrate the simulation.</span>
+    </a>
+    <a class="map-node" href="#solvers" aria-label="05 Solvers — Inverse rendering" aria-describedby="solvers-example solvers-brief">
+      <span class="sketch"><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/solvers.png" alt=""></span>
+      <span class="map-label">
+        <strong><span class="area-number">05</span> Solvers</strong>
+        <span class="area-action">Inverse rendering</span>
+        <small id="solvers-brief">Recover shape, reflectance and lighting to see how a scene looks under new light.</small>
+      </span>
+      <span class="sr-only" id="solvers-example">The reconstructed scene cycles through surface normals, diffuse reflectance and a rendering under a new light.</span>
+    </a>
+  </div>
+  <p class="feedback refine"><span>Reconstruction errors guide the next design</span><span aria-hidden="true">Improve the design</span></p>
+  <p class="mobile-feedback"><span>↶ Real measurements calibrate the simulation.</span><span>↶ Reconstruction errors guide the next design.</span></p>
 </nav>
 <div class="research-areas">
 <section class="research-area" id="simulation" aria-labelledby="simulation-title">
   <span id="area1" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
     <div class="area-head"><h2 id="simulation-title"><span class="area-number">01</span> Simulation</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">How does the same material look at different wavelengths or through a polarizer? We measure how materials reflect and polarize light, then simulate what a camera will record. A transient simulation also tracks when the light arrives.</p>
+    <p class="area-description">We model light transport from the source through the scene and camera optics to the sensor. A material’s bidirectional reflectance distribution function (BRDF) describes how it reflects light from each incoming direction toward each viewing direction. We measure this response across wavelengths and polarization states, then use it to render scenes under new lighting.</p>
   </div>
   <a class="feature-video" href="../assets/video/038-research.mp4" data-demo="16" aria-label="Watch video: Material appearance across wavelengths">
     <video muted loop playsinline preload="none" poster="../assets/research/simulation-preview.jpg" src="../assets/video/038-research.mp4" aria-hidden="true"></video>
@@ -88,7 +117,7 @@
 
   <div class="area-intro">
     <div class="area-head"><h2 id="design-tools-title"><span class="area-number">02</span> Design tools</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We model how optical elements change the amplitude and phase of a light wave. Varying the phase profile of a lens shifts its focus. Our design tools use the resulting image errors to improve the optics and reconstruction algorithm together.</p>
+    <p class="area-description">How should a lens or illumination pattern change to improve the final image? Our differentiable models let us trace reconstruction errors back to those design choices. Our software PADO simulates wave propagation so we can optimize optical elements alongside the algorithms that interpret their measurements.</p>
   </div>
   <a class="feature-video" href="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" data-demo="3" aria-label="Watch video: Focusing at different depths">
     <video muted loop playsinline preload="none" poster="../assets/research/design-tools-preview.jpg" src="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" aria-hidden="true"></video>
@@ -105,7 +134,7 @@
   <span id="area3" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
     <div class="area-head"><h2 id="optics-title"><span class="area-number">03</span> Optics</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We pattern metasurfaces with structures smaller than a wavelength. Their shapes and orientations control how the surface shifts the phase of light for different polarizations. We use these designs to build wide-angle metalenses and project structured light over 360°.</p>
+    <p class="area-description">We shape light with lenses, diffractive elements and metasurfaces. On a metasurface, the size, shape and orientation of structures smaller than a wavelength control how light propagates. We use these designs to build compact wide-angle metalenses and project structured light over 360°.</p>
   </div>
   <a class="feature-video" href="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" data-demo="5" aria-label="Watch video: Comparing broadband metalenses">
     <video muted loop playsinline preload="none" poster="../assets/research/optics-preview.jpg" src="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" aria-hidden="true"></video>
@@ -122,7 +151,7 @@
   <span id="area2" class="area-bookmark" aria-hidden="true"></span><span id="area5" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
     <div class="area-head"><h2 id="systems-title"><span class="area-number">04</span> Systems</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We combine light sources, optics and sensors in cameras, displays and robotic vision systems. A depth sensor can time the return of a light pulse to measure distance. Our event ellipsometer captures how polarization changes as a scene moves.</p>
+    <p class="area-description">We build and calibrate cameras, displays and robotic vision systems. Our hyperspectral 3D camera uses dispersed structured light to measure shape and spectral information together. Our event ellipsometer records changes in polarization as a scene moves. Comparing real measurements with rendered predictions helps us refine the simulation.</p>
   </div>
   <a class="feature-video" href="../assets/video/065-paper-20-event-ellipsometer-event-based-mueller-matr.mp4" data-demo="20" aria-label="Watch video: Measuring polarization in motion">
     <video muted loop playsinline preload="none" poster="../assets/research/systems-preview.jpg" src="../assets/video/065-paper-20-event-ellipsometer-event-based-mueller-matr.mp4" aria-hidden="true"></video>
@@ -139,7 +168,7 @@
   <span id="area4" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
     <div class="area-head"><h2 id="solvers-title"><span class="area-number">05</span> Solvers</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">Light intensity scales with the square of the field amplitude. By comparing intensities under different lighting directions, we can estimate surface orientation. Invers3R recovers 3D shape and material properties as each new video frame arrives.</p>
+    <p class="area-description">Inverse rendering works backward from images to the shape, reflectance and illumination that produced them. A surface normal tells us which way a surface faces. Together with reflectance, it helps predict how the object will look under a different light. Invers3R updates geometry and material estimates as each new frame arrives.</p>
   </div>
   <a class="feature-video" href="../assets/video/209-paper-78-invers3r.mp4?v=2" data-demo="78" aria-label="Watch video: Building a point cloud frame by frame">
     <video muted loop playsinline preload="none" poster="../assets/research/solvers-preview.jpg" src="../assets/video/209-paper-78-invers3r.mp4?v=2" aria-hidden="true"></video>
@@ -174,6 +203,6 @@
 
 </main>
 <script src="../assets/js/research.js?v=3"></script>
-<script src="../assets/js/light.js?v=3"></script>
+<script src="../assets/js/light.js?v=4"></script>
 </body>
 </html>
