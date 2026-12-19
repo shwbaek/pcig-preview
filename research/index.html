@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=2">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=3">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -29,34 +29,39 @@
 <script src="../assets/js/navigation.js"></script>
 <section id="overview" class="page-hero research-hero" aria-labelledby="page-title">
 <p class="eyebrow">Research</p>
-<h1 id="page-title">We design <span>optics and algorithms</span> together to recover shape, materials and motion from light.</h1>
+<h1 id="page-title">We use the <span>properties of light</span> to recover shape, materials and motion.</h1>
 <div class="map-toolbar">
-<p>Select an area to explore its papers.</p>
-<button type="button" class="preview-toggle" hidden>Pause videos</button>
+<p>Select an area to explore how we design optics and algorithms together.</p>
+<button type="button" class="preview-toggle" hidden>Pause animation</button>
 </div>
 </section>
 <nav aria-label="Research overview" class="research-overview">
 <p class="feedback calibrate"><span>Calibrate the simulation with real measurements</span><span aria-hidden="true">Calibrate simulation</span></p>
 <div class="map-flow">
-  <a class="map-node" href="#simulation" aria-controls="simulation" aria-label="Simulation — Model light transport">
-    <video muted loop playsinline preload="none" poster="../assets/research/simulation-preview.jpg" data-src="../assets/video/038-research.mp4" aria-hidden="true"></video>
-    <span class="map-label"><img src="../assets/research/simulation.png" alt=""><span><strong>Simulation</strong><small>Model light transport</small></span></span>
+  <a class="map-node" href="#simulation" aria-label="01 Simulation — Trace each wavelength" aria-describedby="simulation-example">
+    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/simulation.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">01</span> Simulation</strong><small>Trace each wavelength</small></span>
+    <span class="sr-only" id="simulation-example">In a glass prism, violet light bends more than red light.</span>
   </a>
-  <a class="map-node" href="#design-tools" aria-controls="design-tools" aria-label="Design tools — Optimize the design">
-    <video muted loop playsinline preload="none" poster="../assets/research/design-tools-preview.jpg" data-src="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" aria-hidden="true"></video>
-    <span class="map-label"><img src="../assets/research/design-tools.png" alt=""><span><strong>Design tools</strong><small>Optimize the design</small></span></span>
+  <a class="map-node" href="#design-tools" aria-label="02 Design tools — Control focus with phase" aria-describedby="design-tools-example">
+    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/design-tools.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">02</span> Design tools</strong><small>Control focus with phase</small></span>
+    <span class="sr-only" id="design-tools-example">Changing the phase profile shifts the point where the waves meet.</span>
   </a>
-  <a class="map-node" href="#optics" aria-controls="optics" aria-label="Optics — Shape the light">
-    <video muted loop playsinline preload="none" poster="../assets/research/optics-preview.jpg" data-src="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" aria-hidden="true"></video>
-    <span class="map-label"><img src="../assets/research/optics.png" alt=""><span><strong>Optics</strong><small>Shape the light</small></span></span>
+  <a class="map-node" href="#optics" aria-label="03 Optics — Separate polarizations" aria-describedby="optics-example">
+    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/optics.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">03</span> Optics</strong><small>Separate polarizations</small></span>
+    <span class="sr-only" id="optics-example">A polarizing beam splitter transmits one polarization and reflects the other.</span>
   </a>
-  <a class="map-node" href="#systems" aria-controls="systems" aria-label="Systems — Record measurements">
-    <video muted loop playsinline preload="none" poster="../assets/research/systems-preview.jpg" data-src="../assets/video/065-paper-20-event-ellipsometer-event-based-mueller-matr.mp4" aria-hidden="true"></video>
-    <span class="map-label"><img src="../assets/research/systems.png" alt=""><span><strong>Systems</strong><small>Record measurements</small></span></span>
+  <a class="map-node" href="#systems" aria-label="04 Systems — Measure time of flight" aria-describedby="systems-example">
+    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/systems.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">04</span> Systems</strong><small>Measure time of flight</small></span>
+    <span class="sr-only" id="systems-example">As the target moves away, the light pulse takes longer to return.</span>
   </a>
-  <a class="map-node" href="#solvers" aria-controls="solvers" aria-label="Solvers — Reconstruct the scene">
-    <video muted loop playsinline preload="none" poster="../assets/research/solvers-preview.jpg" data-src="../assets/video/209-paper-78-invers3r.mp4?v=2" aria-hidden="true"></video>
-    <span class="map-label"><img src="../assets/research/solvers.png" alt=""><span><strong>Solvers</strong><small>Reconstruct the scene</small></span></span>
+  <a class="map-node" href="#solvers" aria-label="05 Solvers — Infer shape from intensity" aria-describedby="solvers-example">
+    <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/solvers.png" alt=""></span>
+    <span class="map-label"><strong><span class="area-number">05</span> Solvers</strong><small>Infer shape from intensity</small></span>
+    <span class="sr-only" id="solvers-example">Shading under three different lights reveals the shape of the ring.</span>
   </a>
 </div>
 <p class="feedback refine"><span>Use reconstruction error to refine the design</span><span aria-hidden="true">Refine design</span></p>
@@ -65,12 +70,13 @@
 <section class="research-area" id="simulation" aria-labelledby="simulation-title">
   <span id="area1" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
-    <div class="area-head"><h2 id="simulation-title">Simulation</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We simulate how light travels through a scene and reaches a sensor. Measurements of real materials and illumination help us predict how a camera will respond to changes in wavelength, polarization and exposure.</p>
-    <button type="button" class="feature-video" data-demo="16" aria-haspopup="dialog" hidden>
-      <span class="play-icon" aria-hidden="true"></span><span><strong>Watch video</strong><span>Material appearance across wavelengths</span></span>
-    </button>
+    <div class="area-head"><h2 id="simulation-title"><span class="area-number">01</span> Simulation</h2><a class="return-link" href="#overview">Overview ↑</a></div>
+    <p class="area-description">How does the same material look at different wavelengths or through a polarizer? We measure how materials reflect and polarize light, then simulate what a camera will see.</p>
   </div>
+  <a class="feature-video" href="../assets/video/038-research.mp4" data-demo="16" aria-label="Watch video: Material appearance across wavelengths">
+    <video muted loop playsinline preload="none" poster="../assets/research/simulation-preview.jpg" src="../assets/video/038-research.mp4" aria-hidden="true"></video>
+    <span class="demo-caption"><span class="play-icon" aria-hidden="true"></span>Material appearance across wavelengths</span>
+  </a>
   <div class="area-publications"><h3>Selected work</h3><ol class="paper-list">
 <li data-paper="16" data-clip="../assets/video/038-research.mp4"><a class="paper-title" href="https://yunseong0518.github.io/projects/hpBRDF/" target="_blank" rel="noopener noreferrer">Hyperspectral Polarimetric BRDFs of Real-world Materials</a><span class="paper-venue">SIGGRAPH Asia 2025</span></li>
 <li data-paper="2" data-clip="../assets/video/040-paper-2-real-world-polarimetric-environment-map-data.mp4"><a class="paper-title" href="https://yongheeoh.github.io/PolarimetricEnvironmentMap/" target="_blank" rel="noopener noreferrer">Real-world Polarimetric Environment Map Dataset</a><span class="paper-venue">SIGGRAPH Asia 2026</span></li>
@@ -81,12 +87,13 @@
 <section class="research-area" id="design-tools" aria-labelledby="design-tools-title">
 
   <div class="area-intro">
-    <div class="area-head"><h2 id="design-tools-title">Design tools</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We build software that lets us change a lens or an illumination pattern and see how it affects the final image. With differentiable models, we can use reconstruction errors to improve the optics and the algorithm together.</p>
-    <button type="button" class="feature-video" data-demo="3" aria-haspopup="dialog" hidden>
-      <span class="play-icon" aria-hidden="true"></span><span><strong>Watch video</strong><span>Focusing at different depths</span></span>
-    </button>
+    <div class="area-head"><h2 id="design-tools-title"><span class="area-number">02</span> Design tools</h2><a class="return-link" href="#overview">Overview ↑</a></div>
+    <p class="area-description">Changing the phase profile of a lens shifts its focus. Our software predicts how that shift affects the reconstructed image. We use the resulting errors to improve the lens and the reconstruction algorithm together.</p>
   </div>
+  <a class="feature-video" href="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" data-demo="3" aria-label="Watch video: Focusing at different depths">
+    <video muted loop playsinline preload="none" poster="../assets/research/design-tools-preview.jpg" src="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" aria-hidden="true"></video>
+    <span class="demo-caption"><span class="play-icon" aria-hidden="true"></span>Focusing at different depths</span>
+  </a>
   <div class="area-publications"><h3>Selected work</h3><ol class="paper-list">
 <li data-paper="19"><a class="paper-title" href="https://github.com/shwbaek/pado" target="_blank" rel="noopener noreferrer">PADO: PyTorch Automatic Differentiable Optics</a><span class="paper-venue">Software · 2025</span></li>
 <li data-paper="3" data-clip="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4"><a class="paper-title" href="https://jyj7913.github.io/compact-split-lohmann/" target="_blank" rel="noopener noreferrer">Compact Split-Lohmann Lens via Dual-domain Phase Optimization</a><span class="paper-venue">SIGGRAPH Asia 2026</span></li>
@@ -97,12 +104,13 @@
 <section class="research-area" id="optics" aria-labelledby="optics-title">
   <span id="area3" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
-    <div class="area-head"><h2 id="optics-title">Optics</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We design metalenses, metasurfaces and diffractive elements that shape light before it reaches the sensor. These components can widen the field of view or encode depth and wavelength in a single exposure.</p>
-    <button type="button" class="feature-video" data-demo="5" aria-haspopup="dialog" hidden>
-      <span class="play-icon" aria-hidden="true"></span><span><strong>Watch video</strong><span>Comparing broadband metalenses</span></span>
-    </button>
+    <div class="area-head"><h2 id="optics-title"><span class="area-number">03</span> Optics</h2><a class="return-link" href="#overview">Overview ↑</a></div>
+    <p class="area-description">A polarizing beam splitter routes two polarizations along different paths. We design metalenses, metasurfaces and diffractive elements to control where light goes, widen the field of view and encode depth or wavelength in an image.</p>
   </div>
+  <a class="feature-video" href="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" data-demo="5" aria-label="Watch video: Comparing broadband metalenses">
+    <video muted loop playsinline preload="none" poster="../assets/research/optics-preview.jpg" src="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" aria-hidden="true"></video>
+    <span class="demo-caption"><span class="play-icon" aria-hidden="true"></span>Comparing broadband metalenses</span>
+  </a>
   <div class="area-publications"><h3>Selected work</h3><ol class="paper-list">
 <li data-paper="74"><a class="paper-title" href="https://doi.org/10.1038/s41565-026-02346-3" target="_blank" rel="noopener noreferrer">Single-shot four-dimensional light-field imaging with a monolithic broadband achromatic metalens array</a><span class="paper-venue">Nat. Nanotechnol. 2026</span></li>
 <li data-paper="75"><a class="paper-title" href="https://doi.org/10.1002/adom.72066" target="_blank" rel="noopener noreferrer">Wide-field-of-view RGB-achromatic bilayer metalens for compact imaging systems</a><span class="paper-venue">Adv. Optical Materials 2026</span></li>
@@ -113,12 +121,13 @@
 <section class="research-area" id="systems" aria-labelledby="systems-title">
   <span id="area2" class="area-bookmark" aria-hidden="true"></span><span id="area5" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
-    <div class="area-head"><h2 id="systems-title">Systems</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We combine optics, sensors and illumination in working cameras, displays and robotic vision systems. We calibrate these prototypes and test what they can measure, from the spectrum of a moving object to the depth of a scene.</p>
-    <button type="button" class="feature-video" data-demo="20" aria-haspopup="dialog" hidden>
-      <span class="play-icon" aria-hidden="true"></span><span><strong>Watch video</strong><span>Measuring polarization in motion</span></span>
-    </button>
+    <div class="area-head"><h2 id="systems-title"><span class="area-number">04</span> Systems</h2><a class="return-link" href="#overview">Overview ↑</a></div>
+    <p class="area-description">We combine light sources, optics and sensors in cameras, displays and robotic vision systems. A depth sensor can time the return of a light pulse to measure distance. Our event ellipsometer captures how polarization changes as a scene moves.</p>
   </div>
+  <a class="feature-video" href="../assets/video/065-paper-20-event-ellipsometer-event-based-mueller-matr.mp4" data-demo="20" aria-label="Watch video: Measuring polarization in motion">
+    <video muted loop playsinline preload="none" poster="../assets/research/systems-preview.jpg" src="../assets/video/065-paper-20-event-ellipsometer-event-based-mueller-matr.mp4" aria-hidden="true"></video>
+    <span class="demo-caption"><span class="play-icon" aria-hidden="true"></span>Measuring polarization in motion</span>
+  </a>
   <div class="area-publications"><h3>Selected work</h3><ol class="paper-list">
 <li data-paper="11" data-clip="../assets/video/011-home.mp4"><a class="paper-title" href="https://shshin1210.github.io/BH3D/" target="_blank" rel="noopener noreferrer">Broadband Hyperspectral 3D Imaging using Dispersed Structured Light</a><span class="paper-venue">SIGGRAPH 2026</span></li>
 <li data-paper="9"><a class="paper-title" href="https://dongyu-du.github.io/project/pfwl/" target="_blank" rel="noopener noreferrer">Polarimetric Full-Wavefield Coherent Lidar</a><span class="paper-venue">Optica, 2026</span></li>
@@ -129,12 +138,13 @@
 <section class="research-area" id="solvers" aria-labelledby="solvers-title">
   <span id="area4" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
-    <div class="area-head"><h2 id="solvers-title">Solvers</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">We develop algorithms that recover geometry, reflectance and illumination from sensor measurements. Invers3R, for example, updates a 3D point cloud and its material properties as each new frame arrives.</p>
-    <button type="button" class="feature-video" data-demo="78" aria-haspopup="dialog" hidden>
-      <span class="play-icon" aria-hidden="true"></span><span><strong>Watch video</strong><span>Building a point cloud frame by frame</span></span>
-    </button>
+    <div class="area-head"><h2 id="solvers-title"><span class="area-number">05</span> Solvers</h2><a class="return-link" href="#overview">Overview ↑</a></div>
+    <p class="area-description">The intensity of reflected light changes with the direction of illumination. By comparing images under different lighting, we can estimate surface orientation. Invers3R recovers 3D shape and material properties as each new video frame arrives.</p>
   </div>
+  <a class="feature-video" href="../assets/video/209-paper-78-invers3r.mp4?v=2" data-demo="78" aria-label="Watch video: Building a point cloud frame by frame">
+    <video muted loop playsinline preload="none" poster="../assets/research/solvers-preview.jpg" src="../assets/video/209-paper-78-invers3r.mp4?v=2" aria-hidden="true"></video>
+    <span class="demo-caption"><span class="play-icon" aria-hidden="true"></span>Building a point cloud frame by frame</span>
+  </a>
   <div class="area-publications"><h3>Selected work</h3><ol class="paper-list">
 <li data-paper="78" data-clip="../assets/video/209-paper-78-invers3r.mp4?v=2"><a class="paper-title" href="https://arxiv.org/abs/2612.23760" target="_blank" rel="noopener noreferrer">Invers3R: Streaming Scene-scale Inverse Rendering</a><span class="paper-venue">arXiv 2026</span></li>
 <li data-paper="1" data-clip="../assets/video/009-home.mp4"><a class="paper-title" href="https://michaelcsj.github.io/PDIR/" target="_blank" rel="noopener noreferrer">Snapshot Polarimetric Display Inverse Rendering</a><span class="paper-venue">SIGGRAPH Asia 2026 (TOG)</span></li>
@@ -163,6 +173,7 @@
 </footer>
 
 </main>
-<script src="../assets/js/research.js?v=2"></script>
+<script src="../assets/js/research.js?v=3"></script>
+<script src="../assets/js/light.js"></script>
 </body>
 </html>

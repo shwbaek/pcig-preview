@@ -1,28 +1,31 @@
-/* The five examples form a single navigation diagram. */
+/* Optical principles and navigation */
 .research-hero { padding:24px 0 13px; }
 .map-toolbar { display:flex; align-items:center; justify-content:space-between; margin-top:9px; gap:8px; color:var(--muted); font-size:13px; }
 .research-hero .eyebrow { margin:0 0 6px; }
-.research-hero h1 { max-width:1100px; text-wrap:balance; font-size:clamp(23px,2.42vw,31px); font-weight:550; letter-spacing:-.035em; line-height:1.32; }
+.research-hero h1 { max-width:1144px; text-wrap:balance; font-size:clamp(23px,2.42vw,31px); font-weight:550; letter-spacing:-.035em; line-height:1.32; }
 button { font:inherit; cursor:pointer; border:0; color:inherit; background:transparent; padding:0; }
 [hidden] { display:none !important; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 .preview-toggle { flex-shrink:0; display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; min-height:32px; color:var(--muted); }
 .preview-toggle::before { content:""; box-sizing:border-box; width:8px; height:10px; border-inline:3px solid; }
 .preview-toggle.paused::before, .play-icon::before { content:""; box-sizing:content-box; width:0; height:0; border:5px solid transparent; border-right:0; border-left:8px solid currentColor; }
-.preview-toggle:hover, .map-node:is(:hover,:focus-visible,[aria-current]) { color:var(--accent); }
+.preview-toggle:hover, .map-node:is(:hover,:focus-visible) { color:var(--accent); }
 .research-overview { --gap:clamp(24px,3vw,40px); padding:10px 0 29px; }
 .map-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--gap); }
 .map-node { position:relative; display:block; text-decoration:none; border-radius:6px; }
-.map-node video { display:block; width:100%; aspect-ratio:16 / 9; object-fit:contain; border-radius:6px; background:#080809; box-shadow:0 0 0 1px #0001; }
-.map-node[aria-current] video { outline:2px solid var(--accent); outline-offset:3px; }
-.map-node:hover video { box-shadow:0 0 0 2px var(--accent); }
-.map-label { display:flex; align-items:center; justify-content:center; gap:7px; line-height:1.35; padding-top:13px; }
-.map-label img { width:27%; aspect-ratio:1.14; object-fit:contain; }
-.map-label strong { display:block; font-weight:700; font-size:clamp(16px,1.55vw,20px); letter-spacing:-.025em; }
-.map-label small { display:block; font-size:clamp(11px,1vw,12.5px); color:#565760; margin-top:2px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.sketch { display:block; aspect-ratio:3 / 2; }
+.sketch img, .sketch canvas { width:100%; height:100%; object-fit:contain; display:block; }
+.sketch canvas, .illustrated .sketch img { display:none; }
+.illustrated .sketch canvas { display:block; }
+.map-label { display:block; text-align:center; line-height:1.35; padding-top:9px; }
+.map-label strong { font-size:clamp(16px,1.55vw,20px); font-weight:700; letter-spacing:-.025em; }
+.map-label small { display:block; color:#565760; font-size:clamp(11px,1.04vw,13px); margin-top:3px; text-wrap:balance; }
+.area-number { color:var(--accent); font-variant-numeric:tabular-nums; font-weight:750; font-size:.67em; letter-spacing:.015em; margin-right:.18em; }
+.map-node:is(:hover,:focus-visible) strong { text-decoration:underline; }
 .map-node:not(:last-child)::after {
   content:""; position:absolute; left:calc(100% + 7px); top:0;
-  width:calc(var(--gap) - 14px); height:0; padding-top:56.25%;
+  width:calc(var(--gap) - 14px); height:0; padding-top:66.6667%;
   background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M1 7h21m-6-5 6 5-6 5' stroke='%23414349' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
 }
 /* Feedback lines connect the centers of Systems → Simulation and Solvers → Design tools. */
@@ -41,21 +44,23 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
 .refine span { top:100%; }
 .feedback span:last-child { display:none; }
 
-/* Details for the selected node */
+/* All five sections stay visible and retain their own bookmark. */
 .research-areas { border-top:1px solid var(--line); }
-.research-area { position:relative; grid-template-columns:minmax(0, .68fr) minmax(0,1.32fr); grid-template-areas:"intro papers"; grid-template-rows:auto; column-gap:clamp(28px,5vw,64px); padding:26px 0 23px; scroll-margin-top:0; }
+.research-area { position:relative; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); grid-template-areas:"media intro" "media papers"; grid-template-rows:auto 1fr; gap:16px clamp(26px,3.5vw,48px); padding:32px 0 27px; scroll-margin-top:0; }
 .area-bookmark { position:absolute; top:0; left:0; }
 .area-head { align-items:center; }
-.area-head h2 { color:var(--accent); font-size:26px; font-weight:650; }
-.return-link { display:none; font-size:12px; font-weight:600; text-decoration:none; color:var(--muted); margin-left:auto; }
+.area-head h2 { color:var(--ink); font-size:26px; font-weight:650; }
+.return-link { display:block; font-size:12px; font-weight:600; text-decoration:none; color:var(--muted); margin-left:auto; }
 .research-area .area-description { font-size:14px; line-height:1.7; color:#4e5058; margin-top:9px; text-wrap:pretty; }
-.feature-video { display:flex; align-items:center; gap:12px; margin-top:15px; min-height:44px; text-align:left; color:var(--accent); line-height:1.5; }
-.feature-video strong { display:block; font-size:13px; }
-.feature-video span span { display:block; font-size:12px; color:var(--muted); }
+.feature-video { display:block; grid-area:media; min-width:0; align-self:start; color:var(--ink); text-decoration:none; }
+.feature-video video { display:block; width:100%; aspect-ratio:16 / 9; object-fit:contain; border-radius:6px; background:#0a0a0c; box-shadow:0 0 0 1px #0001; }
+#optics .feature-video video { aspect-ratio:320 / 138; }
+#solvers .feature-video video { aspect-ratio:448 / 316; }
+.demo-caption { display:flex; align-items:center; gap:9px; margin-top:10px; font-size:13px; font-weight:600; line-height:1.5; }
 .play-icon { display:inline-flex; align-items:center; justify-content:center; border-radius:50%; height:27px; width:27px; color:var(--accent); border:1px solid #e6bfcb; flex-shrink:0; }
 .play-icon::before { margin-left:2px; }
-.feature-video .play-icon { width:36px; height:36px; border-color:var(--accent); background:var(--accent); color:white; }
-.feature-video:hover strong, .paper-title:hover { text-decoration:underline; }
+.feature-video .play-icon { border-color:var(--accent); background:var(--accent); color:white; }
+.feature-video:hover .demo-caption, .return-link:hover, .paper-title:hover { text-decoration:underline; }
 .area-publications h3 { margin:3px 0 0; font-size:11px; letter-spacing:.1em; }
 .research-area .paper-list { margin-top:10px; }
 .research-area .paper-list li { grid-template-columns:minmax(0,1fr) auto 32px; align-items:center; column-gap:13px; padding:7px 0; min-height:50px; }
@@ -66,7 +71,7 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
 .related-publications { gap:7px; margin:5px 0 -7px; font-size:12.5px; }
 .research-more p { font-size:14px; }
 
-/* One player for both the diagram's examples and the paper list */
+/* Shared player for paper videos */
 .video-viewer { width:min(850px,94vw); padding:0; color:var(--ink); border:0; border-radius:12px; background:var(--paper); }
 .video-viewer::backdrop { background:#13161ccc; }
 .viewer-head { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:14px 16px 14px 21px; }
@@ -78,12 +83,7 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
 .video-viewer a:hover { text-decoration:underline; }
 html:has(.video-viewer[open]) { overflow:hidden; }
 
-@media (min-width:761px) {
-  .research-area, .area-bookmark { scroll-margin-top:clamp(220px,24vw,284px); }
-}
 @media (max-width:1060px) {
-  .map-label img { display:none; }
-  .map-label { text-align:center; }
   .research-area { grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); }
   .research-area .paper-list li { grid-template-columns:minmax(0,1fr) 38px; }
   .research-area .paper-venue { grid-column:1; text-align:left; max-width:none; }
@@ -92,8 +92,8 @@ html:has(.video-viewer[open]) { overflow:hidden; }
 @media (max-width:820px) {
   .research-hero { padding:18px 0 12px; }
   .research-hero h1 { font-size:clamp(20px,4.5vw,23px); }
-  .research-area { grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "papers"; row-gap:20px; padding:22px 0; }
-  .return-link { display:block; }
+  .research-area { grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "media" "papers"; row-gap:18px; padding:22px 0; }
+  .feature-video { width:min(100%,510px); }
   .area-head h2 { font-size:24px; }
   .map-node:not(:last-child)::after { left:calc(100% + 5px); width:calc(var(--gap) - 10px); }
 }
@@ -103,7 +103,7 @@ html:has(.video-viewer[open]) { overflow:hidden; }
   .map-flow { grid-template-columns:100%; padding:0 calc(var(--rail) + 7px); }
   .map-node { display:grid; align-items:center; grid-template-columns:39% 1fr; gap:clamp(11px,4vw,20px); }
   .map-node:not(:last-child)::after { top:calc(100% + 2px); left:calc(19.5% - 7.5px); width:15px; height:15px; padding:0; transform:rotate(90deg); }
-  .map-label { text-align:left; padding:0; justify-content:start; }
+  .map-label { text-align:left; padding:0; }
   .map-label strong { font-size:clamp(15px,4.4vw,19px); }
   .map-label small { font-size:clamp(10.5px,3vw,13px); }
   .feedback { position:absolute; height:calc(60% + .6 * var(--gap)); width:calc(var(--rail) - 6px); margin:0; font-size:11px; }
@@ -123,6 +123,6 @@ html:has(.video-viewer[open]) { overflow:hidden; }
 @media print {
   .group-header { position:static; }
   .group-navigation, .return-link, .group-back-to-top, .preview-toggle, .feature-video, .clip-button, .video-viewer { display:none !important; }
-  .research-area, .research-area[hidden] { display:grid !important; break-inside:avoid; }
+  .research-area { grid-template-columns:1fr; grid-template-areas:"intro" "papers"; break-inside:avoid; }
   .research-overview { break-inside:avoid; }
 }
