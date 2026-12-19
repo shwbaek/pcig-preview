@@ -118,40 +118,60 @@
     spark(focus, 80, amber, 5.5);
   }
 
-  // Perpendicular field components take the two paths of a polarizing beam splitter.
-  function polarization(t) {
-    const angle = t * tau * 0.55;
-    const pitch = 39;
-    const wave = (x, y, n, dx, dy, ax, ay, offset, color) => {
-      const points = range(n + 1, i => {
-        const amp = 15 * sin((i + offset) * tau / pitch - angle);
-        return [x + dx * i + ax * amp, y + dy * i + ay * amp];
+  function metasurface(t) {
+    // Front face of a patterned film in an oblique projection.
+    const project = (u, v, h = 0) => [86 + u * 59 - h, 39 - u * 32 + v * 109 - h * 0.21];
+    const A = project(0, 0), B = project(1, 0), C = project(1, 1), D = project(0, 1);
+    const edge = p => [p[0] + 7, p[1] + 3.5];
+    shadow(119, 150, 56);
+
+    // Colors distinguish orthogonal polarizations, not wavelengths.
+    function beam(p, q, color, delay, scale) {
+      const dx = q[0] - p[0], dy = q[1] - p[1];
+      const length = hypot(dx, dy);
+      const count = 66;
+      const curve = range(count + 1, i => {
+        const fraction = i / count;
+        const amount = 12 * sin(tau * ((length * fraction + delay) / 41 - t * 0.59));
+        const [x, y] = at(p, q, fraction);
+        return [x - scale * dy / length * amount, y + scale * dx / length * amount];
       });
-      for (let i = 0; i < n; i += 3) {
-        path([[x + i * dx, y + i * dy], points[i]], color + '80', 1.3);
-      }
-      path(points, color, 2.5);
-    };
-    shadow(123, 143, 60);
-    path([[5, 100], [232, 100]], '#778997', 1.2);
-    path([[118, 100], [118, 4]], '#778997', 1.2);
-    wave(8, 100, 78, 1, 0, 0, 1, 0, coral);
-    wave(8, 100, 78, 1, 0, 0.9, -0.63, 0, blue);
-    wave(150, 100, 81, 1, 0, 0, 1, 142, coral);
-    wave(118, 68, 62, 0, -1, 0.96, -0.48, 142, blue);
-    path([[86, 68], [102, 56], [166, 56], [150, 68]], ink, 1.2, '#c8e9f2ce');
-    path([[150, 68], [166, 56], [166, 120], [150, 132]], ink, 1.2, '#8cbdceaa');
-    path([[86, 68], [150, 68], [150, 132], [86, 132]], ink, 1.6, gradient(85, 68, 150, 132, glass));
-    path([[86, 132], [150, 68]], '#316883', 3);
-    path([[86, 100], [150, 100]], coral, 2.6);
-    path([[86, 103], [118, 103], [118, 65]], blue, 2.6);
-    const s = (t / 2.6 + 0.45) % 1;
-    if (s < 0.5) spark(8 + 220 * s, 100, ink);
-    else {
-      spark(118 + 222 * (s - 0.5), 100, coral);
-      spark(118, 100 - 185 * (s - 0.5), blue);
+      path([p, q], color + '88', 1.4);
+      for (let j = 1; j < count; j += 2) path([at(p, q, j / count), curve[j]], color + '70', 1.4);
+      path(curve, color, 2.4);
+      spark(...at(p, q, (t * 0.42 + 0.1) % 1), color, 2.8);
     }
+    beam([120, 80], [231, 20], blue, 73, 1);
+    beam([120, 80], [231, 140], coral, 73, -1);
+    path([B, edge(B), edge(C), C], ink, 1.5, '#779cae');
+    path([C, edge(C), edge(D), D], ink, 1.5, '#54798e');
+    path([A, B, C, D], ink, 1.6, gradient(84, 70, 146, 88, ['#d7edf1', '#e4f8fc', '#70abbd']));
+    // Each anisotropic nanofin is oriented in the plane of the surface.
+    for (let row = 0; row < 8; row++) {
+      for (let col = 4; col >= 0; col--) {
+        const a = (row * 0.33 + col * 0.16) * PI;
+        const centerU = (col + 0.5) / 5, centerV = (row + 0.5) / 8;
+        const corner = (x, y, h) => project(
+          centerU + (x * cos(a) - y * sin(a)) / 59,
+          centerV + (x * sin(a) + y * cos(a)) / 109, h);
+        const face = h => [corner(-4.7,-2.4,h), corner(4.7,-2.4,h), corner(4.7,2.4,h), corner(-4.7,2.4,h)];
+        const back = face(0), top = face(10);
+        const hue = 192 + 22 * sin(a);
+        for (let k = 0; k < 4; k++) {
+          const j = (k + 1) % 4;
+          if (top[k][1] - top[j][1] > (top[k][0] - top[j][0]) * 0.21) continue;
+          path([back[k], back[j], top[j], top[k]], ink, 0.65, 'hsl(' + hue + ' 46% 34%)');
+        }
+        path(top, ink, 0.85, 'hsl(' + hue + ' 65% 72%)');
+      }
+    }
+    beam([5, 80], [83, 80], blue, 0, 1);
+    path(range(48, i => {
+      const v = 10 * sin(tau * (i * 78 / 47 / 41 - t * 0.59));
+      return [5 + i * 78 / 47 + 0.58 * v, 80 - 0.66 * v];
+    }), coral, 2);
   }
+
   // The horizontal spacing of the peaks tracks the round-trip travel time.
   function flight(t) {
     const x = 178 + 27 * cos(t * tau / 8);
@@ -272,27 +292,132 @@
     renderTorus(0.68 + 0.32 * sin(t * tau / 7), -0.55 + 0.45 * sin(t * tau / 9), [-0.45, -0.68, 0.57], true, 162, 80, 69);
   }
 
-  const renderers = [wavelength, phase, polarization, flight, intensity];
+  const renderers = [wavelength, phase, metasurface, flight, intensity];
   const nodes = [...map.querySelectorAll('.map-node')];
   const canvases = nodes.map(node => node.querySelector('canvas'));
   const caption = document.querySelector('.map-toolbar p');
   const intro = caption.textContent;
-  const wide = matchMedia('(min-width: 761px)');
-  function describe() {
-    const current = nodes.find(node => node.matches(':hover')) ||
-      nodes.find(node => node.matches(':focus-visible'));
-    caption.textContent = wide.matches && current ? current.querySelector('.sr-only').textContent : intro;
-  }
-  for (const node of nodes) {
-    node.addEventListener('pointerenter', describe);
-    node.addEventListener('pointerleave', describe);
-    node.addEventListener('focus', describe);
-    node.addEventListener('blur', describe);
-  }
-  wide.addEventListener('change', describe);
   const contexts = canvases.map(c => c.getContext('2d'));
   if (contexts.some(c => !c)) return;
+  const lab = document.querySelector('.pulse-lab');
+  const plot = lab.querySelector('canvas');
+  const plotContext = plot.getContext('2d');
+  const sliders = [...lab.querySelectorAll('input')];
+  if (!plotContext) return;
+  const interactive = [...nodes, ...sliders];
+  function describe() {
+    const current = interactive.find(el => el.matches(':hover')) ||
+      interactive.find(el => el.matches(':focus-visible'));
+    caption.textContent = current ? document.getElementById(current.getAttribute('aria-describedby')).textContent : intro;
+  }
+  for (const target of interactive) {
+    target.addEventListener('pointerenter', describe);
+    target.addEventListener('pointerleave', describe);
+    target.addEventListener('focus', describe);
+    target.addEventListener('blur', describe);
+  }
+  const peak = lab.querySelector('#peak');
+  const reset = document.querySelector('.reset-pulse');
+  const spectrum = ['#7042b6', '#334fc9', '#00889a', '#159452', '#bb8409', '#dc5925', '#ba2539'];
+  function spectralColor(wavelength) {
+    const i = (wavelength - 400) / 50;
+    const rgb = hex => [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16));
+    const start = rgb(spectrum[Math.floor(i)]), end = rgb(spectrum[Math.ceil(i)]);
+    return '#' + at(start, end, i % 1).map(c => Math.round(c).toString(16).padStart(2, '0')).join('');
+  }
+  let field;
+  function readField() {
+    const values = {};
+    for (const input of sliders) {
+      values[input.name] = input.valueAsNumber;
+      const label = input.value + input.dataset.unit;
+      input.nextElementSibling.value = label;
+      input.setAttribute('aria-valuetext', label);
+    }
+    const amplitude = values.amplitude / 100;
+    // For a fixed medium, normalized peak intensity is the squared envelope amplitude.
+    peak.value = +(100 * amplitude ** 2).toFixed(2) + '%';
+    const color = spectralColor(values.wavelength);
+    lab.style.setProperty('--field-color', color);
+    field = {
+      amplitude, color, delay: values.delay,
+      theta: values.polarization * PI / 180,
+      phi: values.phase * PI / 180,
+      period: values.wavelength / 299.792458 // nm / (nm per fs)
+    };
+  }
+  function drawPulse(t) {
+    ctx = plotContext;
+    const w = plot.clientWidth, h = plot.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(2.5, Math.max(2, window.devicePixelRatio));
+    const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    if (plot.width !== cw || plot.height !== ch) {
+      plot.width = cw;
+      plot.height = ch;
+    }
+    ctx.setTransform(cw / w, 0, 0, ch / h, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    const { amplitude, delay, color, theta, phi, period } = field;
+    const cy = (h - 17) / 2, r = Math.min(cy - 7, w * 0.092);
+    const cx = r + 4, start = 2 * r + (w < 430 ? 22 : 43), end = w - 16;
+    const x = time => mix(start, end, time / 36);
+    const envelope = time => amplitude * pulse(time - delay, 5.2);
+    const signal = time => envelope(time) * cos(tau * (time - delay) / period + phi);
+    const sample = reduced.matches && !enabled ? delay : 36 * ((t / 12 + 0.405) % 1);
+    const y = v => cy - v * (cy - 5);
+
+    // End-on view of the electric field, with the current signed sample.
+    oval(cx, cy, r, r, color + '08', '#a8b9be', 1.1);
+    path([[cx - r, cy], [cx + r, cy]], '#ccd2d6', 1);
+    path([[cx, cy - r], [cx, cy + r]], '#ccd2d6', 1);
+    const vector = amount => [cx + r * amount * cos(theta), cy - r * amount * sin(theta)];
+    path([vector(-1), vector(1)], color + '76', 1.25);
+    path([vector(-amplitude), vector(amplitude)], color, 2.6);
+    oval(cx, cy, 2.5, 2.5, ink);
+    oval(...vector(signal(sample)), 4.3, 4.3, '#fff', color, 2);
+    ctx.fillStyle = '#535c67';
+    ctx.textAlign = 'center';
+    ctx.font = '500 11px Manrope, sans-serif';
+    ctx.fillText('Polarization', cx, h - 2, 2 * cx);
+    for (let time = 0; time <= 36; time += w > 370 ? 6 : 12) {
+      path([[x(time), 7], [x(time), h - 18]], '#dce0df', 1);
+      ctx.fillStyle = '#626d78';
+      ctx.fillText(time === 36 ? '36 fs' : time, x(time), h - 2);
+    }
+    path([[start, cy], [end, cy]], '#92a3ab', 1.1);
+    const top = range(121, i => [x(i * 0.3), y(envelope(i * 0.3))]);
+    const bottom = top.map(([u, v]) => [u, 2 * cy - v]);
+    path([...top, ...bottom.slice().reverse()], null, 0, color + '0e');
+    ctx.setLineDash([3, 4]);
+    path(top, color + '85', 1.15);
+    path(bottom, color + '85', 1.15);
+    ctx.setLineDash([]);
+    const points = range(721, i => [x(i / 20), y(signal(i / 20))]);
+    path(points, color, w < 410 ? 1.5 : 1.9);
+    path([[x(sample), 3], [x(sample), h - 17]], ink + '65', 1);
+    oval(x(sample), y(signal(sample)), 4.1, 4.1, '#fff', color, 2.1);
+  }
+  lab.hidden = false;
+  reset.hidden = false;
+  readField();
+  function changePulse(event) {
+    if (event) caption.textContent = document.getElementById(event.target.getAttribute('aria-describedby')).textContent;
+    else caption.textContent = intro;
+    readField();
+    drawPulse(elapsed);
+  }
+  lab.addEventListener('input', changePulse);
+  reset.addEventListener('click', () => {
+    sliders.forEach(input => { input.value = input.defaultValue; });
+    changePulse();
+  });
+  new ResizeObserver(() => drawPulse(elapsed)).observe(plot);
+
   function draw(t) {
+    if (plotVisible || !previous) drawPulse(t);
+    if (!diagramVisible && previous) return;
     contexts.forEach((context, i) => {
       ctx = context;
       ctx.setTransform(2, 0, 0, 2, 0, 0);
@@ -303,7 +428,8 @@
   }
 
   let enabled = !reduced.matches;
-  let visible = false;
+  let plotVisible = false;
+  let diagramVisible = false;
   let elapsed = 0.85;
   let previous = 0;
   let frame;
@@ -319,7 +445,7 @@
     cancelAnimationFrame(frame);
     toggle.textContent = enabled ? 'Pause animation' : 'Play animation';
     toggle.classList.toggle('paused', !enabled);
-    if (enabled && visible && !document.hidden && !viewer.open) {
+    if (enabled && (diagramVisible || plotVisible) && !document.hidden && !viewer.open) {
       previous = performance.now();
       frame = requestAnimationFrame(loop);
     }
@@ -331,8 +457,14 @@
   reduced.addEventListener('change', () => { enabled = !reduced.matches; update(); });
   document.addEventListener('visibilitychange', update);
   viewer.addEventListener('toggle', update);
-  new IntersectionObserver(entries => {
-    visible = entries[entries.length - 1].isIntersecting;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === map) diagramVisible = entry.isIntersecting;
+      if (entry.target === plot) plotVisible = entry.isIntersecting;
+    }
+    document.body.classList.toggle('viewing-diagram', diagramVisible || plotVisible);
     update();
-  }).observe(map);
+  });
+  observer.observe(map);
+  observer.observe(plot);
 })();

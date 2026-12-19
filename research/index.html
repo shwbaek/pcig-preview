@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=3">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=4">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -30,8 +30,49 @@
 <section id="overview" class="page-hero research-hero" aria-labelledby="page-title">
 <p class="eyebrow">Research</p>
 <h1 id="page-title">We use the <span>properties of light</span> to recover shape, materials and motion.</h1>
+<p class="field-intro">From simulation to reconstruction, we consider wavelength, transient response, polarization, phase and amplitude together.</p>
+<div class="pulse-lab" hidden>
+  <figure class="pulse-figure">
+    <figcaption><strong>Electric field of a light pulse</strong><span>Relative peak intensity <output id="peak" for="field-amplitude">64%</output></span></figcaption>
+    <canvas width="1200" height="232" role="img" aria-label="Linear polarization and the electric field of a Gaussian pulse over time"></canvas>
+  </figure>
+  <fieldset class="pulse-controls">
+    <legend class="sr-only">Adjust the light pulse</legend>
+    <div class="field-row">
+      <label for="field-wavelength">Wavelength</label>
+      <input type="range" id="field-wavelength" name="wavelength" aria-describedby="wavelength-hint" min="400" max="700" step="5" value="500" data-unit=" nm">
+      <output for="field-wavelength">500 nm</output>
+      <span class="sr-only" id="wavelength-hint">Longer wavelengths spread the peaks farther apart in time.</span>
+    </div>
+    <div class="field-row">
+      <label for="field-delay">Transient delay</label>
+      <input type="range" id="field-delay" name="delay" aria-describedby="delay-hint" min="10" max="26" step="1" value="18" data-unit=" fs">
+      <output for="field-delay">18 fs</output>
+      <span class="sr-only" id="delay-hint">The delay shifts the entire pulse along the time axis.</span>
+    </div>
+    <div class="field-row">
+      <label for="field-polarization">Polarization</label>
+      <input type="range" id="field-polarization" name="polarization" aria-describedby="polarization-hint" min="0" max="180" step="5" value="40" data-unit="°">
+      <output for="field-polarization">40°</output>
+      <span class="sr-only" id="polarization-hint">The angle sets the direction of the electric field’s oscillation.</span>
+    </div>
+    <div class="field-row">
+      <label for="field-phase">Phase</label>
+      <input type="range" id="field-phase" name="phase" aria-describedby="phase-hint" min="0" max="360" step="5" value="0" data-unit="°">
+      <output for="field-phase">0°</output>
+      <span class="sr-only" id="phase-hint">Phase shifts the oscillations within the pulse envelope.</span>
+    </div>
+    <div class="field-row">
+      <label for="field-amplitude">Amplitude</label>
+      <input type="range" id="field-amplitude" name="amplitude" aria-describedby="amplitude-hint" min="0" max="100" step="1" value="80" data-unit="%">
+      <output for="field-amplitude">80%</output>
+      <span class="sr-only" id="amplitude-hint">Halving the field amplitude reduces peak intensity to one quarter.</span>
+    </div>
+  </fieldset>
+</div>
 <div class="map-toolbar">
-<p>Select an area to explore how we design optics and algorithms together.</p>
+<p>Adjust the light pulse or select a research area below.</p>
+<button type="button" class="reset-pulse" hidden>Reset pulse</button>
 <button type="button" class="preview-toggle" hidden>Pause animation</button>
 </div>
 </section>
@@ -48,10 +89,10 @@
     <span class="map-label"><strong><span class="area-number">02</span> Design tools</strong><small>Control focus with phase</small></span>
     <span class="sr-only" id="design-tools-example">Changing the phase profile shifts the point where the waves meet.</span>
   </a>
-  <a class="map-node" href="#optics" aria-label="03 Optics — Separate polarizations" aria-describedby="optics-example">
+  <a class="map-node" href="#optics" aria-label="03 Optics — Steer light with metasurfaces" aria-describedby="optics-example">
     <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/optics.png" alt=""></span>
-    <span class="map-label"><strong><span class="area-number">03</span> Optics</strong><small>Separate polarizations</small></span>
-    <span class="sr-only" id="optics-example">A polarizing beam splitter transmits one polarization and reflects the other.</span>
+    <span class="map-label"><strong><span class="area-number">03</span> Optics</strong><small>Steer light with metasurfaces</small></span>
+    <span class="sr-only" id="optics-example">A patterned metasurface sends two orthogonal polarizations in different directions.</span>
   </a>
   <a class="map-node" href="#systems" aria-label="04 Systems — Measure time of flight" aria-describedby="systems-example">
     <span class="sketch"><canvas width="480" height="320" aria-hidden="true"></canvas><img src="../assets/research/systems.png" alt=""></span>
@@ -71,7 +112,7 @@
   <span id="area1" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
     <div class="area-head"><h2 id="simulation-title"><span class="area-number">01</span> Simulation</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">How does the same material look at different wavelengths or through a polarizer? We measure how materials reflect and polarize light, then simulate what a camera will see.</p>
+    <p class="area-description">How does the same material look at different wavelengths or through a polarizer? We measure how materials reflect and polarize light, then simulate what a camera will record. A transient simulation also tracks when the light arrives.</p>
   </div>
   <a class="feature-video" href="../assets/video/038-research.mp4" data-demo="16" aria-label="Watch video: Material appearance across wavelengths">
     <video muted loop playsinline preload="none" poster="../assets/research/simulation-preview.jpg" src="../assets/video/038-research.mp4" aria-hidden="true"></video>
@@ -88,7 +129,7 @@
 
   <div class="area-intro">
     <div class="area-head"><h2 id="design-tools-title"><span class="area-number">02</span> Design tools</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">Changing the phase profile of a lens shifts its focus. Our software predicts how that shift affects the reconstructed image. We use the resulting errors to improve the lens and the reconstruction algorithm together.</p>
+    <p class="area-description">We model how optical elements change the amplitude and phase of a light wave. Varying the phase profile of a lens shifts its focus. Our design tools use the resulting image errors to improve the optics and reconstruction algorithm together.</p>
   </div>
   <a class="feature-video" href="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" data-demo="3" aria-label="Watch video: Focusing at different depths">
     <video muted loop playsinline preload="none" poster="../assets/research/design-tools-preview.jpg" src="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" aria-hidden="true"></video>
@@ -105,7 +146,7 @@
   <span id="area3" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
     <div class="area-head"><h2 id="optics-title"><span class="area-number">03</span> Optics</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">A polarizing beam splitter routes two polarizations along different paths. We design metalenses, metasurfaces and diffractive elements to control where light goes, widen the field of view and encode depth or wavelength in an image.</p>
+    <p class="area-description">We pattern metasurfaces with structures smaller than a wavelength. Their shapes and orientations control how the surface shifts the phase of light for different polarizations. We use these designs to build wide-angle metalenses and project structured light over 360°.</p>
   </div>
   <a class="feature-video" href="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" data-demo="5" aria-label="Watch video: Comparing broadband metalenses">
     <video muted loop playsinline preload="none" poster="../assets/research/optics-preview.jpg" src="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" aria-hidden="true"></video>
@@ -139,7 +180,7 @@
   <span id="area4" class="area-bookmark" aria-hidden="true"></span>
   <div class="area-intro">
     <div class="area-head"><h2 id="solvers-title"><span class="area-number">05</span> Solvers</h2><a class="return-link" href="#overview">Overview ↑</a></div>
-    <p class="area-description">The intensity of reflected light changes with the direction of illumination. By comparing images under different lighting, we can estimate surface orientation. Invers3R recovers 3D shape and material properties as each new video frame arrives.</p>
+    <p class="area-description">Light intensity scales with the square of the field amplitude. By comparing intensities under different lighting directions, we can estimate surface orientation. Invers3R recovers 3D shape and material properties as each new video frame arrives.</p>
   </div>
   <a class="feature-video" href="../assets/video/209-paper-78-invers3r.mp4?v=2" data-demo="78" aria-label="Watch video: Building a point cloud frame by frame">
     <video muted loop playsinline preload="none" poster="../assets/research/solvers-preview.jpg" src="../assets/video/209-paper-78-invers3r.mp4?v=2" aria-hidden="true"></video>
@@ -174,6 +215,6 @@
 
 </main>
 <script src="../assets/js/research.js?v=3"></script>
-<script src="../assets/js/light.js"></script>
+<script src="../assets/js/light.js?v=2"></script>
 </body>
 </html>
