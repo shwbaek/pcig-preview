@@ -4,13 +4,17 @@
   max-width:1144px; margin:0 auto; padding:14px 0 6px; column-gap:2%;
 }
 .research-hero h1 { text-wrap:balance; font-size:clamp(20px,2vw,26px); font-weight:550; letter-spacing:-.035em; line-height:1.23; }
-.map-toolbar { display:flex; align-items:center; gap:16px; margin-top:6px; color:var(--muted); font-size:12px; font-weight:600; }
+.map-toolbar { display:flex; align-items:center; gap:14px; margin-top:6px; color:var(--muted); font-size:12px; font-weight:600; }
 .map-toolbar a { color:var(--accent); text-decoration:none; white-space:nowrap; }
 .map-toolbar a:hover { text-decoration:underline; }
 button { font:inherit; cursor:pointer; border:0; color:inherit; background:transparent; padding:0; }
 [hidden] { display:none !important; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-.preview-toggle { flex-shrink:0; display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; min-height:32px; color:var(--muted); }
+.preview-toggle { flex-shrink:0; display:inline-grid; place-items:center; font-size:0; line-height:0; width:30px; min-height:32px; color:var(--muted); }
+.preview-toggle::before { grid-area:1/1; }
+.map-toolbar .mode-link { display:inline-flex; align-items:center; gap:5px; color:var(--ink); }
+.mode-link svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
+.map-toolbar .motion-link, .overview-image { display:none; }
 .preview-toggle::before { content:""; box-sizing:border-box; width:8px; height:10px; border-inline:3px solid; }
 .preview-toggle.paused::before { content:""; box-sizing:content-box; width:0; height:0; border:5px solid transparent; border-right:0; border-left:8px solid currentColor; }
 .preview-toggle:hover { color:var(--accent); }
@@ -20,7 +24,6 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
   margin-inline:clamp(-188px,calc(50% - 50vw + 28px),0px);
   padding:0 0 28px;
 }
-.mobile-feedback { display:none; }
 /* The overlap forms a lens. On small screens the sets stack vertically. */
 .field-map {
   position:relative; height:clamp(132px,10.3vw,148px); margin:0;
@@ -46,7 +49,7 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
 .light-definitions { position:absolute; overflow:hidden; }
 .signal {
   display:flex; align-items:center; justify-content:center; gap:clamp(14px,2.5vw,36px);
-  margin:6px auto 25px; text-align:center; max-width:1280px;
+  margin:6px auto 10px; text-align:center; max-width:1280px;
 }
 .signal canvas { display:block; flex:1 1 0; min-width:0; width:0; height:auto; aspect-ratio:300/76; max-width:190px; }
 .signal ul { display:flex; padding:0; margin:0; gap:clamp(12px,1.25vw,20px); list-style:none; justify-content:center; }
@@ -81,21 +84,6 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
   width:calc(var(--gap) - 8px); height:100%;
   background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M1 7h21m-6-5 6 5-6 5' stroke='%23414349' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
 }
-/* Feedback lines connect the centers of Systems → Simulation and Solvers → Design tools. */
-.feedback { position:relative; width:calc(60% + .6 * var(--gap)); height:17px; border:solid; text-align:center; font-size:clamp(12px,1.02vw,14px); font-weight:600; line-height:1.3; }
-.calibrate { color:#136d77; margin:0 0 6px calc(10% - .4 * var(--gap)); border-width:1.5px 1.5px 0; border-radius:10px 10px 0 0; }
-.refine { color:var(--accent); margin:4px calc(10% - .4 * var(--gap)) 0 auto; border-width:0 1.5px 1.5px; border-radius:0 0 10px 10px; }
-.feedback::before, .feedback::after { content:""; position:absolute; }
-.feedback::before { left:-4.5px; width:6px; height:6px; border:solid; border-width:0 1.5px 1.5px 0; }
-.feedback::after { right:-3.5px; width:6px; height:6px; background:currentColor; border-radius:50%; }
-.calibrate::before { bottom:0; transform:rotate(45deg); }
-.calibrate::after { bottom:-2px; }
-.refine::before { top:0; transform:rotate(-135deg); }
-.refine::after { top:-2px; }
-.feedback span { position:absolute; left:50%; width:max-content; transform:translate(-50%,-50%); background:var(--paper); padding:0 16px; }
-.calibrate span { top:-1px; }
-.refine span { top:100%; }
-.feedback span:last-child { display:none; }
 
 .method-list { display:grid; padding:0; margin:0; list-style:none; }
 .method-list li { border-top:1px solid var(--line); padding:4px 0 3px; }
@@ -117,7 +105,7 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
   .references { column-gap:4px; }
 }
 @media (min-width:901px) and (max-width:1119px) {
-  .map-toolbar, .preview-toggle { font-size:11px; gap:8px; }
+  .map-toolbar { font-size:11px; gap:7px; }
   .references { flex-direction:column; }
   .citation { font-size:11px; line-height:1.68; }
 }
@@ -132,7 +120,7 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
   .map-toolbar { margin:0; }
   .sketch { aspect-ratio:272 / 210; }
   .research-hero h1 { font-size:clamp(20px,4.5vw,23px); }
-  .map-toolbar, .preview-toggle { font-size:11.5px; line-height:1.4; }
+  .map-toolbar { font-size:11.5px; line-height:1.4; }
   .viewing-diagram .group-back-to-top { display:none; }
   .research-overview { --gap:28px; max-width:690px; margin:auto; padding:0 0 22px; }
   .map-flow { display:flex; flex-direction:column; gap:var(--gap); }
@@ -142,7 +130,7 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
   .method { font-size:14px; }
   .citation { font-size:12px; line-height:2.2; }
   .references { column-gap:12px; }
-  .map-node:not(:last-child) .sketch::after, .feedback { display:none; }
+  .map-node:not(:last-child) .sketch::after { display:none; }
   .map-node:not(:last-child)::after {
     position:absolute; top:calc(100% + 7px); left:calc(50% - 10px); width:20px; height:20px; content:"";
     background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24'%3E%3Cpath d='M7 1v21m-5-6 5 6 5-6' stroke='%23414349' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
@@ -159,9 +147,6 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
   .discipline svg { width:34px; }
   .discipline.imaging svg { width:42px; }
   .related-publications { min-height:40px; font-size:12px; }
-  .mobile-feedback { display:block; margin:10px auto 0; color:var(--accent); font-size:12px; line-height:1.5; font-weight:600; text-align:center; }
-  .mobile-feedback span { display:block; }
-  .mobile-feedback span:first-child { color:#136d77; margin-bottom:4px; }
 }
 @media (max-width:730px) {
   .overview-intro { display:block; }
@@ -196,6 +181,39 @@ button { font:inherit; cursor:pointer; border:0; color:inherit; background:trans
 @media (max-width:365px) {
   .field-map { font-size:12px; }
   .discipline.imaging svg { width:29px; }
+}
+/* The static overview is one scalable image. Keep citations and topic links as HTML. */
+.image-mode .research-hero { display:block; padding-bottom:0; }
+.image-mode .overview-intro { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.image-mode .map-toolbar { margin:0; }
+.image-mode .motion-link { display:inline-flex; min-height:32px; }
+.image-mode :is(.still-link,.preview-toggle,.field-map,.signal,.sketch,.stage-light) { display:none; }
+.image-mode .overview-image { display:block; margin:10px 0 0; cursor:zoom-in; }
+.overview-image img { display:block; width:100%; height:auto; aspect-ratio:1500/538; }
+@media (min-width:901px) {
+  .image-mode .node-intro { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .image-mode .map-node { grid-template-rows:1fr auto; }
+  @supports (grid-template-rows:subgrid) {
+    .image-mode .map-node { grid-row:span 5; grid-template-rows:subgrid; }
+  }
+}
+@media (max-width:900px) {
+  .overview-image img { aspect-ratio:940/842; }
+  .image-mode .map-flow { gap:14px; margin-top:16px; }
+  .image-mode .map-node, .image-mode .node-intro { display:block; }
+  .image-mode .map-node::after { display:none; }
+  .image-mode .node-intro { margin:0 0 6px; }
+  .image-mode .map-label { text-align:left; padding:0; }
+  .image-mode .area-number { display:inline; }
+  .image-mode .related-publications { display:flex; justify-content:center; width:fit-content; margin-inline:auto; }
+}
+@media (max-width:730px) {
+  .image-mode .overview-intro { display:block; }
+  .image-mode .map-toolbar { margin-top:2px; }
+}
+@media (max-width:610px) {
+  .image-mode .overview-image { margin:4px auto 0; max-width:420px; }
+  .overview-image img { aspect-ratio:720/1022; }
 }
 @media print {
   .group-header { position:static; }

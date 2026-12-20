@@ -1,5 +1,6 @@
 (function researchStory() {
   const map = document.querySelector('.research-overview');
+  if (document.documentElement.classList.contains('image-mode')) return;
   const toggle = document.querySelector('.preview-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { PI, cos, sin, sqrt, min, max, abs, hypot, exp } = Math;
@@ -558,7 +559,7 @@
   }
   function update() {
     cancelAnimationFrame(frame);
-    toggle.textContent=enabled?'Pause animation':'Play animation';
+    toggle.title=toggle.textContent=enabled?'Pause animation':'Play animation';
     toggle.classList.toggle('paused',!enabled);
     const running=enabled && visible && !document.hidden;
     map.classList.toggle('in-motion',running);

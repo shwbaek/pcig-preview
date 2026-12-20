@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=12">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=13">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -27,13 +27,20 @@
 
 <nav class="group-navigation" aria-label="Main navigation"><a href="../">Home</a><a href="../team/">Team</a><a href="../join-us/">Join Us</a><a href="./" aria-current="page">Research</a><a href="../publications/">Publications</a><a href="../seminars/">Seminars</a><a href="../teaching/">Teaching</a></nav></div>
 <script src="../assets/js/navigation.js"></script>
+<script>
+  if (new URLSearchParams(location.search).get('view') === 'image') {
+    document.documentElement.classList.add('image-mode');
+  }
+</script>
 <nav aria-label="Research overview" class="research-overview" aria-describedby="shared-light">
   <section id="overview" class="page-hero research-hero" aria-labelledby="page-title">
     <div class="overview-intro">
       <h1 id="page-title">We design <span>optics and algorithms</span> together.</h1>
       <div class="map-toolbar">
         <a href="../publications/">All publications <span aria-hidden="true">→</span></a>
-        <button type="button" class="preview-toggle" hidden>Pause animation</button>
+        <a class="mode-link still-link" href="?view=image"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="2.5" width="15" height="13" rx="2"/><circle cx="6" cy="7" r="1.4"/><path d="M2 14L6.6 10.4L9 12L12.6 8L16.5 12"/></svg>Still image</a>
+        <a class="mode-link motion-link" href="./"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2L15 9L4 16Z"/></svg>Animation</a>
+        <button type="button" class="preview-toggle" title="Pause animation" hidden>Pause animation</button>
       </div>
     </div>
   <figure class="field-map" role="img" aria-label="Imaging connects optics, nanomaterials and displays with vision, graphics and AI.">
@@ -209,7 +216,9 @@
     </ul>
     <canvas width="600" height="152" aria-hidden="true"></canvas>
   </div>
-  <p class="feedback calibrate"><span>Measurements calibrate simulations</span><span aria-hidden="true">Calibrate the simulation</span></p>
+  <a class="overview-image" href="../assets/research/research-overview.svg" target="_blank" rel="noopener" title="Open full-size diagram">
+    <img src="../assets/research/research-overview.svg" alt="Imaging connects optics, nanomaterials and displays with vision, graphics and AI. Wavelength, polarization, phase, amplitude and transient response inform all five stages, from simulation and design tools to optics, systems and solvers." loading="lazy">
+  </a>
   <div class="map-flow">
     <section class="map-node" id="simulation" aria-labelledby="simulation-title" aria-describedby="shared-light">
       <span id="area1" class="area-bookmark" aria-hidden="true"></span>
@@ -417,8 +426,6 @@
       <a class="related-publications" href="../publications/?topic=solvers" aria-label="All 55 solvers publications">55 papers <span aria-hidden="true">→</span></a>
     </section>
   </div>
-  <p class="feedback refine"><span>Reconstruction guides design</span><span aria-hidden="true">Improve the design</span></p>
-  <p class="mobile-feedback"><span>↶ Measurements calibrate simulations.</span><span>↶ Reconstruction guides design.</span></p>
 </nav>
 
 <footer class="group-footer">
@@ -430,6 +437,6 @@
 </footer>
 
 </main>
-<script src="../assets/js/light.js?v=8"></script>
+<script src="../assets/js/light.js?v=9"></script>
 </body>
 </html>
