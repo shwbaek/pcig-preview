@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=11">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=12">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -36,20 +36,21 @@
         <button type="button" class="preview-toggle" hidden>Pause animation</button>
       </div>
     </div>
-  <figure class="field-map" aria-label="Imaging connects nanomaterials, optics and displays with computer vision, graphics and AI.">
-    <svg class="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <figure class="field-map" role="img" aria-label="Imaging connects optics, nanomaterials and displays with vision, graphics and AI.">
+    <svg class="venn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="field-spectrum" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="90" y2="0">
-          <stop stop-color="#008a96"/><stop offset=".32" stop-color="#178da6"/>
-          <stop offset=".5" stop-color="#b6094b"/><stop offset=".68" stop-color="#6f67ad"/><stop offset="1" stop-color="#2769a2"/>
+        <linearGradient id="physical-fields">
+          <stop stop-color="#00a6a8" stop-opacity=".04"/>
+          <stop offset="1" stop-color="#008e9b" stop-opacity=".17"/>
         </linearGradient>
-        <path id="field-traces" vector-effect="non-scaling-stroke" d="M10 50 C22 50 17 20 30 20 S38 50 50 50 S57 80 70 80 S78 50 90 50
-          M10 50 C22 50 17 80 30 80 S38 50 50 50 S57 20 70 20 S78 50 90 50
-          M30 20 H70 M70 80 H30 M90 50 H10"/>
+        <linearGradient id="computational-fields">
+          <stop stop-color="#6958be" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#575fc0" stop-opacity=".04"/>
+        </linearGradient>
       </defs>
-      <g fill="none" stroke="url(#field-spectrum)" stroke-linecap="round">
-        <use href="#field-traces" stroke-width="1.4" opacity=".46"/>
-        <use class="field-current" href="#field-traces" stroke-width="3.4" stroke-dasharray="2 155"/>
+      <g>
+        <ellipse cx="30.5" cy="50" rx="30.25" ry="49.25" stroke="#50a6ab" fill="url(#physical-fields)"/>
+        <ellipse cx="69.5" cy="50" rx="30.25" ry="49.25" stroke="#8a83bf" fill="url(#computational-fields)"/>
       </g>
     </svg>
     <div class="discipline nano">
@@ -197,18 +198,15 @@
       </g>
     </defs>
   </svg>
-  <div class="signal" id="shared-light" role="group" aria-labelledby="light-heading">
+  <div class="signal" id="shared-light" role="group" aria-label="Properties of light">
     <canvas width="600" height="152" aria-hidden="true"></canvas>
-    <div>
-      <p id="light-heading">Light at every stage</p>
-      <ul>
-        <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#wavelength-mark"/></svg>Wavelength</li>
-        <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#polarization-mark"/></svg>Polarization</li>
-        <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#phase-mark"/></svg>Phase</li>
-        <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#amplitude-mark"/></svg>Amplitude</li>
-        <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#transient-mark"/></svg>Transient response</li>
-      </ul>
-    </div>
+    <ul>
+      <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#wavelength-mark"/></svg>Wavelength</li>
+      <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#polarization-mark"/></svg>Polarization</li>
+      <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#phase-mark"/></svg>Phase</li>
+      <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#amplitude-mark"/></svg>Amplitude</li>
+      <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="#transient-mark"/></svg>Transient response</li>
+    </ul>
     <canvas width="600" height="152" aria-hidden="true"></canvas>
   </div>
   <p class="feedback calibrate"><span>Measurements calibrate simulations</span><span aria-hidden="true">Calibrate the simulation</span></p>
@@ -252,12 +250,6 @@
           </span>
         </li>
       </ul>
-      <div class="mosaic">
-        <a href="../publications/?paper=16" data-paper="16" data-clip="../assets/video/038-research.mp4" data-venue="SIGGRAPH Asia 2025" data-link-label="Paper" title="Hyperspectral Polarimetric BRDFs of Real-world Materials"><img src="../assets/images/062-paper-16-hyperspectral-polarimetric-brdfs-of-real-wo.webp" alt="Hyperspectral Polarimetric BRDFs of Real-world Materials" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=40" data-paper="40" data-clip="../assets/video/096-paper-40-neural-spectro-polarimetric-fields.mp4" data-venue="SIGGRAPH Asia 2023" data-link-label="Paper" title="Neural Spectro-polarimetric Fields"><img src="../assets/images/097-paper-40-neural-spectro-polarimetric-fields.webp" alt="Neural Spectro-polarimetric Fields" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=53" data-paper="53" data-clip="../assets/video/115-paper-53-polarimetric-spatio-temporal-light-transpor.mp4" data-venue="SIGGRAPH Asia 2021 (Transactions on Graphics)" data-link-label="Paper" title="Polarimetric Spatio-Temporal Light Transport Probing"><img src="../assets/images/116-paper-53-polarimetric-spatio-temporal-light-transpor.webp" alt="Polarimetric Spatio-Temporal Light Transport Probing" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=13" data-paper="13" data-clip="../assets/video/057-paper-13-complex-valued-holographic-radiance-fields.mp4" data-venue="SIGGRAPH 2026 (TOG)" data-link-label="Project" title="Complex-Valued Holographic Radiance Fields"><img src="../assets/images/058-paper-13-complex-valued-holographic-radiance-fields.webp" alt="Complex-Valued Holographic Radiance Fields" loading="lazy" decoding="async"></a>
-      </div>
       <a class="related-publications" href="../publications/?topic=simulation" aria-label="All 22 simulation publications">22 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="design-tools" aria-labelledby="design-tools-title" aria-describedby="shared-light">
@@ -298,12 +290,6 @@
           </span>
         </li>
       </ul>
-      <div class="mosaic">
-        <a href="../publications/?paper=4" data-paper="4" data-clip="../assets/video/007-home.mp4" data-venue="SIGGRAPH Asia 2026 (Transactions on Graphics)" data-link-label="Project" title="Learned π Metalens for Wide-field-of-view Near-infrared Imaging"><img src="../assets/images/044-paper-4-learned-metalens-for-wide-field-of-view-near.webp" alt="Learned π Metalens for Wide-field-of-view Near-infrared Imaging" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=32" data-paper="32" data-clip="../assets/video/084-paper-32-differentiable-display-photometric-stereo.mp4" data-venue="CVPR 2024" data-link-label="Paper" title="Differentiable Display Photometric Stereo"><img src="../assets/images/085-paper-32-differentiable-display-photometric-stereo.webp" alt="Differentiable Display Photometric Stereo" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=56" data-paper="56" data-venue="CVPR 2021" data-link-label="Paper" title="Mask-ToF: Learning Microlens Masks for Flying Pixel Removal in Time-of-Flight Imaging"><img src="../assets/images/120-paper-56-mask-tof-learning-microlens-masks-for-flyin.webp" alt="Mask-ToF: Learning Microlens Masks for Flying Pixel Removal in Time-of-Flight Imaging" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=38" data-paper="38" data-venue="Pacific Graphics 2024 (Computer Graphics Forum)" data-link-label="Paper" title="P-Hologen: An End-to-End Generative Framework for Phase-Only Holograms"><img src="../assets/images/094-paper-38-p-hologen-an-end-to-end-generative-framewor.webp" alt="P-Hologen: An End-to-End Generative Framework for Phase-Only Holograms" loading="lazy" decoding="async"></a>
-      </div>
       <a class="related-publications" href="../publications/?topic=design-tools" aria-label="All 16 design tools publications">16 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="optics" aria-labelledby="optics-title" aria-describedby="shared-light">
@@ -345,12 +331,6 @@
           </span>
         </li>
       </ul>
-      <div class="mosaic">
-        <a href="../publications/?paper=3" data-paper="3" data-clip="../assets/video/042-paper-3-compact-split-lohmann-lens-via-dual-domain-p.mp4" data-venue="SIGGRAPH Asia 2026 (Conference Papers)" data-link-label="Project" title="Compact Split-Lohmann Lens via Dual-domain Phase Optimization"><img src="../assets/images/043-paper-3-compact-split-lohmann-lens-via-dual-domain-p.webp" alt="Compact Split-Lohmann Lens via Dual-domain Phase Optimization" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=28" data-paper="28" data-clip="../assets/video/077-paper-28-360-structured-light-with-learned-metasurfa.mp4" data-venue="Nature Photonics, 2024" data-link-label="Paper" title="360° Structured Light with Learned Metasurfaces"><img src="../assets/images/078-paper-28-360-structured-light-with-learned-metasurfa.webp" alt="360° Structured Light with Learned Metasurfaces" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=5" data-paper="5" data-clip="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" data-venue="Nature Communications, 2026" data-link-label="Project" title="De-occluding Broadband Metalens"><img src="../assets/images/046-paper-5-de-occluding-broadband-metalens.webp" alt="De-occluding Broadband Metalens" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=49" data-paper="49" data-clip="../assets/video/109-paper-49-seeing-through-obstructions-with-diffractiv.mp4" data-venue="SIGGRAPH 2022 (Transactions on Graphics)" data-link-label="Project" title="Seeing Through Obstructions with Diffractive Cloaking"><img src="../assets/images/110-paper-49-seeing-through-obstructions-with-diffractiv.webp" alt="Seeing Through Obstructions with Diffractive Cloaking" loading="lazy" decoding="async"></a>
-      </div>
       <a class="related-publications" href="../publications/?topic=optics" aria-label="All 22 optics publications">22 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="systems" aria-labelledby="systems-title" aria-describedby="shared-light">
@@ -393,12 +373,6 @@
           </span>
         </li>
       </ul>
-      <div class="mosaic">
-        <a href="../publications/?paper=30" data-paper="30" data-clip="../assets/video/080-paper-30-neural-etendue-expander-for-ultra-wide-angl.mp4" data-venue="Nature Communications 2024" data-link-label="Project" title="Neural Etendue Expander for Ultra-Wide-Angle High-Fidelity Holographic Display"><img src="../assets/images/081-paper-30-neural-etendue-expander-for-ultra-wide-angl.webp" alt="Neural Etendue Expander for Ultra-Wide-Angle High-Fidelity Holographic Display" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=11" data-paper="11" data-clip="../assets/video/011-home.mp4" data-venue="SIGGRAPH 2026" data-link-label="Paper" title="Broadband Hyperspectral 3D Imaging using Dispersed Structured Light"><img src="../assets/images/054-paper-11-broadband-hyperspectral-3d-imaging-using-di.webp" alt="Broadband Hyperspectral 3D Imaging using Dispersed Structured Light" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=20" data-paper="20" data-clip="../assets/video/065-paper-20-event-ellipsometer-event-based-mueller-matr.mp4" data-venue="CVPR 2025 (highlight)" data-link-label="Paper" title="Event Ellipsometer: Event-based Mueller-Matrix Video Imaging"><img src="../assets/images/066-paper-20-event-ellipsometer-event-based-mueller-matr.webp" alt="Event Ellipsometer: Event-based Mueller-Matrix Video Imaging" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=6" data-paper="6" data-clip="../assets/video/047-paper-6-depth-guided-multi-view-exposure-bracketing.mp4" data-venue="ECCV 2026" data-link-label="Project" title="Depth-guided Multi-view Exposure Bracketing for HDR Robot Vision"><img src="../assets/images/048-paper-6-depth-guided-multi-view-exposure-bracketing.webp" alt="Depth-guided Multi-view Exposure Bracketing for HDR Robot Vision" loading="lazy" decoding="async"></a>
-      </div>
       <a class="related-publications" href="../publications/?topic=systems" aria-label="All 41 systems publications">41 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="solvers" aria-labelledby="solvers-title" aria-describedby="shared-light">
@@ -440,30 +414,12 @@
           </span>
         </li>
       </ul>
-      <div class="mosaic">
-        <a href="../publications/?paper=78" data-paper="78" data-clip="../assets/video/209-paper-78-invers3r.mp4?v=2" data-venue="arXiv preprint, December 2026" data-link-label="Paper" title="Invers3R: Streaming Scene-scale Inverse Rendering"><img src="../assets/images/206-invers3r.png?v=2" alt="Invers3R: Streaming Scene-scale Inverse Rendering" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=59" data-paper="59" data-clip="../assets/video/123-paper-59-image-based-acquisition-and-modeling-of-pol.mp4" data-venue="SIGGRAPH 2020 (Transactions on Graphics)" data-link-label="Paper" title="Image-Based Acquisition and Modeling of Polarimetric Reflectance"><img src="../assets/images/124-paper-59-image-based-acquisition-and-modeling-of-pol.webp" alt="Image-Based Acquisition and Modeling of Polarimetric Reflectance" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=35" data-paper="35" data-venue="CVPR 2024" data-link-label="Paper" title="Polarization Wavefront Lidar: Learning Large Scene Reconstruction from Polarized Wavefronts"><img src="../assets/images/090-paper-35-polarization-wavefront-lidar-learning-large.webp" alt="Polarization Wavefront Lidar: Learning Large Scene Reconstruction from Polarized Wavefronts" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=33" data-paper="33" data-clip="../assets/video/086-paper-33-dispersed-structured-light-for-hyperspectra.mp4" data-venue="CVPR 2024" data-link-label="Paper" title="Dispersed Structured Light for Hyperspectral 3D Imaging"><img src="../assets/images/087-paper-33-dispersed-structured-light-for-hyperspectra.webp" alt="Dispersed Structured Light for Hyperspectral 3D Imaging" loading="lazy" decoding="async"></a>
-      </div>
       <a class="related-publications" href="../publications/?topic=solvers" aria-label="All 55 solvers publications">55 papers <span aria-hidden="true">→</span></a>
     </section>
   </div>
   <p class="feedback refine"><span>Reconstruction guides design</span><span aria-hidden="true">Improve the design</span></p>
   <p class="mobile-feedback"><span>↶ Measurements calibrate simulations.</span><span>↶ Reconstruction guides design.</span></p>
 </nav>
-<dialog class="video-viewer" aria-labelledby="viewer-title">
-  <div class="viewer-head">
-    <div><p class="viewer-venue"></p><h2 id="viewer-title"></h2></div>
-    <form method="dialog"><button type="submit" aria-label="Close preview" autofocus>×</button></form>
-  </div>
-  <video controls loop muted playsinline preload="none" hidden></video>
-  <img alt="" hidden>
-  <div class="viewer-links">
-    <a class="viewer-entry">Publication details →</a>
-    <a class="viewer-paper" target="_blank" rel="noopener noreferrer"></a>
-  </div>
-</dialog>
 
 <footer class="group-footer">
   <div class="group-footer-main" data-nosnippet>
@@ -474,7 +430,6 @@
 </footer>
 
 </main>
-<script src="../assets/js/research.js?v=4"></script>
-<script src="../assets/js/light.js?v=7"></script>
+<script src="../assets/js/light.js?v=8"></script>
 </body>
 </html>

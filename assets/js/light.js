@@ -1,7 +1,6 @@
 (function researchStory() {
   const map = document.querySelector('.research-overview');
   const toggle = document.querySelector('.preview-toggle');
-  const viewer = document.querySelector('.video-viewer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { PI, cos, sin, sqrt, min, max, abs, hypot, exp } = Math;
   const tau = 2 * PI;
@@ -561,7 +560,7 @@
     cancelAnimationFrame(frame);
     toggle.textContent=enabled?'Pause animation':'Play animation';
     toggle.classList.toggle('paused',!enabled);
-    const running=enabled && visible && !document.hidden && !viewer.open;
+    const running=enabled && visible && !document.hidden;
     map.classList.toggle('in-motion',running);
     guide.setAttribute('opacity',running?'0.9':'0');
     if(running) {
@@ -576,7 +575,6 @@
   toggle.addEventListener('click',()=>{ enabled=!enabled; update(); });
   reduced.addEventListener('change',()=>{ enabled=!reduced.matches; update(); });
   document.addEventListener('visibilitychange',update);
-  viewer.addEventListener('toggle',update);
   new IntersectionObserver(entries=>{
     visible=entries[entries.length-1].isIntersecting;
     document.body.classList.toggle('viewing-diagram',visible);
