@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=8">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=9">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -33,18 +33,17 @@
   <button type="button" class="preview-toggle" hidden>Pause animation</button>
 </div>
 <h1 id="page-title">We design <span>optics and algorithms</span> together.</h1>
-<p class="field-intro">We measure how real materials scatter light, then use those measurements to design cameras and displays. Our algorithms recover 3D shape, reflectance and lighting from the images we capture.</p>
 </section>
 <nav aria-label="Research overview" class="research-overview" aria-describedby="shared-light">
   <div class="signal" id="shared-light" role="group" aria-labelledby="light-heading">
     <canvas width="600" height="152" aria-hidden="true"></canvas>
     <div>
-      <p id="light-heading">Light properties we consider at every stage</p>
+      <p id="light-heading">Light at every stage</p>
       <ul><li>Wavelength</li><li>Polarization</li><li>Phase</li><li>Amplitude</li><li>Transient response</li></ul>
     </div>
     <canvas width="600" height="152" aria-hidden="true"></canvas>
   </div>
-  <p class="feedback calibrate"><span>Real measurements calibrate the simulation</span><span aria-hidden="true">Calibrate the simulation</span></p>
+  <p class="feedback calibrate"><span>Measurements calibrate simulations</span><span aria-hidden="true">Calibrate the simulation</span></p>
   <div class="map-flow">
     <section class="map-node" id="simulation" aria-labelledby="simulation-title">
       <span id="area1" class="area-bookmark" aria-hidden="true"></span>
@@ -52,7 +51,6 @@
         <div class="sketch" role="img" aria-label="A moving light illuminates a metal sphere, a matte sphere and a ring. The reflected light changes with the material and angle."><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/simulation.png" alt=""></div>
         <div class="map-label">
           <h2 id="simulation-title"><span class="area-number">01</span> Simulation</h2>
-          <p>Combine physically based rendering with neural models of light transport.</p>
         </div>
       </div>
       <ul class="method-list" aria-label="Selected simulation papers">
@@ -71,17 +69,17 @@
           </span>
         </li>
         <li>
-          <span class="method">Transient light transport</span>
+          <span class="method">Transient transport</span>
           <span class="references">
             <a class="citation" data-paper="53" href="https://light.princeton.edu/wp-content/uploads/2021/02/PolarLT.pdf" target="_blank" rel="noopener noreferrer" title="Polarimetric Spatio-Temporal Light Transport Probing · SIGGRAPH Asia 2021 (Transactions on Graphics)" aria-label="[SIGGRAPHAsia2021] Polarimetric Spatio-Temporal Light Transport Probing">[SIGGRAPHAsia2021]</a>
             <a class="citation" data-paper="50" href="https://light.princeton.edu/publication/polartof/" target="_blank" rel="noopener noreferrer" title="All-photon Polarimetric Time-of-Flight Imaging · CVPR 2022" aria-label="[CVPR2022] All-photon Polarimetric Time-of-Flight Imaging">[CVPR2022]</a>
           </span>
         </li>
         <li>
-          <span class="method">Motion &amp; video synthesis</span>
+          <span class="method">Wave optics</span>
           <span class="references">
-            <a class="citation" data-paper="14" href="https://jinwonjoon.github.io/DynaVid/" target="_blank" rel="noopener noreferrer" title="Learning to Generate Highly Dynamic Videos using Synthetic Motion Data · CVPR 2026" aria-label="[CVPR2026] Learning to Generate Highly Dynamic Videos using Synthetic Motion Data">[CVPR2026]</a>
-            <a class="citation" data-paper="26" href="https://arxiv.org/abs/2502.08244" target="_blank" rel="noopener noreferrer" title="FloVD: Optical Flow Meets Video Diffusion Model for Enhanced Camera-Controlled Video Synthesis · CVPR 2025" aria-label="[CVPR2025] FloVD: Optical Flow Meets Video Diffusion Model for Enhanced Camera-Controlled Video Synthesis">[CVPR2025]</a>
+            <a class="citation" data-paper="13" href="https://complightlab.com/publications/complex_valued_holographic_radiance_fields/" target="_blank" rel="noopener noreferrer" title="Complex-Valued Holographic Radiance Fields · SIGGRAPH 2026 (TOG)" aria-label="[SIGGRAPH2026] Complex-Valued Holographic Radiance Fields">[SIGGRAPH2026]</a>
+            <a class="citation" data-paper="48" href="https://light.princeton.edu/publication/pupil-aware-holography/" target="_blank" rel="noopener noreferrer" title="Pupil-aware Holography · SIGGRAPH Asia 2022 (Transactions on Graphics)" aria-label="[SIGGRAPHAsia2022] Pupil-aware Holography">[SIGGRAPHAsia2022]</a>
           </span>
         </li>
       </ul>
@@ -89,16 +87,15 @@
         <a href="../publications/?paper=16" data-paper="16" data-clip="../assets/video/038-research.mp4" data-venue="SIGGRAPH Asia 2025" data-link-label="Paper" title="Hyperspectral Polarimetric BRDFs of Real-world Materials"><img src="../assets/images/062-paper-16-hyperspectral-polarimetric-brdfs-of-real-wo.webp" alt="Hyperspectral Polarimetric BRDFs of Real-world Materials" loading="lazy" decoding="async"></a>
         <a href="../publications/?paper=40" data-paper="40" data-clip="../assets/video/096-paper-40-neural-spectro-polarimetric-fields.mp4" data-venue="SIGGRAPH Asia 2023" data-link-label="Paper" title="Neural Spectro-polarimetric Fields"><img src="../assets/images/097-paper-40-neural-spectro-polarimetric-fields.webp" alt="Neural Spectro-polarimetric Fields" loading="lazy" decoding="async"></a>
         <a href="../publications/?paper=53" data-paper="53" data-clip="../assets/video/115-paper-53-polarimetric-spatio-temporal-light-transpor.mp4" data-venue="SIGGRAPH Asia 2021 (Transactions on Graphics)" data-link-label="Paper" title="Polarimetric Spatio-Temporal Light Transport Probing"><img src="../assets/images/116-paper-53-polarimetric-spatio-temporal-light-transpor.webp" alt="Polarimetric Spatio-Temporal Light Transport Probing" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=14" data-paper="14" data-clip="../assets/video/059-paper-14-learning-to-generate-highly-dynamic-videos.mp4" data-venue="CVPR 2026" data-link-label="Project" title="Learning to Generate Highly Dynamic Videos using Synthetic Motion Data"><img src="../assets/images/060-paper-14-learning-to-generate-highly-dynamic-videos.webp" alt="Learning to Generate Highly Dynamic Videos using Synthetic Motion Data" loading="lazy" decoding="async"></a>
+        <a href="../publications/?paper=13" data-paper="13" data-clip="../assets/video/057-paper-13-complex-valued-holographic-radiance-fields.mp4" data-venue="SIGGRAPH 2026 (TOG)" data-link-label="Project" title="Complex-Valued Holographic Radiance Fields"><img src="../assets/images/058-paper-13-complex-valued-holographic-radiance-fields.webp" alt="Complex-Valued Holographic Radiance Fields" loading="lazy" decoding="async"></a>
       </div>
-      <a class="related-publications" href="../publications/?topic=simulation" aria-label="All 22 simulation publications">All 22 publications <span aria-hidden="true">→</span></a>
+      <a class="related-publications" href="../publications/?topic=simulation" aria-label="All 22 simulation publications">22 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="design-tools" aria-labelledby="design-tools-title">
       <div class="node-intro">
         <div class="sketch" role="img" aria-label="An optical model predicts a sensor image. Reconstruction error guides the next design iteration."><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/design-tools.png" alt=""></div>
         <div class="map-label">
           <h2 id="design-tools-title"><span class="area-number">02</span> Design tools</h2>
-          <p>Optimize optics and reconstruction together with differentiable tools like <a href="https://shwbaek.github.io/pado/">PADO</a>.</p>
         </div>
       </div>
       <ul class="method-list" aria-label="Selected design tools papers">
@@ -117,7 +114,7 @@
           </span>
         </li>
         <li>
-          <span class="method">Masks &amp; optical encoders</span>
+          <span class="method">Optical encoding</span>
           <span class="references">
             <a class="citation" data-paper="56" href="https://arxiv.org/pdf/2103.16693.pdf" target="_blank" rel="noopener noreferrer" title="Mask-ToF: Learning Microlens Masks for Flying Pixel Removal in Time-of-Flight Imaging · CVPR 2021" aria-label="[CVPR2021] Mask-ToF: Learning Microlens Masks for Flying Pixel Removal in Time-of-Flight Imaging">[CVPR2021]</a>
             <a class="citation" data-paper="18" href="https://arxiv.org/abs/2411.02697" target="_blank" rel="noopener noreferrer" title="Transferable Polychromatic Optical Encoder for Neural Networks · Nature Communications, 2025" aria-label="[NatComm2025] Transferable Polychromatic Optical Encoder for Neural Networks">[NatComm2025]</a>
@@ -137,7 +134,7 @@
         <a href="../publications/?paper=56" data-paper="56" data-venue="CVPR 2021" data-link-label="Paper" title="Mask-ToF: Learning Microlens Masks for Flying Pixel Removal in Time-of-Flight Imaging"><img src="../assets/images/120-paper-56-mask-tof-learning-microlens-masks-for-flyin.webp" alt="Mask-ToF: Learning Microlens Masks for Flying Pixel Removal in Time-of-Flight Imaging" loading="lazy" decoding="async"></a>
         <a href="../publications/?paper=38" data-paper="38" data-venue="Pacific Graphics 2024 (Computer Graphics Forum)" data-link-label="Paper" title="P-Hologen: An End-to-End Generative Framework for Phase-Only Holograms"><img src="../assets/images/094-paper-38-p-hologen-an-end-to-end-generative-framewor.webp" alt="P-Hologen: An End-to-End Generative Framework for Phase-Only Holograms" loading="lazy" decoding="async"></a>
       </div>
-      <a class="related-publications" href="../publications/?topic=design-tools" aria-label="All 16 design tools publications">All 16 publications <span aria-hidden="true">→</span></a>
+      <a class="related-publications" href="../publications/?topic=design-tools" aria-label="All 16 design tools publications">16 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="optics" aria-labelledby="optics-title">
       <span id="area3" class="area-bookmark" aria-hidden="true"></span>
@@ -145,12 +142,11 @@
         <div class="sketch" role="img" aria-label="A lens and an array of nanoscale structures shape incoming light into a projected pattern."><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/optics.png" alt=""></div>
         <div class="map-label">
           <h2 id="optics-title"><span class="area-number">03</span> Optics</h2>
-          <p>Focus light and project patterns with precisely shaped optical surfaces.</p>
         </div>
       </div>
       <ul class="method-list" aria-label="Selected optics papers">
         <li>
-          <span class="method">Phase plates &amp; masks</span>
+          <span class="method">Phase plates</span>
           <span class="references">
             <a class="citation" data-paper="3" href="https://jyj7913.github.io/compact-split-lohmann/" target="_blank" rel="noopener noreferrer" title="Compact Split-Lohmann Lens via Dual-domain Phase Optimization · SIGGRAPH Asia 2026 (Conference Papers)" aria-label="[SIGGRAPHAsia2026] Compact Split-Lohmann Lens via Dual-domain Phase Optimization">[SIGGRAPHAsia2026]</a>
             <a class="citation" data-paper="57" href="https://openaccess.thecvf.com/content/ICCV2021/html/Baek_Single-Shot_Hyperspectral-Depth_Imaging_With_Learned_Diffractive_Optics_ICCV_2021_paper.html" target="_blank" rel="noopener noreferrer" title="Single-shot Hyperspectral-Depth Imaging with Learned Diffractive Optics · ICCV 2021" aria-label="[ICCV2021] Single-shot Hyperspectral-Depth Imaging with Learned Diffractive Optics">[ICCV2021]</a>
@@ -171,7 +167,7 @@
           </span>
         </li>
         <li>
-          <span class="method">Diffractive optics &amp; cloaking</span>
+          <span class="method">Diffractive optics</span>
           <span class="references">
             <a class="citation" data-paper="49" href="https://light.princeton.edu/publication/seeing-through-obstructions/" target="_blank" rel="noopener noreferrer" title="Seeing Through Obstructions with Diffractive Cloaking · SIGGRAPH 2022 (Transactions on Graphics)" aria-label="[SIGGRAPH2022] Seeing Through Obstructions with Diffractive Cloaking">[SIGGRAPH2022]</a>
             <a class="citation" data-paper="61" href="https://vccimaging.org/Publications/Jeon2019Hyperspectral/" target="_blank" rel="noopener noreferrer" title="Compact Snapshot Hyperspectral Imaging with Diffracted Rotation · SIGGRAPH 2019 (Transactions on Graphics)" aria-label="[SIGGRAPH2019] Compact Snapshot Hyperspectral Imaging with Diffracted Rotation">[SIGGRAPH2019]</a>
@@ -184,7 +180,7 @@
         <a href="../publications/?paper=5" data-paper="5" data-clip="../assets/video/045-paper-5-de-occluding-broadband-metalens.mp4" data-venue="Nature Communications, 2026" data-link-label="Project" title="De-occluding Broadband Metalens"><img src="../assets/images/046-paper-5-de-occluding-broadband-metalens.webp" alt="De-occluding Broadband Metalens" loading="lazy" decoding="async"></a>
         <a href="../publications/?paper=49" data-paper="49" data-clip="../assets/video/109-paper-49-seeing-through-obstructions-with-diffractiv.mp4" data-venue="SIGGRAPH 2022 (Transactions on Graphics)" data-link-label="Project" title="Seeing Through Obstructions with Diffractive Cloaking"><img src="../assets/images/110-paper-49-seeing-through-obstructions-with-diffractiv.webp" alt="Seeing Through Obstructions with Diffractive Cloaking" loading="lazy" decoding="async"></a>
       </div>
-      <a class="related-publications" href="../publications/?topic=optics" aria-label="All 22 optics publications">All 22 publications <span aria-hidden="true">→</span></a>
+      <a class="related-publications" href="../publications/?topic=optics" aria-label="All 22 optics publications">22 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="systems" aria-labelledby="systems-title">
       <span id="area2" class="area-bookmark" aria-hidden="true"></span>
@@ -193,12 +189,11 @@
         <div class="sketch" role="img" aria-label="A camera records the scene under different lights. AR/VR glasses display a virtual object and a robot arm lifts a sphere."><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/systems.png" alt=""></div>
         <div class="map-label">
           <h2 id="systems-title"><span class="area-number">04</span> Systems</h2>
-          <p>Build cameras, AR/VR displays and vision systems that guide robots.</p>
         </div>
       </div>
       <ul class="method-list" aria-label="Selected systems papers">
         <li>
-          <span class="method">Holographic displays</span>
+          <span class="method">AR/VR displays</span>
           <span class="references">
             <a class="citation" data-paper="30" href="https://light.princeton.edu/publication/neural-etendue-expander/" target="_blank" rel="noopener noreferrer" title="Neural Etendue Expander for Ultra-Wide-Angle High-Fidelity Holographic Display · Nature Communications 2024" aria-label="[NatComm2024] Neural Etendue Expander for Ultra-Wide-Angle High-Fidelity Holographic Display">[NatComm2024]</a>
             <a class="citation" data-paper="48" href="https://light.princeton.edu/publication/pupil-aware-holography/" target="_blank" rel="noopener noreferrer" title="Pupil-aware Holography · SIGGRAPH Asia 2022 (Transactions on Graphics)" aria-label="[SIGGRAPHAsia2022] Pupil-aware Holography">[SIGGRAPHAsia2022]</a>
@@ -212,14 +207,14 @@
           </span>
         </li>
         <li>
-          <span class="method">Event &amp; LiDAR polarimetry</span>
+          <span class="method">Polarimetry</span>
           <span class="references">
             <a class="citation" data-paper="20" href="https://arxiv.org/abs/2411.17313" target="_blank" rel="noopener noreferrer" title="Event Ellipsometer: Event-based Mueller-Matrix Video Imaging · CVPR 2025 (highlight)" aria-label="[CVPR2025] Event Ellipsometer: Event-based Mueller-Matrix Video Imaging">[CVPR2025]</a>
             <a class="citation" data-paper="9" href="https://dongyu-du.github.io/project/pfwl/" target="_blank" rel="noopener noreferrer" title="Polarimetric Full-Wavefield Coherent Lidar · Optica, 2026" aria-label="[Optica2026] Polarimetric Full-Wavefield Coherent Lidar">[Optica2026]</a>
           </span>
         </li>
         <li>
-          <span class="method">Robot vision &amp; control</span>
+          <span class="method">Robotics</span>
           <span class="references">
             <a class="citation" data-paper="6" href="https://divisonofficer.github.io/dmeb/" target="_blank" rel="noopener noreferrer" title="Depth-guided Multi-view Exposure Bracketing for HDR Robot Vision · ECCV 2026" aria-label="[ECCV2026] Depth-guided Multi-view Exposure Bracketing for HDR Robot Vision">[ECCV2026]</a>
             <a class="citation" data-paper="77" href="https://arxiv.org/abs/2609.37334" target="_blank" rel="noopener noreferrer" title="Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing · ICLR 2027" aria-label="[ICLR2027] Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing">[ICLR2027]</a>
@@ -232,7 +227,7 @@
         <a href="../publications/?paper=20" data-paper="20" data-clip="../assets/video/065-paper-20-event-ellipsometer-event-based-mueller-matr.mp4" data-venue="CVPR 2025 (highlight)" data-link-label="Paper" title="Event Ellipsometer: Event-based Mueller-Matrix Video Imaging"><img src="../assets/images/066-paper-20-event-ellipsometer-event-based-mueller-matr.webp" alt="Event Ellipsometer: Event-based Mueller-Matrix Video Imaging" loading="lazy" decoding="async"></a>
         <a href="../publications/?paper=6" data-paper="6" data-clip="../assets/video/047-paper-6-depth-guided-multi-view-exposure-bracketing.mp4" data-venue="ECCV 2026" data-link-label="Project" title="Depth-guided Multi-view Exposure Bracketing for HDR Robot Vision"><img src="../assets/images/048-paper-6-depth-guided-multi-view-exposure-bracketing.webp" alt="Depth-guided Multi-view Exposure Bracketing for HDR Robot Vision" loading="lazy" decoding="async"></a>
       </div>
-      <a class="related-publications" href="../publications/?topic=systems" aria-label="All 41 systems publications">All 41 publications <span aria-hidden="true">→</span></a>
+      <a class="related-publications" href="../publications/?topic=systems" aria-label="All 41 systems publications">41 papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="solvers" aria-labelledby="solvers-title">
       <span id="area4" class="area-bookmark" aria-hidden="true"></span>
@@ -240,7 +235,6 @@
         <div class="sketch" role="img" aria-label="Signals pass through a neural network to reconstruct surface normals and reflectance and render the scene under new light."><canvas width="544" height="420" aria-hidden="true"></canvas><img src="../assets/research/solvers.png" alt=""></div>
         <div class="map-label">
           <h2 id="solvers-title"><span class="area-number">05</span> Solvers</h2>
-          <p>Use AI and physical models to recover shape, lighting and polarimetric BRDFs.</p>
         </div>
       </div>
       <ul class="method-list" aria-label="Selected solvers papers">
@@ -259,17 +253,17 @@
           </span>
         </li>
         <li>
-          <span class="method">LiDAR &amp; time-of-flight depth</span>
+          <span class="method">LiDAR &amp; ToF depth</span>
           <span class="references">
             <a class="citation" data-paper="35" href="https://arxiv.org/abs/2406.03461" target="_blank" rel="noopener noreferrer" title="Polarization Wavefront Lidar: Learning Large Scene Reconstruction from Polarized Wavefronts · CVPR 2024" aria-label="[CVPR2024] Polarization Wavefront Lidar: Learning Large Scene Reconstruction from Polarized Wavefronts">[CVPR2024]</a>
             <a class="citation" data-paper="47" href="https://light.princeton.edu/publication/ghztof/" target="_blank" rel="noopener noreferrer" title="Centimeter-wave Free-space Neural Time-of-flight Imaging · SIGGRAPH 2022 (Transactions on Graphics)" aria-label="[SIGGRAPH2022] Centimeter-wave Free-space Neural Time-of-flight Imaging">[SIGGRAPH2022]</a>
           </span>
         </li>
         <li>
-          <span class="method">Deblurring &amp; restoration</span>
+          <span class="method">Spectral reconstruction</span>
           <span class="references">
-            <a class="citation" data-paper="25" href="https://arxiv.org/abs/2404.00916" target="_blank" rel="noopener noreferrer" title="Gyro-based Neural Single Image Deblurring · CVPR 2025" aria-label="[CVPR2025] Gyro-based Neural Single Image Deblurring">[CVPR2025]</a>
-            <a class="citation" data-paper="39" href="https://arxiv.org/abs/2401.00370" target="_blank" rel="noopener noreferrer" title="UGPNet: Universal Generative Prior for Image Restoration · WACV 2024" aria-label="[WACV2024] UGPNet: Universal Generative Prior for Image Restoration">[WACV2024]</a>
+            <a class="citation" data-paper="33" href="https://arxiv.org/abs/2311.18287" target="_blank" rel="noopener noreferrer" title="Dispersed Structured Light for Hyperspectral 3D Imaging · CVPR 2024" aria-label="[CVPR2024] Dispersed Structured Light for Hyperspectral 3D Imaging">[CVPR2024]</a>
+            <a class="citation" data-paper="15" href="https://vccimaging.org/Publications/Fu2025Limitations/Fu2025Limitations.pdf" target="_blank" rel="noopener noreferrer" title="Limitations of Data-Driven Spectral Reconstruction: An Optics-Aware Analysis · Transactions on Computational Imaging (TCI), 2025" aria-label="[TCI2025] Limitations of Data-Driven Spectral Reconstruction: An Optics-Aware Analysis">[TCI2025]</a>
           </span>
         </li>
       </ul>
@@ -277,13 +271,13 @@
         <a href="../publications/?paper=78" data-paper="78" data-clip="../assets/video/209-paper-78-invers3r.mp4?v=2" data-venue="arXiv preprint, December 2026" data-link-label="Paper" title="Invers3R: Streaming Scene-scale Inverse Rendering"><img src="../assets/images/206-invers3r.png?v=2" alt="Invers3R: Streaming Scene-scale Inverse Rendering" loading="lazy" decoding="async"></a>
         <a href="../publications/?paper=59" data-paper="59" data-clip="../assets/video/123-paper-59-image-based-acquisition-and-modeling-of-pol.mp4" data-venue="SIGGRAPH 2020 (Transactions on Graphics)" data-link-label="Paper" title="Image-Based Acquisition and Modeling of Polarimetric Reflectance"><img src="../assets/images/124-paper-59-image-based-acquisition-and-modeling-of-pol.webp" alt="Image-Based Acquisition and Modeling of Polarimetric Reflectance" loading="lazy" decoding="async"></a>
         <a href="../publications/?paper=35" data-paper="35" data-venue="CVPR 2024" data-link-label="Paper" title="Polarization Wavefront Lidar: Learning Large Scene Reconstruction from Polarized Wavefronts"><img src="../assets/images/090-paper-35-polarization-wavefront-lidar-learning-large.webp" alt="Polarization Wavefront Lidar: Learning Large Scene Reconstruction from Polarized Wavefronts" loading="lazy" decoding="async"></a>
-        <a href="../publications/?paper=25" data-paper="25" data-venue="CVPR 2025" data-link-label="Paper" title="Gyro-based Neural Single Image Deblurring"><img src="../assets/images/074-paper-25-gyro-based-neural-single-image-deblurring.webp" alt="Gyro-based Neural Single Image Deblurring" loading="lazy" decoding="async"></a>
+        <a href="../publications/?paper=33" data-paper="33" data-clip="../assets/video/086-paper-33-dispersed-structured-light-for-hyperspectra.mp4" data-venue="CVPR 2024" data-link-label="Paper" title="Dispersed Structured Light for Hyperspectral 3D Imaging"><img src="../assets/images/087-paper-33-dispersed-structured-light-for-hyperspectra.webp" alt="Dispersed Structured Light for Hyperspectral 3D Imaging" loading="lazy" decoding="async"></a>
       </div>
-      <a class="related-publications" href="../publications/?topic=solvers" aria-label="All 55 solvers publications">All 55 publications <span aria-hidden="true">→</span></a>
+      <a class="related-publications" href="../publications/?topic=solvers" aria-label="All 55 solvers publications">55 papers <span aria-hidden="true">→</span></a>
     </section>
   </div>
-  <p class="feedback refine"><span>Reconstruction errors guide the next design</span><span aria-hidden="true">Improve the design</span></p>
-  <p class="mobile-feedback"><span>↶ Real measurements calibrate the simulation.</span><span>↶ Reconstruction errors guide the next design.</span></p>
+  <p class="feedback refine"><span>Reconstruction guides design</span><span aria-hidden="true">Improve the design</span></p>
+  <p class="mobile-feedback"><span>↶ Measurements calibrate simulations.</span><span>↶ Reconstruction guides design.</span></p>
 </nav>
 <dialog class="video-viewer" aria-labelledby="viewer-title">
   <div class="viewer-head">
@@ -297,7 +291,7 @@
     <a class="viewer-paper" target="_blank" rel="noopener noreferrer"></a>
   </div>
 </dialog>
-<aside class="research-more"><p>Find the complete list of papers, code, and datasets.</p><a class="button" href="../publications/">All publications <span aria-hidden="true">↗</span></a></aside>
+<aside class="research-more"><a class="pado" href="https://shwbaek.github.io/pado/">PADO · Differentiable optics ↗</a><a class="button" href="../publications/">All publications <span aria-hidden="true">↗</span></a></aside>
 
 <footer class="group-footer">
   <div class="group-footer-main" data-nosnippet>
