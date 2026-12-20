@@ -135,7 +135,7 @@
   }
 
   const scene=createScene();
-  const camera=map.querySelector('[href="#systems"] img');
+  const camera=map.querySelector('#systems .sketch img');
   function ground() {
     shadow(105,142,103,0.16);
     shadow(155,149,54);

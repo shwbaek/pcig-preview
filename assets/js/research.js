@@ -1,32 +1,32 @@
-(function researchVideos() {
+(() => {
   const viewer = document.querySelector('.video-viewer');
   const player = viewer.querySelector('video');
-  const error = viewer.querySelector('p');
+  const still = viewer.querySelector('img');
+  const paper = viewer.querySelector('.viewer-paper');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const previews = document.querySelectorAll('.feature-video video');
-  const stopPreviews = () => previews.forEach(video => video.pause());
-  document.addEventListener('visibilitychange', stopPreviews);
-  reduced.addEventListener('change', stopPreviews);
 
-  function showClip(item) {
-    const paper = item.querySelector('.paper-title');
-    viewer.querySelector('h2').textContent = paper.textContent;
-    const link = viewer.querySelector('a');
-    link.href = paper.href;
-    link.textContent = paper.hostname === 'arxiv.org' ? 'View on arXiv ↗' : 'Project page ↗';
-    player.setAttribute('aria-label', paper.textContent);
-    error.hidden = true;
-    player.hidden = false;
-    player.src = item.dataset.clip;
+  function showPreview(tile, citation) {
+    const image = tile.querySelector('img');
+    viewer.querySelector('h2').textContent = image.alt;
+    viewer.querySelector('.viewer-venue').textContent = tile.dataset.venue;
+    viewer.querySelector('.viewer-entry').href = tile.href;
+    paper.href = citation.href;
+    paper.textContent = tile.dataset.linkLabel + ' ↗';
+    still.src = image.src;
+    still.hidden = !!tile.dataset.clip;
+    player.hidden = !tile.dataset.clip;
     viewer.showModal();
-    stopPreviews();
-    // Native controls remain available if autoplay is disabled.
-    player.play().catch(() => {});
+    if (!player.hidden) {
+      player.setAttribute('aria-label', image.alt);
+      player.poster = image.src;
+      player.src = tile.dataset.clip;
+      if (!reduced.matches) player.play().catch(() => {});
+    }
   }
+
   player.addEventListener('error', () => {
-    if (!viewer.open) return;
     player.hidden = true;
-    error.hidden = false;
+    still.hidden = false;
   });
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
@@ -37,32 +37,23 @@
     player.load();
   });
 
-  document.querySelectorAll('[data-clip]').forEach(item => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'clip-button';
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-label', 'Watch video: ' + item.querySelector('a').textContent);
-    button.innerHTML = '<span class="play-icon" aria-hidden="true"></span>';
-    button.addEventListener('click', () => showClip(item));
-    item.append(button);
-  });
-  document.querySelectorAll('.feature-video').forEach(link => {
-    const item = link.closest('.research-area').querySelector(`[data-paper="${link.dataset.demo}"][data-clip]`);
-    if (!item) return;
-    const preview = link.querySelector('video');
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && !reduced.matches && !viewer.open) {
-        preview.muted = true;
-        preview.play().catch(() => {});
+  document.querySelectorAll('.mosaic a').forEach(tile => {
+    const citation = tile.closest('.map-node').querySelector(`.citation[data-paper="${tile.dataset.paper}"]`);
+    if (!citation) return;
+    // Keep each method visually connected to its image in the mosaic.
+    for (const [source, peer] of [[tile, citation], [citation, tile]]) {
+      const sync = () => peer.classList.toggle('paired', source.matches(':hover, :focus-visible'));
+      for (const type of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+        source.addEventListener(type, sync);
       }
-    });
-    link.addEventListener('pointerleave', () => preview.pause());
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    }
+    if (!viewer.showModal) return;
+    tile.setAttribute('aria-haspopup', 'dialog');
+    tile.setAttribute('aria-label', 'Preview ' + tile.title);
+    tile.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showClip(item);
+      showPreview(tile, citation);
     });
   });
 })();
