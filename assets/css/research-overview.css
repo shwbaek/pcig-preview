@@ -13,7 +13,7 @@
 .research-hero a:hover, .related-publications:hover { text-decoration:underline; }
 .research-overview a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .overview-image { display:block; cursor:zoom-in; }
-.overview-image img { display:block; width:100%; height:auto; aspect-ratio:1500/429; }
+.overview-image img { display:block; width:100%; height:auto; aspect-ratio:1500/483; }
 .map-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:var(--gap); margin-top:3px; }
 .map-node {
   display:grid; grid-template-rows:auto 1fr auto; position:relative;
@@ -53,7 +53,7 @@
   .research-hero { padding:14px 0 12px; }
   .research-hero h1 { font-size:clamp(20px,4.5vw,23px); }
   .research-hero a { font-size:12px; }
-  .overview-image img { aspect-ratio:940/758; }
+  .overview-image img { aspect-ratio:940/843; }
   .map-flow { display:block; margin-top:14px; }
   .map-node { display:block; text-align:left; border-top:1px solid var(--line); padding:14px 0 12px; scroll-margin-top:22px; }
   .area-bookmark { scroll-margin-top:22px; }
@@ -71,7 +71,7 @@
 @media (max-width:610px) {
   .research-hero { flex-wrap:wrap; gap:5px; padding-bottom:9px; }
   .overview-image { max-width:440px; margin:auto; }
-  .overview-image img { aspect-ratio:720/755; }
+  .overview-image img { aspect-ratio:720/777; }
   .method-list { display:block; font-size:14px; }
 }
 @media print {
