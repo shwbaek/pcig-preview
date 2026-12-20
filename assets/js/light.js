@@ -487,11 +487,49 @@
     ctx.fillText('Δt',center,18);
   }
 
+  // The legend and all five stages reuse these exact SVG paths. Vary one
+  // quantity at a time so the same change is legible throughout the diagram.
+  const marks=[...map.querySelectorAll('.signal li')];
+  const spectrum=map.querySelector('#wavelength-mark path');
+  const axis=map.querySelector('#polarization-axis');
+  const [reference,phase]=map.querySelectorAll('#phase-mark path');
+  const guide=map.querySelector('#mark-guide');
+  const inks=['url(#spectrum-ink)','#007f89','#6853a4','#bc5b0c','#b6094b'];
+  const amplitude=map.querySelector('#amplitude-mark');
+  const response=map.querySelector('#transient-mark path');
+  const profile=f=>range(45,i=> (i?'L':'M')+(2+28*i/44).toFixed(1)+' '+f(i/44).toFixed(1)).join('');
+  reference.setAttribute('d',profile(x=>13-8*sin(tau*x)));
+  const variations=[
+    u=>spectrum.setAttribute('d',profile(x=>13-7.6*sin(tau*x*(2+u)))),
+    u=>axis.setAttribute('transform','rotate('+(-38+118*u)+' 16 13)'),
+    u=>phase.setAttribute('d',profile(x=>13-8*sin(tau*x-1.1-2.35*u))),
+    u=>amplitude.setAttribute('transform','translate(0 '+(13*.46*u)+') scale(1 '+(1-.46*u)+')'),
+    u=>response.setAttribute('d',profile(x=>21-17*exp(-(((x-.24)/.078)**2))-11*exp(-(((x-.7-.19*u)/.089)**2))))
+  ];
+  let lastMark=-1;
+  function animateMarks(t) {
+    const clock=t/2.5;
+    const index=Math.floor(clock)%variations.length;
+    if (lastMark!==index) {
+      if (lastMark>=0) {
+        variations[lastMark](0);
+        marks[lastMark].classList.remove('illustrating');
+      }
+      marks[index].classList.add('illustrating');
+      guide.setAttribute('x',1+38*index);
+      guide.setAttribute('fill',inks[index]);
+      lastMark=index;
+    }
+    variations[index](sin(PI*(clock%1))**2);
+  }
+  variations.forEach(drawMark=>drawMark(0));
+
   const sketches=[simulation,design,optics,systems,solvers];
   const diagrams=[...map.querySelectorAll('.sketch canvas')].map(el=>el.getContext('2d'));
   const signals=[...map.querySelectorAll('.signal canvas')].map(el=>el.getContext('2d'));
   if ([...diagrams,...signals].some(c=>!c)) return;
   function draw(t) {
+    animateMarks(t);
     scene.render(sin(t*tau/8));
     for(const [index,c] of diagrams.entries()) {
       ctx=c;
@@ -523,7 +561,10 @@
     cancelAnimationFrame(frame);
     toggle.textContent=enabled?'Pause animation':'Play animation';
     toggle.classList.toggle('paused',!enabled);
-    if(enabled && visible && !document.hidden && !viewer.open) {
+    const running=enabled && visible && !document.hidden && !viewer.open;
+    map.classList.toggle('in-motion',running);
+    guide.setAttribute('opacity',running?'0.9':'0');
+    if(running) {
       previous=performance.now();
       frame=requestAnimationFrame(loop);
     }
