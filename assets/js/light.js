@@ -277,35 +277,153 @@
     }
     ctx.restore();
   }
-  function systems(t) {
-    shadow(91,172,76);
-    if (camera.naturalWidth) ctx.drawImage(camera,0,23,165,143);
-    const sweep=(t*0.26)%1;
-    for (let j=0;j<3;j++) {
-      const x=164+6*j, y=7+66*j;
-      const c=[blue,'#725297','#ba4a58'][j];
-      path([[138,101],[x-10,y+29],[x,y+29]],c+'bb',1.6);
-      spark(at([138,101],[x,y+29],(sweep*2)%1),c,2.4);
+  // Both lenses show the same virtual scene from slightly different viewpoints.
+  function glasses(t) {
+    ctx.save();
+    ctx.translate(3,108);
+    shadow(68,85,65,0.11);
+    const rim=gradient(0,18,0,70,['#f6fbff','#90adbf','#36576a','#132936']);
+    const trace=(d,fill,stroke=ink,w=1.5)=>{
+      const shape=new Path2D(d);
+      if (fill) {ctx.fillStyle=fill;ctx.fill(shape);}
+      if (stroke) {ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke(shape);}
+      return shape;
+    };
+    // Curved temples, bridge and the raised front rim of the visor.
+    for (const sign of [1,-1]) {
       ctx.save();
-      ctx.translate(x,y);
-      ctx.transform(1,-0.07,0,1,0,0);
-      path([[0,0],[88,0],[88,61],[0,61]],ink,1.2,'#122637');
-      ctx.drawImage(scene.layers[[0,3,4][j]],5,2,78,56);
-      const row=(sweep+j*0.1)%1;
-      ctx.fillStyle='#101c3770';
-      ctx.fillRect(1,60*row,86,60*(1-row));
-      path([[1,60*row],[87,60*row]],'#a5f6ff',1.8);
+      ctx.translate(68,0);ctx.scale(sign,1);
+      trace('M65 44 L65 27 Q41 0 25 3 Q13 6 12 18 L18 19 Q22 8 29 12 L54 44 Z',rim);
+      path([[59,28],[45,15],[30,7]],'#fff',2);
       ctx.restore();
     }
+    trace('M2 31 Q2 22 16 20 Q68 11 120 20 Q134 22 134 31 L131 56 Q128 76 107 78 L89 76 C75 74 76 59 68 59 C60 59 61 74 47 76 L29 78 Q8 76 5 56 Z',rim);
+    trace('M7 29 Q68 12 129 29',null,'#fff',2.2);
+    for (const sign of [1,-1]) {
+      ctx.save();
+      ctx.translate(68,0);ctx.scale(sign,1);
+      const aperture=trace('M6 37 Q6 28 20 28 L52 30 Q64 31 60 48 Q58 70 42 71 L27 70 Q12 70 6 46 Z',
+        gradient(16,27,46,70,['#071d33','#19566e','#0e2d4b','#07172a']),'#101c2b',3);
+      ctx.clip(aperture);
+      glow(32,50,32,'#0e94a5');
+      ctx.translate(32,49);ctx.scale(sign,1);
+      ctx.drawImage(scene.layers[0],-20+1.8*sign+3*sin(t*1.2),-15,41,30);
+      const glint=4+20*sin(t*1.2);
+      path([[glint,21],[glint+19,-21],[glint+6,-21],[glint-12,21]],null,0,'#b8efff40');
+      ctx.restore();
+    }
+    oval(68,34,3.7,3.7,ink);
+    oval(68,34,1.6,1.6,'#82fffa');
+    ctx.restore();
   }
+
+  // A two-link manipulator follows a pick-and-lift trajectory. Solving the
+  // elbow from the two lengths keeps both rigid links attached at all times.
+  function robot(t) {
+    const lift=0.5-0.5*cos(t*tau/5);
+    const base=[236,166], wrist=[163+11*lift,148-27*lift];
+    const dx=wrist[0]-base[0], dy=wrist[1]-base[1], d=hypot(dx,dy);
+    const upper=51, fore=62;
+    const along=(upper**2-fore**2+d**2)/(2*d);
+    const h=sqrt(max(0,upper**2-along**2));
+    const elbow=[base[0]+(along*dx-h*dy)/d,base[1]+(along*dy+h*dx)/d];
+    function link(a,b,r) {
+      ctx.save();
+      ctx.translate(...a); ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));
+      const length=hypot(b[0]-a[0],b[1]-a[1]);
+      const shell=gradient(0,-r,0,r,['#6b91a3','#e2f1fa','#fff','#abc4d3','#607f94']);
+      path([[0,-r],[length,-r*.72],[length,r*.72],[0,r],[0,-r]],ink,1.65,shell);
+      path([[length*.32,r*.48],[length*.68,r*.4]],'#547589',1.4);
+      ctx.restore();
+    }
+    function joint([x,y],r) {
+      oval(x,y,r,r,gradient(x-r,y-r,x+r,y+r,['#fff','#c1d7e0','#66849b']),ink,1.6);
+      oval(x,y,r*.69,r*.69,ink);
+      oval(x,y,r*.48,r*.48,gradient(x,y-r*.48,x,y+r*.48,['#63d7d9','#007484']));
+      oval(x-r*.12,y-r*.13,r*.19,r*.19,'#c8fffc');
+    }
+    shadow(232,198,39);
+    shadow(162,196,18*(1-lift*.45));
+    const housing=gradient(208,0,262,0,['#446577','#ecf6fa','#a6c2d0','#446577']);
+    path([[209,193],[215,180],[222,175],[223,165],[249,165],[250,175],[257,180],[263,193],[209,193]],ink,1.6,housing);
+    path([[217,181],[255,181]],ink,2);
+    path([[210,193],[262,193],[262,198],[210,198]],ink,1.3,'#385268');
+    link(base,elbow,13);
+    link(elbow,wrist,10);
+    joint(base,15); joint(elbow,13);
+    const [x,y]=wrist;
+    const ball=ctx.createRadialGradient(x-4,y+28,0,x,y+32,12);
+    ['#fff4ce','#ffb950','#d57625','#7e3316'].forEach((c,i)=>ball.addColorStop(i/3,c));
+    oval(x,y+32,11,11,ball);
+    path([[x,y],[x,y+15]],ink,11);
+    path([[x-11,y+14],[x+11,y+14]],'#597c8c',7);
+    for (const s of [-1,1]) {
+      path([[x+s*10,y+15],[x+s*14,y+23],[x+s*12,y+33],[x+s*10,y+34]],ink,4);
+      oval(x+s*10,y+14,2.1,2.1,'#ddeef2');
+    }
+    joint(wrist,10);
+  }
+
+  function systems(t) {
+    if (camera.naturalWidth) ctx.drawImage(camera,-6,-5,142,116);
+    const sweep=(t*.33)%1;
+    for (let j=0;j<3;j++) {
+      const x=150+11*j, y=6+11*j;
+      const c=[blue,'#725297','#ba4a58'][j];
+      path([[120,52],[x-9,y+26],[x,y+26]],c+'bb',1.2);
+      spark(at([120,52],[x,y+26],(sweep*2)%1),c,1.75);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.transform(1,-.045,0,1,0,0);
+      path([[0,0],[86,0],[86,61],[0,61],[0,0]],ink,1.4,'#122637');
+      ctx.drawImage(scene.layers[[3,4,0][j]],4,2,78,56);
+      const row=(sweep+j*.13)%1;
+      ctx.fillStyle='#101c3760';
+      ctx.fillRect(1,60*row,84,60*(1-row));
+      path([[1,60*row],[85,60*row]],'#a5f6ff',1.6);
+      ctx.restore();
+    }
+    glasses(t);
+    robot(t);
+  }
+
+  function neuralModel(t) {
+    const phase=(t*.68)%1;
+    const layers=[3,5,4,2].map((count,k)=>range(count,i=>[11+23*k,61+(i-(count-1)/2)*21]));
+    for (let k=0;k<layers.length-1;k++) {
+      const u=phase*4-k;
+      layers[k].forEach((a,i)=>layers[k+1].forEach((b,j)=>{
+        const active=(i+j)%3===0;
+        path([a,b],active?'#5395a9':'#b0c8d2',active?1.5:1);
+        if (active && u>=0 && u<=1) oval(...at(a,b,u),2.6,2.6,'#e28524');
+      }));
+    }
+    layers.forEach((layer,k)=>layer.forEach(([x,y])=>{
+      const pulse=exp(-((phase*4-k)**2)*6);
+      const fill=gradient(x-4,y-5,x+4,y+5,['#dffaff',k===3?'#faac52':'#42bfae',k===3?'#a54c18':'#116278']);
+      oval(x,y,5.4,5.4,fill,ink,1.25);
+      if (pulse>.02) {
+        ctx.globalAlpha=pulse;
+        spark([x,y],amber,3.5);
+        ctx.globalAlpha=1;
+      }
+    }));
+    arrow([88,61],[107,61],ink,1.65,5);
+    ctx.fillStyle=ink;
+    ctx.font='650 14px Manrope, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('AI model',46,128);
+  }
+
   function solvers(t) {
+    neuralModel(t);
     // The sweep exposes recovered shape, surface color and relit appearance.
     const p=(t/9+0.08)%1;
     const views=[1,2,5];
     const step=Math.floor(p*3), layer=views[step], next=views[(step+1)%3];
     const sweep=clamp((p*3-step-0.26)/0.69);
     ctx.save();
-    ctx.translate(21,-8);ctx.scale(1.04,1.04);
+    ctx.translate(102,10);ctx.scale(.775,.775);
     ground();
     ctx.drawImage(scene.layers[layer],0,0,220,160);
     const edge=220*(0.5-0.5*cos(PI*sweep));
