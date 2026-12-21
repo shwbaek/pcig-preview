@@ -1,6 +1,6 @@
 # POSTECH Computational Imaging Group
 
-This GitHub Pages preview reproduces the public lab website. The production website remains at [www.shbaek.com](https://www.shbaek.com/).
+The public website of the POSTECH Computational Imaging Group is hosted on GitHub Pages.
 
 ## Preview locally
 
@@ -13,6 +13,6 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open 
 - The personal profile is in `seung-hwan/index.html`. The CV link points to the maintained PDF.
 - Shared images, video clips, fonts, styles, and scripts live in `assets/`. Use relative URLs so the site works in a project subdirectory.
 
-## Preview deployment
+## Deployment
 
-Serve the root of the `gh-pages` branch. The site requests that search engines skip indexing. All files here are public. Keep internal lab material and drafts outside this repository.
+GitHub Pages serves the root of the `gh-pages` branch. The `home/` redirect is kept for older links. All files here are public. Keep internal lab material and drafts outside this repository.
