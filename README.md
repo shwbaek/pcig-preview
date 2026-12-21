@@ -1,6 +1,6 @@
 # POSTECH Computational Imaging Group
 
-The public website of the POSTECH Computational Imaging Group is hosted on GitHub Pages.
+The [POSTECH Computational Imaging Group website](https://www.shbaek.com/) is hosted on GitHub Pages.
 
 ## Preview locally
 
