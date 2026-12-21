@@ -3,7 +3,7 @@
   --gap:clamp(14px,1.6vw,28px);
   --branch:#94b8b7;
   --node:#438185;
-  text-align:center;
+  text-align:center; padding-bottom:36px;
 }
 .research-overview h1 {
   position:absolute; width:1px; height:1px; overflow:hidden;
@@ -15,7 +15,7 @@
   font-weight:500; text-wrap:balance; letter-spacing:-.014em;
 }
 .research-intro strong { color:var(--accent); font-weight:700; }
-.research-fields, .light-properties, .method-list, .references { list-style:none; margin:0; padding:0; }
+.research-fields, .light-properties, .method-list { list-style:none; margin:0; padding:0; }
 .research-fields, .light-properties { display:flex; justify-content:center; align-items:center; }
 .research-fields {
   padding-top:24px; border-top:1px solid var(--line);
@@ -42,9 +42,9 @@
 .map-flow::after {
   content:""; position:absolute; top:-14px; left:50%; height:14px; border-left:1.5px solid var(--branch);
 }
-.map-node { position:relative; min-width:0; display:grid; grid-template-rows:auto auto 1fr auto; }
+.map-node { position:relative; min-width:0; display:grid; grid-template-rows:auto 1fr auto; }
 @supports (grid-template-rows:subgrid) {
-  .map-node { grid-row:span 4; grid-template-rows:subgrid; }
+  .map-node { grid-row:span 3; grid-template-rows:subgrid; }
 }
 .map-node, .area-bookmark { scroll-margin-top:calc(var(--group-header-height,180px) + 20px); }
 .area-bookmark { position:absolute; top:0; left:0; }
@@ -66,38 +66,49 @@
 }
 .method-list li { display:inline; }
 .method-list li:not(:last-child)::after { content:" ·"; color:#747c82; font-weight:700; }
-.references {
-  display:flex; flex-wrap:wrap; align-content:start; justify-content:center;
-  gap:2px 7px; font-size:clamp(11px,.845vw,12px); line-height:1.9;
-  font-weight:580; letter-spacing:-.018em; border-top:1px solid var(--line); padding-top:12px;
+/* Each board sits in the same column as its illustration and methods. */
+.media-board {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,.45vw,7px);
+  min-width:0; align-self:start; padding-top:3px;
 }
-.citation { display:block; color:#126571; text-decoration:none; white-space:nowrap; }
-.citation:is(:hover,:focus-visible) { color:var(--accent); text-decoration:underline; }
-.publication-link { margin:12px 0 24px; }
-.all-publications, .related-publications {
-  display:inline-flex; gap:8px; align-items:center; text-decoration:none;
-  color:var(--accent); font-weight:670; line-height:1.4; white-space:nowrap;
+.board-feature { position:relative; grid-column:1 / -1; }
+.board-tile {
+  display:block; position:relative; isolation:isolate; overflow:hidden; border-radius:6px;
+  aspect-ratio:1.23; background:var(--soft); text-decoration:none;
 }
-.all-publications { min-height:44px; font-size:14px; }
-.all-publications span, .related-publications span { font-size:1.2em; }
-.related-publications { justify-self:center; margin-top:10px; min-height:36px; font-size:13px; }
-.research-overview a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.all-publications:hover, .related-publications:hover { text-decoration:underline; }
+.board-feature .board-tile { aspect-ratio:1.62; border-radius:10px; }
+.board-tile img,.board-tile video {
+  display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+.board-tile video { opacity:0; pointer-events:none; background:#101215; object-fit:contain; }
+.board-tile video.is-visible { opacity:1; }
+.board-tile::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(20,32,40,.09); pointer-events:none;
+}
+.board-tile:hover::after { box-shadow:inset 0 0 0 2px var(--node); }
+.board-tile:focus-visible, .preview-toggle:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.preview-toggle {
+  position:absolute; display:grid; place-items:center; bottom:7px; left:7px;
+  width:30px; height:30px; padding:0; border-radius:50%; cursor:pointer;
+  background:rgba(18,24,29,.76); color:white; border:1px solid rgba(255,255,255,.58);
+}
+.preview-toggle:hover { background:var(--accent); }
+.preview-toggle svg { width:16px; height:16px; fill:currentColor; }
+.preview-toggle .pause, .preview-toggle.is-playing .play { display:none; }
+.preview-toggle.is-playing .pause { display:block; }
+@media (pointer:coarse) { .preview-toggle { width:38px; height:38px; } }
 @media (min-width:1240px), (max-width:979px) {
   .method-list { font-size:clamp(12px,.94vw,13.5px); }
   .method-list li:nth-child(2)::after, #solvers .method-list li:nth-child(3)::after {
     white-space:pre; content:"\A";
   }
-  .references { display:grid; grid-template-columns:repeat(2,max-content); }
-  .references li:nth-child(odd) { text-align:right; }
-  .references li:nth-child(even) { text-align:left; }
 }
 @media (min-width:980px) and (max-width:1239px) {
   .map-flow { --gap:12px; margin-inline:calc(50% - 50vw + 18px); }
   .method-list { font-size:12.5px; line-height:1.7; }
   .method-list li:not(:last-child)::after { content:","; color:inherit; font-weight:inherit; }
   #systems .method-list li, #solvers .method-list li { white-space:nowrap; }
-  .references { gap:2px 6px; }
 }
 @media (min-width:776px) and (max-width:979px) {
   /* Carry the shared line down to the two remaining stages. */
@@ -119,10 +130,10 @@
   .light-properties { column-gap:2.8vw; font-size:clamp(12px,1.65vw,16px); }
   .research-fields { font-size:clamp(12px,1.57vw,15px); }
   .research-fields li + li::before { margin-inline:1.65vw; }
-  .references { font-size:clamp(11px,1.4vw,12px); }
 }
 @media (max-width:775px) {
-  .research-overview { max-width:570px; margin:auto; }
+  .research-overview { max-width:570px; margin:auto; padding-bottom:14px; }
+  .media-board { gap:6px; }
   .research-intro { padding:20px 0; text-align:left; font-size:15px; text-wrap:pretty; }
   .research-fields { padding-top:18px; font-size:clamp(8.4px,2.48vw,15px); }
   .research-fields li + li::before { margin-inline:clamp(3px,.86vw,7px); }
@@ -143,13 +154,10 @@
   .map-node h2 { font-size:clamp(17px,4.6vw,21px); }
   .stage-caption p { font-size:clamp(12px,3.05vw,15px); margin-top:4px; text-wrap:pretty; }
   .method-list { font-size:clamp(13px,3.2vw,15px); padding:12px 0; text-wrap:pretty; }
-  .references { grid-template-columns:repeat(2,minmax(0,1fr)); font-size:clamp(11px,3.08vw,13px); line-height:2.15; padding-top:10px; gap:3px 8px; }
-  .references li:nth-child(odd) { text-align:left; }
-  .related-publications { margin:4px 0 0; }
-  .publication-link { margin:0 0 16px; border-top:1px solid var(--line); padding-top:10px; }
 }
 @media print {
   .group-header { position:static; }
+  .preview-toggle, .media-board video { display:none; }
   .group-navigation, .group-back-to-top { display:none !important; }
   .map-node { break-inside:avoid; }
 }
