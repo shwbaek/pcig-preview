@@ -8,7 +8,7 @@
   clip-path:inset(50%); white-space:nowrap;
 }
 .overview-image { display:block; margin-inline:var(--edge); }
-.overview-image img { display:block; width:100%; height:auto; aspect-ratio:1500/590; }
+.overview-image img { display:block; width:100%; height:auto; aspect-ratio:1500/514; }
 .publication-link { text-align:center; margin:12px 0 24px; }
 .all-publications, .related-publications {
   display:inline-flex; gap:8px; align-items:center; text-decoration:none;
@@ -60,7 +60,7 @@
 @media (max-width:970px) {
   .research-overview { max-width:650px; margin:auto; }
   .overview-image { margin:auto; }
-  .overview-image img { aspect-ratio:940/1100; }
+  .overview-image img { aspect-ratio:940/1032; }
   .map-node { display:block; }
   .method-list { padding:10px 0; }
   .related-publications { margin-top:8px; }
@@ -70,7 +70,7 @@
 }
 @media (max-width:630px) {
   .research-overview { max-width:460px; }
-  .overview-image img { aspect-ratio:720/1244; }
+  .overview-image img { aspect-ratio:720/1176; }
   .publication-link { margin:0 0 16px; border-top:1px solid var(--line); padding-top:10px; }
   .map-node { padding:20px 0; }
   .method-list, .references { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 12px; }
