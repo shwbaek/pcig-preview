@@ -15,18 +15,10 @@
   font-weight:500; text-wrap:balance; letter-spacing:-.014em;
 }
 .research-intro strong { color:var(--accent); font-weight:700; }
-.research-fields, .light-properties, .method-list { list-style:none; margin:0; padding:0; }
-.research-fields, .light-properties { display:flex; justify-content:center; align-items:center; }
-.research-fields {
-  padding-top:24px; border-top:1px solid var(--line);
-  font-size:clamp(12px,1.25vw,18px); letter-spacing:-.018em; font-weight:560; color:#58636c;
-}
-.research-fields li + li::before {
-  content:""; display:inline-block; vertical-align:middle; margin:0 clamp(8px,2.6vw,40px) .15em;
-  border-radius:50%; background:#b1b2b1; width:.21em; height:.21em;
-}
+.light-properties, .method-list { list-style:none; margin:0; padding:0; }
 .light-properties {
-  margin:26px auto 0; padding:0 0 30px; column-gap:clamp(14px,4vw,64px);
+  display:flex; justify-content:center; align-items:center;
+  border-top:1px solid var(--line); padding:24px 0 30px; column-gap:clamp(14px,4vw,64px);
   font-size:clamp(14px,1.34vw,20px); letter-spacing:-.018em; font-weight:620; color:#29353e;
 }
 .light-properties li { display:flex; align-items:center; gap:.48em; }
@@ -66,17 +58,14 @@
 }
 .method-list li { display:inline; }
 .method-list li:not(:last-child)::after { content:" ·"; color:#747c82; font-weight:700; }
-/* Each board sits in the same column as its illustration and methods. */
-.media-board {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,.45vw,7px);
-  min-width:0; align-self:start; padding-top:3px;
-}
-.board-feature { position:relative; grid-column:1 / -1; }
+.media-board { min-width:0; align-self:start; padding-top:3px; }
+.board-feature { position:relative; }
+/* The player moves the next paper link into the feature when its clip starts. */
+.media-board > .board-tile { display:none; }
 .board-tile {
-  display:block; position:relative; isolation:isolate; overflow:hidden; border-radius:6px;
-  aspect-ratio:1.23; background:var(--soft); text-decoration:none;
+  display:block; position:relative; isolation:isolate; overflow:hidden; border-radius:10px;
+  aspect-ratio:1.62; background:var(--soft); text-decoration:none;
 }
-.board-feature .board-tile { aspect-ratio:1.62; border-radius:10px; }
 .board-tile img,.board-tile video {
   display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 }
@@ -128,16 +117,11 @@
   .map-node h2 { font-size:20px; }
   .stage-caption p { font-size:14px; }
   .light-properties { column-gap:2.8vw; font-size:clamp(12px,1.65vw,16px); }
-  .research-fields { font-size:clamp(12px,1.57vw,15px); }
-  .research-fields li + li::before { margin-inline:1.65vw; }
 }
 @media (max-width:775px) {
   .research-overview { max-width:570px; margin:auto; padding-bottom:14px; }
-  .media-board { gap:6px; }
   .research-intro { padding:20px 0; text-align:left; font-size:15px; text-wrap:pretty; }
-  .research-fields { padding-top:18px; font-size:clamp(8.4px,2.48vw,15px); }
-  .research-fields li + li::before { margin-inline:clamp(3px,.86vw,7px); }
-  .light-properties { flex-wrap:wrap; margin-top:18px; gap:10px 6%; padding-bottom:22px; font-size:clamp(11px,3.05vw,16px); }
+  .light-properties { flex-wrap:wrap; padding-top:18px; gap:10px 6%; padding-bottom:22px; font-size:clamp(11px,3.05vw,16px); }
   .light-properties li { gap:.32em; }
   .map-flow { display:block; margin:0; text-align:left; }
   .map-flow::before { left:4px; right:50%; border-radius:10px 0 0; border-left:1.5px solid var(--branch); }
