@@ -46,10 +46,11 @@
       }
     }
   }
-  function render() {
+  function render(paper = null) {
     stop();
     const terms = normalized(search.value.trim()).split(/\s+/).filter(Boolean);
-    const matches = rows.filter(row => (topic.value === 'all' || row.dataset.topics.split(' ').includes(topic.value)) && (year === 'all' || row.dataset.year === year) && terms.every(term => texts.get(row).includes(term)));
+    // A direct link identifies one paper, even when its title also matches a longer one.
+    const matches = paper ? [paper] : rows.filter(row => (topic.value === 'all' || row.dataset.topics.split(' ').includes(topic.value)) && (year === 'all' || row.dataset.year === year) && terms.every(term => texts.get(row).includes(term)));
     const visible = new Set(matches);
     rows.forEach(row => { row.hidden = !visible.has(row); });
     groups.forEach(group => {
@@ -111,5 +112,5 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   window.addEventListener('pagehide', stop);
   document.querySelector('.publication-tools').hidden = false;
-  render();
+  render(selectedPaper);
 })();
