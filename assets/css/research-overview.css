@@ -7,7 +7,7 @@
   position:absolute; width:1px; height:1px; overflow:hidden;
   clip-path:inset(50%); white-space:nowrap;
 }
-.overview-image { display:block; margin-inline:var(--edge); cursor:zoom-in; }
+.overview-image { display:block; margin-inline:var(--edge); }
 .overview-image img { display:block; width:100%; height:auto; aspect-ratio:1500/590; }
 .publication-link { text-align:center; margin:12px 0 24px; }
 .all-publications, .related-publications {
