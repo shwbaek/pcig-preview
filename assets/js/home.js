@@ -1,29 +1,94 @@
 (() => {
   'use strict';
-  // Collapse the news list to what fits beside the hero copy (at least 3 rows); the button reveals the rest.
+  const list = document.getElementById('news-list');
+  const slides = [...list.children];
+  if (slides.length < 2) return;
+
+  const controls = document.querySelector('.news-controls');
+  const count = controls.querySelector('.news-count');
+  const play = document.getElementById('news-play');
   const more = document.getElementById('news-more');
-  const rows = [...document.querySelectorAll('.news-row')];
-  const copy = document.querySelector('.hero-copy');
-  const spaces = document.querySelector('.news-spaces');
-  const collapsedLabel = more.textContent;
-  function collapse() {
-    if (more.getAttribute('aria-expanded') === 'true') return;
-    const stacked = matchMedia('(max-width: 820px)').matches;
-    let n = Math.min(stacked ? 3 : 5, rows.length);
-    more.hidden = false;
-    rows.forEach((row, i) => { row.hidden = i >= n; });
-    const fits = () => spaces.getBoundingClientRect().bottom <= copy.getBoundingClientRect().bottom + 1;
-    while (n > 3 && !fits()) rows[--n].hidden = true;
-    more.hidden = n === rows.length;
+  const previous = document.getElementById('news-prev');
+  const next = document.getElementById('news-next');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches;
+  let visible = false;
+  let expanded = false;
+  let reading = false;
+  let index = 0;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    const running = !paused && !expanded && visible && !document.hidden && !reading;
+    list.setAttribute('aria-live', running ? 'off' : 'polite');
+    if (running) timer = setTimeout(() => show(index + 1), 7000);
   }
-  collapse();
-  document.fonts.ready.then(collapse);
-  window.addEventListener('resize', collapse);
-  more.addEventListener('click', () => {
-    const expanded = more.getAttribute('aria-expanded') !== 'true';
+
+  function label(button, text) {
+    button.setAttribute('aria-label', text);
+    button.title = text;
+  }
+
+  function show(position) {
+    index = (position + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('current', i === index);
+      slide.setAttribute('aria-hidden', String(!expanded && i !== index));
+    });
+    count.textContent = String(index + 1).padStart(2, '0') + ' / ' + slides.length;
+    schedule();
+  }
+
+  function setPaused(value) {
+    paused = value;
+    play.classList.toggle('paused', paused);
+    label(play, paused ? 'Play slideshow' : 'Pause slideshow');
+    schedule();
+  }
+
+  function setExpanded(value) {
+    expanded = value;
+    list.classList.toggle('slideshow', !expanded);
     more.setAttribute('aria-expanded', String(expanded));
-    more.textContent = expanded ? 'Show fewer updates ↑' : collapsedLabel;
-    if (expanded) rows.forEach(row => { row.hidden = false; });
-    else collapse();
+    label(more, expanded ? 'Back to slideshow' : 'Show all updates');
+    count.hidden = previous.hidden = next.hidden = play.hidden = expanded;
+    show(index);
+  }
+
+  previous.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  play.addEventListener('click', () => setPaused(!paused));
+  more.addEventListener('click', () => setExpanded(!expanded));
+  let touch;
+  list.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  list.addEventListener('touchend', event => {
+    if (!touch || expanded) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 2)) show(index + (dx < 0 ? 1 : -1));
+    touch = null;
   });
+  list.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') {
+      reading = true;
+      schedule();
+    }
+  });
+  list.addEventListener('pointerleave', () => {
+    reading = false;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', () => setPaused(reducedMotion.matches));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .25;
+    schedule();
+  }, { threshold: .25 }).observe(list);
+
+  setExpanded(false);
+  setPaused(paused);
+  controls.hidden = false;
 })();

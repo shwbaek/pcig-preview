@@ -7,7 +7,7 @@
 <title>POSTECH Computational Imaging Group · Computer Graphics Lab</title>
 
 
-<link rel="stylesheet" href="assets/css/home.css?v=2">
+<link rel="stylesheet" href="assets/css/home.css?v=3">
 
 <link rel="canonical" href="https://www.shbaek.com/">
 </head>
@@ -38,23 +38,119 @@
     </div>
     <aside class="home-news" aria-labelledby="news-title">
       <div class="news-heading">
-<h2 id="news-title">Latest news</h2><span>From the lab</span></div>
+        <h2 id="news-title">Latest news</h2>
+        <div class="news-controls" hidden>
+          <span class="news-count"></span>
+          <button type="button" id="news-prev" aria-label="Previous update" aria-controls="news-list">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg>
+          </button>
+          <button type="button" id="news-play" aria-label="Pause slideshow" aria-controls="news-list">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 4v12M13 4v12"/><path class="play" d="M6 4v12l10-6Z"/></svg>
+          </button>
+          <button type="button" id="news-next" aria-label="Next update" aria-controls="news-list">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg>
+          </button>
+          <button type="button" id="news-more" aria-label="Show all updates" aria-expanded="false" aria-controls="news-list">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="list" d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/><path class="close" d="m4 4 12 12M4 16 16 4"/></svg>
+          </button>
+        </div>
+      </div>
       <ul class="news-list" id="news-list">
-<li class="news-row"><time datetime="2026-12-17">2026.12.17</time><p>Prof. Seung-Hwan Baek received the inaugural POSTECHIAN Award for research in information technology.</p></li>
-<li class="news-row"><time datetime="2026-12-17">2026.12.17</time><p>Our paper “Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing” has been accepted to ICLR 2027.</p></li>
-<li class="news-row"><time datetime="2026-11-18">2026.11.18</time><p>Our paper “Wide-field-of-view RGB-achromatic bilayer metalens for compact imaging systems” has been accepted to Advanced Optical Materials.</p></li>
-<li class="news-row"><time datetime="2026-10-29">2026.10.29</time><p>Our work on single-shot 4D light-field imaging with an achromatic metalens array has been accepted to Nature Nanotechnology.</p></li>
-<li class="news-row"><time datetime="2026-09-01">2026.09.01</time><p>Hoon-Gyu and Jin-Nyeong received the NRF PhD Fellowship.</p></li>
-<li class="news-row"><time datetime="2026-07-19">2026.07.19</time><p>Four papers conditionally accepted to SIGGRAPH Asia 2026.</p></li>
-<li class="news-row"><time datetime="2026-07-03">2026.07.03</time><p>Hoon-Gyu received the best MS award from the Korean Computer Graphics Society.</p></li>
-<li class="news-row"><time datetime="2026-07-03">2026.07.03</time><p>Suhyun received the best paper honorable mention award from the Korean Computer Graphics Society.</p></li>
-<li class="news-row"><time datetime="2026-06-20">2026.06.20</time><p>Jin-Nyeong and Dong-Ha received the KOSAF Fellowship.</p></li>
-<li class="news-row"><time datetime="2026-06-20">2026.06.20</time><p>One paper accepted to Nature Communications.</p></li>
-<li class="news-row"><time datetime="2026-06-18">2026.06.18</time><p>One paper accepted to ECCV 2026.</p></li>
-<li class="news-row"><time datetime="2026-06-04">2026.06.04</time><p>One paper accepted to Nano Letters.</p></li>
-<li class="news-row"><time datetime="2026-05-27">2026.05.27</time><p>One paper accepted to Optica.</p></li>
-<li class="news-row"><time datetime="2026-03-28">2026.03.28</time><p>Five papers (four main track, one poster track) will be presented at SIGGRAPH 2026.</p></li></ul>
-      <button type="button" id="news-more" class="news-more" aria-expanded="false" aria-controls="news-list" hidden>Show all 14 updates ↓</button>
+        <li class="news-row">
+          <div class="news-art award">
+            <img src="assets/images/012-seung-hwan-baek.jpg" alt="Seung-Hwan Baek">
+            <div aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="m15 26-6 17 9-4 4 6 3-13m8-6 6 17-9-4-4 6-2-9"/>
+                <circle cx="24" cy="17" r="14"/><path d="M24 8Q25 16 33 17Q25 18 24 26Q23 18 15 17Q23 16 24 8Z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>POSTECHIAN</span>Award
+            </div>
+          </div>
+          <time datetime="2026-12-17">2026.12.17</time><p>Prof. Seung-Hwan Baek received the inaugural POSTECHIAN Award for research in information technology.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art illustration"><img src="assets/images/205-self-compensating-vla.jpg" alt="Robot arm compensating for an execution error" decoding="async"></div>
+          <time datetime="2026-12-17">2026.12.17</time><p>Our paper “Taming VLAs under Robot Execution Errors: Self-Compensation and Stress Testing” has been accepted to ICLR 2027.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art illustration dark"><img src="assets/images/191-paper-75-wide-field-of-view-rgb-achromatic-bilayer-m.webp" alt="Bilayer metalens focusing red, green and blue light" decoding="async"></div>
+          <time datetime="2026-11-18">2026.11.18</time><p>Our paper “Wide-field-of-view RGB-achromatic bilayer metalens for compact imaging systems” has been accepted to Advanced Optical Materials.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art illustration"><img src="assets/images/039-paper-74-single-shot-four-dimensional-light-field-im.webp" alt="Achromatic metalens array for 4D light-field imaging" decoding="async"></div>
+          <time datetime="2026-10-29">2026.10.29</time><p>Our work on single-shot 4D light-field imaging with an achromatic metalens array has been accepted to Nature Nanotechnology.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art fellows">
+            <svg role="img" aria-label="Hoon-Gyu Chung and Jin-Nyeong Kim" viewBox="0 0 480 270">
+              <defs><clipPath id="duo-NRF"><circle cx="138" cy="137" r="72"/><circle cx="342" cy="137" r="72"/></clipPath></defs>
+              <text x="240" y="40" class="fellowship">NRF Fellowship</text>
+              <g clip-path="url(#duo-NRF)">
+                <image href="assets/images/024-hoon-gyu-chung.jpg" x="66" y="65" width="144" height="144" preserveAspectRatio="xMidYMid slice"/>
+                <image href="assets/images/023-jin-nyeong-kim.jpg" x="270" y="65" width="144" height="144" preserveAspectRatio="xMidYMid slice"/>
+              </g>
+              <text x="138" y="239">Hoon-Gyu Chung</text><text x="342" y="239">Jin-Nyeong Kim</text>
+            </svg>
+          </div>
+          <time datetime="2026-09-01">2026.09.01</time><p>Hoon-Gyu and Jin-Nyeong received the NRF PhD Fellowship.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art photo"><img src="assets/images/201-the-snapshot-polarimetric-display-inverse-rendering.webp" alt="Snapshot Polarimetric Display Inverse Rendering at SIGGRAPH Asia 2026" decoding="async"></div>
+          <time datetime="2026-07-19">2026.07.19</time><p>Four papers conditionally accepted to SIGGRAPH Asia 2026.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art photo"><img src="assets/images/176-award-at-kcgs-2026.webp" alt="Hoon-Gyu Chung receiving his award at KCGS 2026" decoding="async"></div>
+          <time datetime="2026-07-03">2026.07.03</time><p>Hoon-Gyu received the best MS award from the Korean Computer Graphics Society.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art award">
+            <img src="assets/images/017-suhyun-shin.jpg" alt="Suhyun Shin">
+            <div aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="m15 26-6 17 9-4 4 6 3-13m8-6 6 17-9-4-4 6-2-9"/>
+                <circle cx="24" cy="17" r="14"/><path d="M24 8Q25 16 33 17Q25 18 24 26Q23 18 15 17Q23 16 24 8Z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>KCGS 2026</span>Honorable<br>Mention
+            </div>
+          </div>
+          <time datetime="2026-07-03">2026.07.03</time><p>Suhyun received the best paper honorable mention award from the Korean Computer Graphics Society.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art fellows">
+            <svg role="img" aria-label="Jin-Nyeong Kim and Dong-Ha Shin" viewBox="0 0 480 270">
+              <defs><clipPath id="duo-KOSAF"><circle cx="138" cy="137" r="72"/><circle cx="342" cy="137" r="72"/></clipPath></defs>
+              <text x="240" y="40" class="fellowship">KOSAF Fellowship</text>
+              <g clip-path="url(#duo-KOSAF)">
+                <image href="assets/images/023-jin-nyeong-kim.jpg" x="66" y="65" width="144" height="144" preserveAspectRatio="xMidYMid slice"/>
+                <image href="assets/images/026-dong-ha-shin.jpg" x="270" y="65" width="144" height="144" preserveAspectRatio="xMidYMid slice"/>
+              </g>
+              <text x="138" y="239">Jin-Nyeong Kim</text><text x="342" y="239">Dong-Ha Shin</text>
+            </svg>
+          </div>
+          <time datetime="2026-06-20">2026.06.20</time><p>Jin-Nyeong and Dong-Ha received the KOSAF Fellowship.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art illustration dark"><img src="assets/images/046-paper-5-de-occluding-broadband-metalens.webp" alt="Broadband metalens imaging through an obstruction" decoding="async"></div>
+          <time datetime="2026-06-20">2026.06.20</time><p>One paper accepted to Nature Communications.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art photo"><img src="assets/images/180-poster-at-eccv-2026-2026.webp" alt="Jin-Nyeong Kim presenting the HDR robot vision poster at ECCV 2026" decoding="async"></div>
+          <time datetime="2026-06-18">2026.06.18</time><p>One paper accepted to ECCV 2026.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art illustration"><img src="assets/images/049-paper-7-actively-tunable-metalens-with-varying-field.webp" alt="Tunable metalens switching and scanning its field of view" decoding="async"></div>
+          <time datetime="2026-06-04">2026.06.04</time><p>One paper accepted to Nano Letters.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art illustration"><img src="assets/images/051-paper-9-polarimetric-full-wavefield-coherent-lidar.webp" alt="Polarimetric full-wavefield coherent lidar setup" decoding="async"></div>
+          <time datetime="2026-05-27">2026.05.27</time><p>One paper accepted to Optica.</p>
+        </li>
+        <li class="news-row">
+          <div class="news-art photo"><img src="assets/images/179-talk-at-siggraph-2026.webp" alt="Texture-Aware Remeshing presentation at SIGGRAPH 2026" decoding="async"></div>
+          <time datetime="2026-03-28">2026.03.28</time><p>Five papers (four main track, one poster track) will be presented at SIGGRAPH 2026.</p>
+        </li>
+      </ul>
       <div class="news-spaces" role="group" aria-label="Our spaces"><figure class="space-shot"><img src="assets/images/035-optical-benches-cameras-and-measurement-equipment-in.webp" alt="Optical benches, cameras, and measurement equipment in the POSTECH laboratory" loading="lazy" decoding="async"><figcaption><strong>Laboratory</strong></figcaption></figure><figure class="space-shot"><img src="assets/images/036-student-office-with-desks-and-computer-workstations.webp" alt="Student office with desks and computer workstations" loading="lazy" decoding="async"><figcaption><strong>Student office</strong></figcaption></figure></div>
     </aside>
   </section>
@@ -67,6 +163,6 @@
 </footer>
 
 </main>
-<script src="assets/js/home.js?v=2"></script>
+<script src="assets/js/home.js?v=3"></script>
 </body>
 </html>

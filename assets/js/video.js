@@ -1,71 +1,104 @@
-// Research cards keep their poster and paper link even if a preview cannot play.
+// One muted player per research area. The original links also work without JS.
 (() => {
+  'use strict';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = null;
 
-  document.querySelectorAll('.board-feature').forEach(feature => {
+  document.querySelectorAll('.media-board').forEach(board => {
+    const feature = board.querySelector('.board-feature');
     const video = feature.querySelector('video');
     const button = feature.querySelector('.preview-toggle');
-    const link = feature.querySelector('.board-tile');
-    const firstFrame = video.hasAttribute('data-first-frame');
-    let manual = false;
+    const clips = [...board.querySelectorAll('a[data-clip]')];
+    const failed = new Set();
+    let index = 0;
+    let visible = false;
+    let pendingNext = false;
+    let paused = reducedMotion.matches;
+    video.muted = true;
 
-    function load() {
-      if (video.hasAttribute('src')) return;
-      video.muted = true;
-      video.src = video.dataset.src;
-      video.load();
-    }
-
-    function showState(playing) {
+    function setPlaying(playing) {
       button.classList.toggle('is-playing', playing);
       button.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + button.dataset.area + ' preview');
-      video.classList.toggle('is-visible', playing || (firstFrame && video.readyState >= 2));
     }
 
-    function stop() {
-      if (active !== stop) return;
-      active = null;
-      manual = false;
-      video.pause();
-      showState(false);
-    }
-
-    function play(fromButton) {
-      if (active === stop) return;
-      if (active) active();
-      active = stop;
-      manual = fromButton;
-      load();
+    function sync() {
+      if (paused || !visible || document.hidden || button.hidden) {
+        video.pause();
+        setPlaying(false);
+        return;
+      }
+      if (pendingNext) {
+        // Keep a link in place while it has keyboard focus or is being pressed.
+        if (board.querySelector('a:focus-visible, a:active')) return;
+        swapClip();
+        pendingNext = false;
+      }
+      if (video.getAttribute('src') !== clips[index].dataset.clip || video.ended) {
+        video.src = clips[index].dataset.clip;
+      }
       video.play().catch(error => {
-        if (error.name !== 'AbortError') stop();
+        // The browser can require a tap. Keep the play button and still image.
+        if (error.name === 'NotAllowedError') {
+          paused = true;
+          setPlaying(false);
+        }
       });
     }
 
-    video.addEventListener('playing', () => showState(true));
-    video.addEventListener('pause', () => { if (video.paused) stop(); });
-    video.addEventListener('loadeddata', () => showState(!video.paused));
-    video.addEventListener('error', () => {
-      stop();
+    function swapClip() {
+      // Move the whole link so each paper stays paired with its poster and title.
+      const current = clips[index];
+      do { index = (index + 1) % clips.length; } while (failed.has(clips[index]));
+      const next = clips[index];
       video.classList.remove('is-visible');
-      button.hidden = true;
+      if (current !== next) {
+        next.replaceWith(current);
+        feature.prepend(next);
+        next.append(video);
+      }
+    }
+
+    function advance() {
+      pendingNext = true;
+      sync();
+    }
+
+    video.addEventListener('playing', () => {
+      video.classList.add('is-visible');
+      setPlaying(true);
+    });
+    video.addEventListener('ended', advance);
+    video.addEventListener('error', () => {
+      failed.add(clips[index]);
+      if (failed.size < clips.length) advance();
+      else {
+        video.classList.remove('is-visible');
+        button.hidden = true;
+      }
     });
     button.hidden = false;
-    button.addEventListener('click', () => active === stop ? stop() : play(true));
-    link.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && !reducedMotion.matches) play(false);
+    button.addEventListener('click', () => {
+      paused = !paused;
+      sync();
     });
-    feature.addEventListener('pointerleave', () => { if (!manual) stop(); });
-    feature.addEventListener('keydown', event => { if (event.key === 'Escape') stop(); });
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) stop();
-      else if (firstFrame) load();
+    board.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        paused = true;
+        sync();
+      }
     });
-    observer.observe(feature);
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && active) active();
+    for (const event of ['focusout', 'pointerup', 'pointercancel']) {
+      board.addEventListener(event, () => {
+        if (pendingNext) requestAnimationFrame(sync);
+      });
+    }
+    reducedMotion.addEventListener('change', () => {
+      paused = reducedMotion.matches;
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(feature);
   });
 })();
