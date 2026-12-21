@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=20">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=21">
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
@@ -30,13 +30,29 @@
 
 <section class="research-overview" id="overview" aria-labelledby="page-title">
   <h1 id="page-title">Research</h1>
-  <div class="overview-image">
-    <img src="../assets/research/research-overview.svg?v=6" alt="Optics, nanomaterials, displays, imaging, vision, graphics and AI. The diagram links wavelength, polarization, phase, amplitude and transient response to five research stages. We model light transport, optimize lenses and lighting, shape light at the nanoscale, build cameras and displays, and recover shape and reflectance.">
-  </div>
+  <p class="research-intro">The POSTECH Computational Imaging Group builds cameras, displays, illumination systems, optical components, and robots. We <strong>co-design the hardware and algorithms</strong> for each system, drawing on optics, computer vision, computer graphics, and AI.</p>
+  <ul class="research-fields" aria-label="Research fields">
+    <li>Optics</li><li>Nanomaterials</li><li>Displays</li><li>Imaging</li><li>Vision</li><li>Graphics</li><li>AI</li>
+  </ul>
+  <ul class="light-properties" aria-label="Light properties shared by all five stages">
+    <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="../assets/research/research-overview.svg?v=6#wavelength-mark"/></svg>Wavelength</li>
+    <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="../assets/research/research-overview.svg?v=6#polarization-mark"/></svg>Polarization</li>
+    <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="../assets/research/research-overview.svg?v=6#phase-mark"/></svg>Phase</li>
+    <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="../assets/research/research-overview.svg?v=6#amplitude-mark"/></svg>Amplitude</li>
+    <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="../assets/research/research-overview.svg?v=6#transient-mark"/></svg>Transient response</li>
+  </ul>
   <div class="map-flow">
     <section class="map-node" id="simulation" aria-labelledby="simulation-title">
       <span id="area1" class="area-bookmark" aria-hidden="true"></span>
-      <h2 id="simulation-title"><span class="area-number">01</span> Simulation</h2>
+      <div class="stage-intro">
+        <svg class="stage-art" viewBox="0 0 272 210" aria-hidden="true">
+          <use href="../assets/research/research-overview.svg?v=6#scene-0"/>
+        </svg>
+        <div class="stage-caption">
+          <h2 id="simulation-title"><span class="area-number">01</span> Simulation</h2>
+          <p>Model how light travels</p>
+        </div>
+      </div>
       <ul class="method-list" aria-label="Simulation topics">
         <li>Material reflectance</li>
         <li>Neural rendering</li>
@@ -56,7 +72,15 @@
       <a class="related-publications" href="../publications/?topic=simulation" aria-label="All simulation publications">More papers <span aria-hidden="true">→</span></a>
     </section>
     <section class="map-node" id="design-tools" aria-labelledby="design-tools-title">
-      <h2 id="design-tools-title"><span class="area-number">02</span> Design tools</h2>
+      <div class="stage-intro">
+        <svg class="stage-art" viewBox="0 0 272 210" aria-hidden="true">
+          <use href="../assets/research/research-overview.svg?v=6#scene-1"/>
+        </svg>
+        <div class="stage-caption">
+          <h2 id="design-tools-title"><span class="area-number">02</span> Design tools</h2>
+          <p>Optimize lenses and lighting</p>
+        </div>
+      </div>
       <ul class="method-list" aria-label="Design tools topics">
         <li>Lens optimization</li>
         <li>Lighting design</li>
@@ -77,7 +101,15 @@
     </section>
     <section class="map-node" id="optics" aria-labelledby="optics-title">
       <span id="area3" class="area-bookmark" aria-hidden="true"></span>
-      <h2 id="optics-title"><span class="area-number">03</span> Optics</h2>
+      <div class="stage-intro">
+        <svg class="stage-art" viewBox="0 0 272 210" aria-hidden="true">
+          <use href="../assets/research/research-overview.svg?v=6#scene-2"/>
+        </svg>
+        <div class="stage-caption">
+          <h2 id="optics-title"><span class="area-number">03</span> Optics</h2>
+          <p>Shape light at the nanoscale</p>
+        </div>
+      </div>
       <ul class="method-list" aria-label="Optics topics">
         <li>Phase plates</li>
         <li>Metasurfaces</li>
@@ -99,7 +131,15 @@
     <section class="map-node" id="systems" aria-labelledby="systems-title">
       <span id="area2" class="area-bookmark" aria-hidden="true"></span>
       <span id="area5" class="area-bookmark" aria-hidden="true"></span>
-      <h2 id="systems-title"><span class="area-number">04</span> Systems</h2>
+      <div class="stage-intro">
+        <svg class="stage-art" viewBox="0 0 272 210" aria-hidden="true">
+          <use href="../assets/research/research-overview.svg?v=6#scene-3"/>
+        </svg>
+        <div class="stage-caption">
+          <h2 id="systems-title"><span class="area-number">04</span> Systems</h2>
+          <p>Build cameras and displays</p>
+        </div>
+      </div>
       <ul class="method-list" aria-label="Systems topics">
         <li>AR/VR displays</li>
         <li>Hyperspectral 3D</li>
@@ -120,11 +160,19 @@
     </section>
     <section class="map-node" id="solvers" aria-labelledby="solvers-title">
       <span id="area4" class="area-bookmark" aria-hidden="true"></span>
-      <h2 id="solvers-title"><span class="area-number">05</span> Solvers</h2>
+      <div class="stage-intro">
+        <svg class="stage-art" viewBox="0 -40 272 210" aria-hidden="true">
+          <use href="../assets/research/research-overview.svg?v=6#scene-4"/>
+        </svg>
+        <div class="stage-caption">
+          <h2 id="solvers-title"><span class="area-number">05</span> Solvers</h2>
+          <p>Recover shape and reflectance</p>
+        </div>
+      </div>
       <ul class="method-list" aria-label="Solvers topics">
         <li>Inverse rendering</li>
-        <li>Polarimetric BRDF recovery</li>
         <li>LiDAR &amp; ToF depth</li>
+        <li>Polarimetric BRDF recovery</li>
         <li>Spectral reconstruction</li>
       </ul>
       <ul class="references" aria-label="Selected papers on solvers">
