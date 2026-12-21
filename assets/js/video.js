@@ -1,4 +1,4 @@
-// Keep remote research movies idle until their part of the page is visible.
+// Keep research movies idle until their part of the page is visible.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const videos = [...document.querySelectorAll('video[data-lazy-video]')];
@@ -6,7 +6,12 @@
     const source = video.querySelector('source[data-src]');
     if (source) {
       const error = video.parentElement.querySelector('.media-error, .work-error');
-      if (error) error.hidden = true;
+      if (error) {
+        error.hidden = true;
+        const showError = () => { error.hidden = false; };
+        video.addEventListener('error', showError, {once: true});
+        source.addEventListener('error', showError, {once: true});
+      }
       source.src = source.dataset.src; delete source.dataset.src; video.load();
     }
   }
