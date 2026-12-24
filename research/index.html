@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css?v=3">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=23">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=24">
 <link rel="canonical" href="https://www.shbaek.com/research/">
 </head>
 <body>
@@ -30,7 +30,7 @@
 
 <section class="research-overview" id="overview" aria-labelledby="page-title">
   <h1 id="page-title">Research</h1>
-  <p class="research-intro">We <strong>co-design hardware and algorithms</strong> to sense and shape light. Our work lies at the intersection of optics, nanomaterials, displays, imaging, computer vision, computer graphics, and AI.</p>
+  <p class="research-intro">We <strong>co-design hardware and algorithms</strong> to measure light, reconstruct scenes, and build displays. Our work lies at the intersection of optics, nanomaterials, displays, imaging, computer vision, computer graphics, AI, and robotics.</p>
   <ul class="light-properties" aria-label="Light properties shared by all five stages">
     <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="../assets/research/research-overview.svg?v=6#wavelength-mark"/></svg>Wavelength</li>
     <li><svg viewBox="0 0 32 26" aria-hidden="true"><use href="../assets/research/research-overview.svg?v=6#polarization-mark"/></svg>Polarization</li>
@@ -40,7 +40,6 @@
   </ul>
   <div class="map-flow">
     <section class="map-node" id="simulation" aria-labelledby="simulation-title">
-      <span id="area1" class="area-bookmark" aria-hidden="true"></span>
       <div class="stage-intro">
         <svg class="stage-art" viewBox="0 0 272 210" aria-hidden="true">
           <use href="../assets/research/research-overview.svg?v=6#scene-0"/>
@@ -112,7 +111,6 @@
       </div>
     </section>
     <section class="map-node" id="optics" aria-labelledby="optics-title">
-      <span id="area3" class="area-bookmark" aria-hidden="true"></span>
       <div class="stage-intro">
         <svg class="stage-art" viewBox="0 0 272 210" aria-hidden="true">
           <use href="../assets/research/research-overview.svg?v=6#scene-2"/>
@@ -150,8 +148,6 @@
       </div>
     </section>
     <section class="map-node" id="systems" aria-labelledby="systems-title">
-      <span id="area2" class="area-bookmark" aria-hidden="true"></span>
-      <span id="area5" class="area-bookmark" aria-hidden="true"></span>
       <div class="stage-intro">
         <svg class="stage-art" viewBox="0 0 272 210" aria-hidden="true">
           <use href="../assets/research/research-overview.svg?v=6#scene-3"/>
@@ -189,7 +185,6 @@
       </div>
     </section>
     <section class="map-node" id="solvers" aria-labelledby="solvers-title">
-      <span id="area4" class="area-bookmark" aria-hidden="true"></span>
       <div class="stage-intro">
         <svg class="stage-art" viewBox="0 -40 272 210" aria-hidden="true">
           <use href="../assets/research/research-overview.svg?v=6#scene-4"/>
@@ -223,6 +218,239 @@
   </div>
 </section>
 
+<p class="eyebrow">Research areas</p>
+<nav class="topic-nav" aria-label="Explore research areas">
+  <a href="#area1">Reflectance</a>
+  <a href="#area2">Beyond RGB</a>
+  <a href="#area3">Nano-optics</a>
+  <a href="#area4">Reconstruction</a>
+  <a href="#area5">Robotic vision</a>
+</nav>
+
+<div class="research-areas">
+  <section class="research-area" id="area1" aria-labelledby="area1-title">
+    <div class="area-intro">
+      <div class="area-head">
+        <h2 id="area1-title">Reflectance modeling</h2>
+      </div>
+      <p class="area-description">We measure how real materials interact with light, from spectral and polarization effects to subsurface scattering. These measurements help us model appearance and reconstruct shape.</p>
+    </div>
+    <figure class="research-media">
+      <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/037-media.webp" aria-label="Hyperspectral Polarimetric BRDFs of Real-world Materials · SIGGRAPH Asia 2025" src="../assets/video/038-research.mp4"></video>
+      <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
+      <figcaption>
+        <span>Material appearance across wavelengths</span>
+        <a href="https://yunseong0518.github.io/projects/hpBRDF/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+      </figcaption>
+    </figure>
+    <div class="area-publications">
+      <h3>Selected papers</h3>
+      <ol class="paper-list">
+        <li data-paper="1">
+          <a class="paper-title" href="https://michaelcsj.github.io/PDIR/" target="_blank" rel="noopener noreferrer">Snapshot Polarimetric Display Inverse Rendering</a>
+          <span class="paper-venue">SIGGRAPH Asia 2026 (TOG)</span>
+        </li>
+        <li data-paper="10">
+          <a class="paper-title" href="https://divisonofficer.github.io/Ambient-robust-Inverse-Rendering-using-Active-RGB-NIR-Imaging/" target="_blank" rel="noopener noreferrer">Ambient-robust Inverse Rendering using Active RGB-NIR Imaging</a>
+          <span class="paper-venue">SIGGRAPH 2026</span>
+        </li>
+        <li data-paper="16">
+          <a class="paper-title" href="https://yunseong0518.github.io/projects/hpBRDF/" target="_blank" rel="noopener noreferrer">Hyperspectral Polarimetric BRDFs of Real-world Materials</a>
+          <span class="paper-venue">SIGGRAPH Asia 2025</span>
+        </li>
+        <li data-paper="17">
+          <a class="paper-title" href="https://michaelcsj.github.io/DIR/" target="_blank" rel="noopener noreferrer">A Real-world Display Inverse Rendering Dataset</a>
+          <span class="paper-venue">ICCV 2025</span>
+        </li>
+        <li data-paper="23">
+          <a class="paper-title" href="https://hg-chung.github.io/Interpretable-Inverse-Rendering/" target="_blank" rel="noopener noreferrer">Differentiable Inverse Rendering with Interpretable Basis BRDFs</a>
+          <span class="paper-venue">CVPR 2025</span>
+        </li>
+      </ol>
+      <a class="related-publications" href="../publications/?topic=area1">All papers in this area <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <section class="research-area" id="area2" aria-labelledby="area2-title">
+    <div class="area-intro">
+      <div class="area-head">
+        <h2 id="area2-title">Polarimetric, hyperspectral, transient imaging</h2>
+      </div>
+      <p class="area-description">Our cameras capture polarization, wavelength, and the travel time of light alongside color. Physical optics co-designed with algorithms reveal material properties and 3D structure.</p>
+    </div>
+    <figure class="research-media">
+      <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/010-media.webp" aria-label="Broadband Hyperspectral 3D Imaging using Dispersed Structured Light · SIGGRAPH 2026" src="../assets/video/011-home.mp4"></video>
+      <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
+      <figcaption>
+        <span>Spectral 3D capture in action</span>
+        <a href="https://shshin1210.github.io/BH3D/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+      </figcaption>
+    </figure>
+    <div class="area-publications">
+      <h3>Selected papers</h3>
+      <ol class="paper-list">
+        <li data-paper="2">
+          <a class="paper-title" href="https://yongheeoh.github.io/PolarimetricEnvironmentMap/" target="_blank" rel="noopener noreferrer">Real-world Polarimetric Environment Map Dataset</a>
+          <span class="paper-venue">SIGGRAPH Asia 2026</span>
+        </li>
+        <li data-paper="8">
+          <a class="paper-title" href="../publications/?paper=8">Transient Polarimetry</a>
+          <span class="paper-venue">SIGGRAPH 2026 (Poster)</span>
+        </li>
+        <li data-paper="9">
+          <a class="paper-title" href="https://dongyu-du.github.io/project/pfwl/" target="_blank" rel="noopener noreferrer">Polarimetric Full-Wavefield Coherent Lidar</a>
+          <span class="paper-venue">Optica 2026</span>
+        </li>
+        <li data-paper="11">
+          <a class="paper-title" href="https://shshin1210.github.io/BH3D/" target="_blank" rel="noopener noreferrer">Broadband Hyperspectral 3D Imaging using Dispersed Structured Light</a>
+          <span class="paper-venue">SIGGRAPH 2026</span>
+        </li>
+        <li data-paper="15">
+          <a class="paper-title" href="https://fuqiangx.github.io/publication/fu2025limitations-/" target="_blank" rel="noopener noreferrer">Limitations of Data-Driven Spectral Reconstruction: An Optics-Aware Analysis</a>
+          <span class="paper-venue">TCI 2025</span>
+        </li>
+      </ol>
+      <a class="related-publications" href="../publications/?topic=area2">All papers in this area <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <section class="research-area" id="area3" aria-labelledby="area3-title">
+    <div class="area-intro">
+      <div class="area-head">
+        <h2 id="area3-title">Nano-optics &amp; holography</h2>
+      </div>
+      <p class="area-description">We design compact cameras and displays by shaping light with metasurfaces and diffractive optics. Designing the physical optics and the computation together expands what these small devices can capture and show.</p>
+    </div>
+    <figure class="research-media">
+      <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/006-media.webp" aria-label="Learned π Metalens for Wide-field-of-view Near-infrared Imaging · SIGGRAPH Asia 2026 (Transactions on Graphics)" src="../assets/video/007-home.mp4"></video>
+      <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
+      <figcaption>
+        <span>A metalens, from optics to images</span>
+        <a href="../publications/?paper=4">Publication →</a>
+      </figcaption>
+    </figure>
+    <div class="area-publications">
+      <h3>Selected papers</h3>
+      <ol class="paper-list">
+        <li data-paper="74">
+          <a class="paper-title" href="../publications/?paper=74">Single-shot four-dimensional light-field imaging with a monolithic broadband achromatic metalens array</a>
+          <span class="paper-venue">Nature Nanotechnology 2026</span>
+        </li>
+        <li data-paper="3">
+          <a class="paper-title" href="../publications/?paper=3">Compact Split-Lohmann Lens via Dual-domain Phase Optimization</a>
+          <span class="paper-venue">SIGGRAPH Asia 2026</span>
+        </li>
+        <li data-paper="4">
+          <a class="paper-title" href="../publications/?paper=4">Learned π Metalens for Wide-field-of-view Near-infrared Imaging</a>
+          <span class="paper-venue">SIGGRAPH Asia 2026 (TOG)</span>
+        </li>
+        <li data-paper="5">
+          <a class="paper-title" href="https://puostyoon.github.io/de-occluding-broadband-metalens-project-page/" target="_blank" rel="noopener noreferrer">De-occluding Broadband Metalens</a>
+          <span class="paper-venue">Nature Communications 2026</span>
+        </li>
+        <li data-paper="7">
+          <a class="paper-title" href="../publications/?paper=7">Actively Tunable Metalens with Varying Field-of-Views</a>
+          <span class="paper-venue">Nano Letters 2026</span>
+        </li>
+      </ol>
+      <a class="related-publications" href="../publications/?topic=area3">All papers in this area <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <section class="research-area" id="area4" aria-labelledby="area4-title">
+    <div class="area-intro">
+      <div class="area-head">
+        <h2 id="area4-title">Scene reconstruction</h2>
+      </div>
+      <p class="area-description">We recover the physical properties of a scene—geometry, materials, and illumination—from images. Our reconstruction methods make captured scenes editable and let us render them under new viewpoints and lighting.</p>
+    </div>
+    <figure class="research-media">
+      <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/008-paper-1-snapshot-polarimetric-display-inverse-render.webp" aria-label="Snapshot Polarimetric Display Inverse Rendering · SIGGRAPH Asia 2026 (Transactions on Graphics)" src="../assets/video/009-home.mp4"></video>
+      <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
+      <figcaption>
+        <span>Snapshot capture and material reconstruction</span>
+        <a href="https://michaelcsj.github.io/PDIR/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+      </figcaption>
+    </figure>
+    <div class="area-publications">
+      <h3>Selected papers</h3>
+      <ol class="paper-list">
+        <li data-paper="1">
+          <a class="paper-title" href="https://michaelcsj.github.io/PDIR/" target="_blank" rel="noopener noreferrer">Snapshot Polarimetric Display Inverse Rendering</a>
+          <span class="paper-venue">SIGGRAPH Asia 2026 (TOG)</span>
+        </li>
+        <li data-paper="2">
+          <a class="paper-title" href="https://yongheeoh.github.io/PolarimetricEnvironmentMap/" target="_blank" rel="noopener noreferrer">Real-world Polarimetric Environment Map Dataset</a>
+          <span class="paper-venue">SIGGRAPH Asia 2026</span>
+        </li>
+        <li data-paper="10">
+          <a class="paper-title" href="https://divisonofficer.github.io/Ambient-robust-Inverse-Rendering-using-Active-RGB-NIR-Imaging/" target="_blank" rel="noopener noreferrer">Ambient-robust Inverse Rendering using Active RGB-NIR Imaging</a>
+          <span class="paper-venue">SIGGRAPH 2026</span>
+        </li>
+        <li data-paper="12">
+          <a class="paper-title" href="https://www.julianknodt.com/papers/textures_to_vert_colors" target="_blank" rel="noopener noreferrer">Texture-Aware Remeshing for Texture-aware Geometry Processing</a>
+          <span class="paper-venue">SIGGRAPH 2026 (TOG)</span>
+        </li>
+        <li data-paper="17">
+          <a class="paper-title" href="https://michaelcsj.github.io/DIR/" target="_blank" rel="noopener noreferrer">A Real-world Display Inverse Rendering Dataset</a>
+          <span class="paper-venue">ICCV 2025</span>
+        </li>
+      </ol>
+      <a class="related-publications" href="../publications/?topic=area4">All papers in this area <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <section class="research-area" id="area5" aria-labelledby="area5-title">
+    <div class="area-intro">
+      <div class="area-head">
+        <h2 id="area5-title">Robotic vision</h2>
+      </div>
+      <p class="area-description">We build physical sensing systems for robots working in difficult lighting. RGB–NIR and dual-exposure stereo extend 3D vision beyond the limits of conventional cameras.</p>
+    </div>
+    <figure class="research-media">
+      <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/004-media.webp" aria-label="Pixel-aligned RGB-NIR Stereo Imaging and Dataset for Robot Vision · CVPR 2025" src="../assets/video/005-home.mp4"></video>
+      <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
+      <figcaption>
+        <span>RGB–NIR stereo for robot vision</span>
+        <a href="https://divisonofficer.github.io/project_page_Pixel_aligned_RGB_NIR_Stereo/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+      </figcaption>
+    </figure>
+    <div class="area-publications">
+      <h3>Selected papers</h3>
+      <ol class="paper-list">
+        <li data-paper="6">
+          <a class="paper-title" href="https://divisonofficer.github.io/dmeb/" target="_blank" rel="noopener noreferrer">Depth-guided Multi-view Exposure Bracketing for HDR Robot Vision</a>
+          <span class="paper-venue">ECCV 2026</span>
+        </li>
+        <li data-paper="9">
+          <a class="paper-title" href="https://dongyu-du.github.io/project/pfwl/" target="_blank" rel="noopener noreferrer">Polarimetric Full-Wavefield Coherent Lidar</a>
+          <span class="paper-venue">Optica 2026</span>
+        </li>
+        <li data-paper="10">
+          <a class="paper-title" href="https://divisonofficer.github.io/Ambient-robust-Inverse-Rendering-using-Active-RGB-NIR-Imaging/" target="_blank" rel="noopener noreferrer">Ambient-robust Inverse Rendering using Active RGB-NIR Imaging</a>
+          <span class="paper-venue">SIGGRAPH 2026</span>
+        </li>
+        <li data-paper="21">
+          <a class="paper-title" href="https://divisonofficer.github.io/project_page_Pixel_aligned_RGB_NIR_Stereo/" target="_blank" rel="noopener noreferrer">Pixel-aligned RGB-NIR Stereo Imaging and Dataset for Robot Vision</a>
+          <span class="paper-venue">CVPR 2025</span>
+        </li>
+        <li data-paper="24">
+          <a class="paper-title" href="https://juhyc.github.io/ADEC/" target="_blank" rel="noopener noreferrer">Dual Exposure Stereo for Extended Dynamic Range 3D Imaging</a>
+          <span class="paper-venue">CVPR 2025</span>
+        </li>
+      </ol>
+      <a class="related-publications" href="../publications/?topic=area5">All papers in this area <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<aside class="research-more">
+  <p>Find the complete list of papers, code, and datasets.</p>
+  <a class="button" href="../publications/">All publications <span aria-hidden="true">→</span>
+  </a>
+</aside>
+
 <footer class="group-footer">
   <div class="group-footer-main" data-nosnippet>
     <div class="group-footer-brand"><span>POSTECH</span><br>Computational Imaging Group<p class="group-footer-affiliation">A research group within the<br><a href="http://cg.postech.ac.kr" target="_blank" rel="noopener noreferrer">Computer Graphics Lab</a></p></div>
@@ -232,6 +460,6 @@
 </footer>
 
 </main>
-<script src="../assets/js/video.js?v=4"></script>
+<script src="../assets/js/video.js?v=5"></script>
 </body>
 </html>

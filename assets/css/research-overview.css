@@ -38,8 +38,7 @@
 @supports (grid-template-rows:subgrid) {
   .map-node { grid-row:span 3; grid-template-rows:subgrid; }
 }
-.map-node, .area-bookmark { scroll-margin-top:calc(var(--group-header-height,180px) + 20px); }
-.area-bookmark { position:absolute; top:0; left:0; }
+.map-node { scroll-margin-top:calc(var(--group-header-height,180px) + 20px); }
 .map-node::before,.map-node::after { content:""; position:absolute; left:50%; }
 .map-node::before { top:0; border-left:1.5px solid var(--branch); height:15px; }
 .map-node::after { top:12px; width:6px; height:6px; margin-left:-2.5px; border-radius:50%; background:var(--node); }
@@ -144,4 +143,14 @@
   .preview-toggle, .media-board video { display:none; }
   .group-navigation, .group-back-to-top { display:none !important; }
   .map-node { break-inside:avoid; }
+}
+
+/* The topic links lead to the research areas below the five-stage overview. */
+.research-overview + .eyebrow { margin: 12px 0; }
+.topic-nav a { justify-content: center; }
+.topic-nav a:first-child { padding-left: 14px; }
+.research-area .research-media video { aspect-ratio: 16 / 9; }
+@media (max-width: 820px) {
+  .topic-nav { flex-wrap: wrap; }
+  .topic-nav a, .topic-nav a:first-child { padding: 7px 10px; }
 }

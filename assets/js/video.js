@@ -101,4 +101,33 @@
       sync();
     }).observe(feature);
   });
+
+  // Standalone demonstrations use native controls. Remember manual pauses.
+  document.querySelectorAll('.research-media video').forEach(video => {
+    let visible = false;
+    let manualPause = false;
+    function sync() {
+      if (!visible || document.hidden) {
+        video.pause();
+      } else if (!manualPause && !reducedMotion.matches && video.muted) {
+        video.play().catch(() => {}); // Native play remains available.
+      }
+    }
+    video.addEventListener('pause', () => {
+      if (visible && !document.hidden && !video.ended) manualPause = true;
+    });
+    video.addEventListener('play', () => { manualPause = false; });
+    video.addEventListener('error', () => {
+      video.parentElement.querySelector('.media-error').hidden = false;
+    });
+    document.addEventListener('visibilitychange', sync);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) video.pause();
+      else sync();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(video);
+  });
 })();
