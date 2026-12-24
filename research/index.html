@@ -5,7 +5,7 @@
 <title>Research · POSTECH Computational Imaging Group</title>
 
 <link rel="stylesheet" href="../assets/css/research.css?v=3">
-<link rel="stylesheet" href="../assets/css/research-overview.css?v=24">
+<link rel="stylesheet" href="../assets/css/research-overview.css?v=25">
 <link rel="canonical" href="https://www.shbaek.com/research/">
 </head>
 <body>
@@ -233,7 +233,7 @@
       <div class="area-head">
         <h2 id="area1-title">Reflectance modeling</h2>
       </div>
-      <p class="area-description">We measure how real materials interact with light, from spectral and polarization effects to subsurface scattering. These measurements help us model appearance and reconstruct shape.</p>
+      <p class="area-description">We measure how light reflects from surfaces and scatters beneath them. Spectral and polarimetric measurements reveal how materials look under different lighting, while display photometric stereo helps us reconstruct shape.</p>
     </div>
     <figure class="research-media">
       <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/037-media.webp" aria-label="Hyperspectral Polarimetric BRDFs of Real-world Materials · SIGGRAPH Asia 2025" src="../assets/video/038-research.mp4"></video>
@@ -266,6 +266,14 @@
           <a class="paper-title" href="https://hg-chung.github.io/Interpretable-Inverse-Rendering/" target="_blank" rel="noopener noreferrer">Differentiable Inverse Rendering with Interpretable Basis BRDFs</a>
           <span class="paper-venue">CVPR 2025</span>
         </li>
+        <li data-paper="29">
+          <a class="paper-title" href="../publications/?paper=29">Polarimetric BSSRDF Acquisition of Dynamic Faces</a>
+          <span class="paper-venue">SIGGRAPH Asia 2024 (TOG)</span>
+        </li>
+        <li data-paper="32">
+          <a class="paper-title" href="https://michaelcsj.github.io/DDPS/" target="_blank" rel="noopener noreferrer">Differentiable Display Photometric Stereo</a>
+          <span class="paper-venue">CVPR 2024</span>
+        </li>
       </ol>
       <a class="related-publications" href="../publications/?topic=area1">All papers in this area <span aria-hidden="true">→</span>
       </a>
@@ -276,14 +284,20 @@
       <div class="area-head">
         <h2 id="area2-title">Polarimetric, hyperspectral, transient imaging</h2>
       </div>
-      <p class="area-description">Our cameras capture polarization, wavelength, and the travel time of light alongside color. Physical optics co-designed with algorithms reveal material properties and 3D structure.</p>
+      <p class="area-description">We build cameras that measure polarization, wavelength, and light travel time. Dispersed structured light captures 3D shape and spectra together. An event-based ellipsometer records how materials change the polarization of light.</p>
     </div>
     <figure class="research-media">
       <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/010-media.webp" aria-label="Broadband Hyperspectral 3D Imaging using Dispersed Structured Light · SIGGRAPH 2026" src="../assets/video/011-home.mp4"></video>
       <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
       <figcaption>
-        <span>Spectral 3D capture in action</span>
-        <a href="https://shshin1210.github.io/BH3D/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+        <span class="demo-caption">
+          <span>Spectral 3D capture in action</span>
+          <a href="https://shshin1210.github.io/BH3D/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+        </span>
+        <span class="demo-caption" data-src="../assets/video/research-event-ellipsometer-stress.mp4" data-label="Event Ellipsometer: Event-based Mueller-Matrix Video Imaging · CVPR 2025 (Highlight)" hidden>
+          <span>Photoelastic stress in polarized light</span>
+          <a href="https://elerac.github.io/projects/eventellipsometer/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+        </span>
       </figcaption>
     </figure>
     <div class="area-publications">
@@ -309,6 +323,22 @@
           <a class="paper-title" href="https://fuqiangx.github.io/publication/fu2025limitations-/" target="_blank" rel="noopener noreferrer">Limitations of Data-Driven Spectral Reconstruction: An Optics-Aware Analysis</a>
           <span class="paper-venue">TCI 2025</span>
         </li>
+        <li data-paper="20">
+          <a class="paper-title" href="https://elerac.github.io/projects/eventellipsometer/" target="_blank" rel="noopener noreferrer">Event Ellipsometer: Event-based Mueller-Matrix Video Imaging</a>
+          <span class="paper-venue">CVPR 2025 (Highlight)</span>
+        </li>
+        <li data-paper="22">
+          <a class="paper-title" href="https://shshin1210.github.io/DDSL/" target="_blank" rel="noopener noreferrer">Dense Dispersed Structured Light for Hyperspectral 3D Imaging of Dynamic Scenes</a>
+          <span class="paper-venue">CVPR 2025</span>
+        </li>
+        <li data-paper="31">
+          <a class="paper-title" href="https://eschoi.com/SPDataset/" target="_blank" rel="noopener noreferrer">Spectral and Polarization Vision: Spectro-polarimetric Real-world Dataset</a>
+          <span class="paper-venue">CVPR 2024 (Highlight)</span>
+        </li>
+        <li data-paper="33">
+          <a class="paper-title" href="https://shshin1210.github.io/DSL/" target="_blank" rel="noopener noreferrer">Dispersed Structured Light for Hyperspectral 3D Imaging</a>
+          <span class="paper-venue">CVPR 2024</span>
+        </li>
       </ol>
       <a class="related-publications" href="../publications/?topic=area2">All papers in this area <span aria-hidden="true">→</span>
       </a>
@@ -319,14 +349,20 @@
       <div class="area-head">
         <h2 id="area3-title">Nano-optics &amp; holography</h2>
       </div>
-      <p class="area-description">We design compact cameras and displays by shaping light with metasurfaces and diffractive optics. Designing the physical optics and the computation together expands what these small devices can capture and show.</p>
+      <p class="area-description">We design compact cameras and holographic displays with metasurfaces and diffractive optics. By simulating how light propagates, we can optimize optical elements and neural reconstruction together for wider fields of view.</p>
     </div>
     <figure class="research-media">
       <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/006-media.webp" aria-label="Learned π Metalens for Wide-field-of-view Near-infrared Imaging · SIGGRAPH Asia 2026 (Transactions on Graphics)" src="../assets/video/007-home.mp4"></video>
       <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
       <figcaption>
-        <span>A metalens, from optics to images</span>
-        <a href="../publications/?paper=4">Publication →</a>
+        <span class="demo-caption">
+          <span>A metalens, from optics to images</span>
+          <a href="../publications/?paper=4">Publication →</a>
+        </span>
+        <span class="demo-caption" data-src="../assets/video/research-metasurface-training.mp4" data-label="360° Structured Light with Learned Metasurfaces · Nature Photonics 2024" hidden>
+          <span>Learning a 360° structured-light projector</span>
+          <a href="https://eschoi.com/360-SL-Metasurface/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+        </span>
       </figcaption>
     </figure>
     <div class="area-publications">
@@ -352,6 +388,22 @@
           <a class="paper-title" href="../publications/?paper=7">Actively Tunable Metalens with Varying Field-of-Views</a>
           <span class="paper-venue">Nano Letters 2026</span>
         </li>
+        <li data-paper="13">
+          <a class="paper-title" href="https://complightlab.com/publications/complex_valued_holographic_radiance_fields/" target="_blank" rel="noopener noreferrer">Complex-Valued Holographic Radiance Fields</a>
+          <span class="paper-venue">SIGGRAPH 2026 (TOG)</span>
+        </li>
+        <li data-paper="18">
+          <a class="paper-title" href="../publications/?paper=18">Transferable Polychromatic Optical Encoder for Neural Networks</a>
+          <span class="paper-venue">Nature Communications 2025</span>
+        </li>
+        <li data-paper="28">
+          <a class="paper-title" href="https://eschoi.com/360-SL-Metasurface/" target="_blank" rel="noopener noreferrer">360° Structured Light with Learned Metasurfaces</a>
+          <span class="paper-venue">Nature Photonics 2024</span>
+        </li>
+        <li data-paper="30">
+          <a class="paper-title" href="https://light.princeton.edu/publication/neural-etendue-expander/" target="_blank" rel="noopener noreferrer">Neural Etendue Expander for Ultra-Wide-Angle High-Fidelity Holographic Display</a>
+          <span class="paper-venue">Nature Communications 2024</span>
+        </li>
       </ol>
       <a class="related-publications" href="../publications/?topic=area3">All papers in this area <span aria-hidden="true">→</span>
       </a>
@@ -362,14 +414,20 @@
       <div class="area-head">
         <h2 id="area4-title">Scene reconstruction</h2>
       </div>
-      <p class="area-description">We recover the physical properties of a scene—geometry, materials, and illumination—from images. Our reconstruction methods make captured scenes editable and let us render them under new viewpoints and lighting.</p>
+      <p class="area-description">We recover shape, materials, and lighting from images. Point-based inverse rendering and neural spectral fields let us relight a scene and view it from new angles. We also develop methods for processing textured geometry.</p>
     </div>
     <figure class="research-media">
       <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/008-paper-1-snapshot-polarimetric-display-inverse-render.webp" aria-label="Snapshot Polarimetric Display Inverse Rendering · SIGGRAPH Asia 2026 (Transactions on Graphics)" src="../assets/video/009-home.mp4"></video>
       <p class="media-error" hidden="">Video unavailable. You can view this work using the link below.</p>
       <figcaption>
-        <span>Snapshot capture and material reconstruction</span>
-        <a href="https://michaelcsj.github.io/PDIR/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+        <span class="demo-caption">
+          <span>Snapshot capture and material reconstruction</span>
+          <a href="https://michaelcsj.github.io/PDIR/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+        </span>
+        <span class="demo-caption" data-src="../assets/video/088-paper-34-differentiable-point-based-inverse-renderin.mp4" data-label="Differentiable Point-based Inverse Rendering · CVPR 2024" hidden>
+          <span>Novel views and relighting from 3D points</span>
+          <a href="https://hg-chung.github.io/DPIR/" target="_blank" rel="noopener noreferrer">Project ↗</a>
+        </span>
       </figcaption>
     </figure>
     <div class="area-publications">
@@ -395,6 +453,18 @@
           <a class="paper-title" href="https://michaelcsj.github.io/DIR/" target="_blank" rel="noopener noreferrer">A Real-world Display Inverse Rendering Dataset</a>
           <span class="paper-venue">ICCV 2025</span>
         </li>
+        <li data-paper="23">
+          <a class="paper-title" href="https://hg-chung.github.io/Interpretable-Inverse-Rendering/" target="_blank" rel="noopener noreferrer">Differentiable Inverse Rendering with Interpretable Basis BRDFs</a>
+          <span class="paper-venue">CVPR 2025</span>
+        </li>
+        <li data-paper="34">
+          <a class="paper-title" href="https://hg-chung.github.io/DPIR/" target="_blank" rel="noopener noreferrer">Differentiable Point-based Inverse Rendering</a>
+          <span class="paper-venue">CVPR 2024</span>
+        </li>
+        <li data-paper="37">
+          <a class="paper-title" href="https://jinwonjoon.github.io/stereonerf/" target="_blank" rel="noopener noreferrer">Leveraging Stereo Prior for Generalizable Novel-View Synthesis</a>
+          <span class="paper-venue">CVPR 2024</span>
+        </li>
       </ol>
       <a class="related-publications" href="../publications/?topic=area4">All papers in this area <span aria-hidden="true">→</span>
       </a>
@@ -405,7 +475,7 @@
       <div class="area-head">
         <h2 id="area5-title">Robotic vision</h2>
       </div>
-      <p class="area-description">We build physical sensing systems for robots working in difficult lighting. RGB–NIR and dual-exposure stereo extend 3D vision beyond the limits of conventional cameras.</p>
+      <p class="area-description">We build sensing systems for robots working in extreme lighting. Pixel-aligned RGB–NIR cameras, dual-exposure stereo, and polarization lidar help robots recover 3D structure in bright light and deep shadows.</p>
     </div>
     <figure class="research-media">
       <video controls="" muted="" playsinline="" loop="" preload="none" poster="../assets/images/004-media.webp" aria-label="Pixel-aligned RGB-NIR Stereo Imaging and Dataset for Robot Vision · CVPR 2025" src="../assets/video/005-home.mp4"></video>
@@ -438,6 +508,10 @@
           <a class="paper-title" href="https://juhyc.github.io/ADEC/" target="_blank" rel="noopener noreferrer">Dual Exposure Stereo for Extended Dynamic Range 3D Imaging</a>
           <span class="paper-venue">CVPR 2025</span>
         </li>
+        <li data-paper="35">
+          <a class="paper-title" href="https://light.princeton.edu/publication/pollidar/" target="_blank" rel="noopener noreferrer">Polarization Wavefront Lidar: Learning Large Scene Reconstruction from Polarized Wavefronts</a>
+          <span class="paper-venue">CVPR 2024</span>
+        </li>
       </ol>
       <a class="related-publications" href="../publications/?topic=area5">All papers in this area <span aria-hidden="true">→</span>
       </a>
@@ -460,6 +534,6 @@
 </footer>
 
 </main>
-<script src="../assets/js/video.js?v=5"></script>
+<script src="../assets/js/video.js?v=6"></script>
 </body>
 </html>

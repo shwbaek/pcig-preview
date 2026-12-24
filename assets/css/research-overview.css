@@ -154,3 +154,8 @@
   .topic-nav { flex-wrap: wrap; }
   .topic-nav a, .topic-nav a:first-child { padding: 7px 10px; }
 }
+
+.research-media .demo-caption:not([hidden]) {
+  display: flex; width: 100%; align-items: baseline;
+  justify-content: space-between; flex-wrap: wrap; gap: 4px 12px;
+}

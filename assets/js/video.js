@@ -102,10 +102,35 @@
     }).observe(feature);
   });
 
-  // Standalone demonstrations use native controls. Remember manual pauses.
+  // Area demonstrations have native controls and a matching project caption.
   document.querySelectorAll('.research-media video').forEach(video => {
     let visible = false;
     let manualPause = false;
+    const captions = [...video.parentElement.querySelectorAll('.demo-caption')];
+    if (captions.length > 1) {
+      video.loop = false;
+      const first = captions[0];
+      first.dataset.src = video.getAttribute('src');
+      first.dataset.label = video.getAttribute('aria-label');
+      let current = 0;
+      const advance = () => {
+        if (captions[current].querySelector('a:focus-visible, a:active')) return;
+        captions[current].hidden = true;
+        current = (current + 1) % captions.length;
+        const next = captions[current];
+        next.hidden = false;
+        video.removeAttribute('poster');
+        video.setAttribute('aria-label', next.dataset.label);
+        video.src = next.dataset.src;
+        sync();
+      };
+      video.addEventListener('ended', advance);
+      for (const event of ['focusout', 'pointerup', 'pointercancel']) {
+        video.parentElement.addEventListener(event, () => {
+          requestAnimationFrame(() => { if (video.ended) advance(); });
+        });
+      }
+    }
     function sync() {
       if (!visible || document.hidden) {
         video.pause();
